@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signs</title>
+<meta name="claude:search" content="U-boat and aisle sign maker. Type a big number or word and an optional description for each sign; prints one landscape letter sign per page with a heavy border, a Last worked date line, cut marks and grommet guides. Futura bold, black on white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&display=swap">
+<style>
+:root{--ink:#111;--mute:#666;--bg:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px 16px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 12.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.1em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav a:hover{color:#111}
+.topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.ctl h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
+input{width:100%;font:500 16px/1.4 inherit;font-family:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid #9bb7ff;outline-offset:1px}
+input::placeholder{text-transform:uppercase;letter-spacing:.04em}
+button{font:700 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+button.main{background:#111;color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sign{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:8px;margin-top:10px}
+.sign .n{font:700 18px "Space Mono","Courier New",monospace;text-align:center}
+.sign .x{padding:0;font-size:20px}
+.status{font-size:13px;color:var(--mute);margin-top:10px;min-height:1.2em;text-transform:uppercase;letter-spacing:.04em}
+.stage{overflow:hidden}
+.pv{display:flex;flex-direction:column;gap:18px;width:11in;transform-origin:top left}
+.sheet{width:11in;height:8.5in;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.15)}
+.sheet svg{display:block;width:11in;height:8.5in}
+#printArea{position:absolute;left:-14000px;top:0}
+#measure{position:absolute;left:-9999px;top:0;width:10px;height:10px;visibility:hidden}
+@media print{
+  @page{size:letter landscape;margin:0}
+  body{background:#fff}
+  .topnav,.ctl,.stage{display:none!important}
+  .wrap{display:block;padding:0;max-width:none}
+  #printArea{position:static}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap">
+</head>
+<body>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="./">NOTES</a><a href="load-check.html">LOAD</a><a href="signs.html" aria-current="page">SIGNS</a></div></nav>
+<div class="wrap">
+<section class="ctl" aria-label="Signs">
+  <h1>SIGNS</h1>
+  <div id="list"></div>
+  <div class="row">
+    <button id="add" type="button">New sign</button>
+  </div>
+  <div class="row">
+    <button class="main" id="printAll" type="button">Print</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+</section>
+<section class="stage" id="stage" aria-label="Sign preview">
+  <div class="pv" id="pv"></div>
+</section>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+<svg id="measure" aria-hidden="true"><text id="mt"></text></svg>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='signs.v1';
+const NS='http://www.w3.org/2000/svg';
+const FONT='Futura,Jost,"Century Gothic",sans-serif';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={signs:[{big:'',small:''}]};
+
+/* same geometry as the printed U-boat signs (points, landscape letter) */
+const W=792,H=612,M=72,PAD=38,CUT=18,XL=M+PAD,XR=W-M-PAD,USE=XR-XL-40;
+const mt=$('mt');
+function tw(t,size){mt.setAttribute('font-family',FONT);mt.setAttribute('font-weight','700');mt.setAttribute('font-size',size);mt.textContent=t;return t?mt.getComputedTextLength():0;}
+function wrap(t,size,w){const out=[];let cur='';for(const word of t.split(/\s+/).filter(Boolean)){const test=(cur+' '+word).trim();if(tw(test,size)<=w)cur=test;else{if(cur)out.push(cur);cur=word;}}if(cur)out.push(cur);return out;}
+function balance2(t,size){const w=t.split(/\s+/).filter(Boolean);if(w.length<2)return[t];let best=1,bv=1e9;for(let i=1;i<w.length;i++){const v=Math.max(tw(w.slice(0,i).join(' '),size),tw(w.slice(i).join(' '),size));if(v<bv){bv=v;best=i;}}return[w.slice(0,best).join(' '),w.slice(best).join(' ')];}
+
+function splitN(words,n,size){
+  // best way to break words into n lines (smallest widest line)
+  let best=null,bv=1e9;
+  const rec=(start,left,acc)=>{
+    if(left===1){const L=acc.concat([words.slice(start).join(' ')]);const v=Math.max(...L.map(l=>tw(l,size)));if(v<bv){bv=v;best=L;}return;}
+    for(let k=start+1;k<=words.length-(left-1);k++)rec(k,left-1,acc.concat([words.slice(start,k).join(' ')]));
+  };
+  rec(0,n,[]);return best;
+}
+function bigLines(t){
+  t=t.trim();if(!t)return{lines:[],size:0};
+  let s=230;
+  if(tw(t,s)<=USE)return{lines:[t],size:s};
+  const words=t.split(/\s+/);
+  for(let n=2;n<=Math.min(3,words.length);n++){
+    const L=splitN(words,n,150);s=n===2?150:110;
+    while(s>40&&Math.max(...L.map(l=>tw(l,s)))>USE)s-=2;
+    if(s>=80)return{lines:L,size:s};
+  }
+  s=230;while(s>40&&tw(t,s)>USE)s-=2;
+  return{lines:[t],size:s};
+}
+function signSVG(sg){
+  const g=[];
+  const ln=(x1,y1,x2,y2,st)=>g.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${st}/>`);
+  // cut line and crop marks
+  g.push(`<rect x="${CUT}" y="${CUT}" width="${W-2*CUT}" height="${H-2*CUT}" fill="none" stroke="#8c8c8c" stroke-width=".5"/>`);
+  for(const cx of[CUT,W-CUT])for(const cy of[CUT,H-CUT]){const dx=cx===CUT?-1:1,dy=cy===CUT?-1:1;
+    ln(cx+dx*3,cy,cx+dx*11,cy,'stroke="#8c8c8c" stroke-width=".5"');ln(cx,cy+dy*3,cx,cy+dy*11,'stroke="#8c8c8c" stroke-width=".5"');}
+  // grommet guides
+  const d=CUT+25;
+  for(const x of[d,W-d])for(const y of[d,H-d]){
+    g.push(`<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#808080" stroke-width=".6" stroke-dasharray="3 3"/>`);
+    g.push(`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="#808080" stroke-width=".9"/>`);
+    ln(x-4,y,x+4,y,'stroke="#808080" stroke-width=".5"');ln(x,y-4,x,y+4,'stroke="#808080" stroke-width=".5"');}
+  // heavy border
+  g.push(`<rect x="${M}" y="${M}" width="${W-2*M}" height="${H-2*M}" rx="22" fill="none" stroke="#000" stroke-width="9"/>`);
+  // Last worked line
+  const fs=20,by=H-(M+PAD),blank=60,gp=8,ib=110,lab='Last worked:';
+  const lw=tw(lab,fs),sl=tw('/',fs),bw=tw('by',fs);
+  let x=W/2-(lw+14+blank+gp+sl+gp+blank+18+bw+10+ib)/2;
+  const T=(t,x)=>g.push(`<text x="${x}" y="${by}" font-size="${fs}">${esc(t)}</text>`);
+  const dots=(x0,x1)=>{for(let xx=x0;xx<=x1;xx+=4.5)g.push(`<circle cx="${xx.toFixed(1)}" cy="${by}" r=".9"/>`);};
+  T(lab,x);x+=lw+14;dots(x,x+blank);x+=blank+gp;T('/',x);x+=sl+gp;dots(x,x+blank);x+=blank+18;T('by',x);x+=bw+10;dots(x,x+ib);
+  // big number or word + description, centered between the top and the date line
+  const B=bigLines(sg.big);
+  const ds=32,dlh=ds*1.15;
+  let D=sg.small.trim()?wrap(sg.small.trim(),ds,USE):[];
+  if(D.length===2)D=balance2(sg.small.trim(),ds);
+  const capH=B.size*.72,bgap=B.size*.25;
+  const blk=(B.lines.length?B.lines.length*capH+(B.lines.length-1)*bgap:0)+(B.lines.length&&D.length?30:0)+D.length*dlh;
+  const top=M+PAD,bot=H-(M+PAD+36);
+  let y=(top+bot)/2-blk/2;
+  B.lines.forEach((l,i)=>{y+=capH;g.push(`<text x="${W/2}" y="${y}" font-size="${B.size}" text-anchor="middle">${esc(l)}</text>`);if(i<B.lines.length-1)y+=bgap;});
+  if(B.lines.length&&D.length)y+=30;
+  D.forEach(l=>{y+=ds*.8;g.push(`<text x="${W/2}" y="${y}" font-size="${ds}" text-anchor="middle">${esc(l)}</text>`);y+=dlh-ds*.8;});
+  return `<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" font-family='${FONT}' font-weight="700" fill="#000">${g.join('')}</svg>`;
+}
+function sheet(sg){const d=document.createElement('div');d.className='sheet';d.innerHTML=signSVG(sg);return d;}
+const filled=()=>S.signs.filter(s=>s.big.trim()||s.small.trim());
+
+function list(){
+  $('list').innerHTML=S.signs.map((s,i)=>`<div class="sign"><input class="n" data-i="${i}" data-k="big" value="${esc(s.big)}" placeholder="#" aria-label="Sign ${i+1} number" autocomplete="off" autocapitalize="characters"><input data-i="${i}" data-k="small" value="${esc(s.small)}" placeholder="Description" aria-label="Sign ${i+1} description" autocomplete="off"><button class="x" type="button" data-i="${i}" aria-label="Delete sign ${i+1}">×</button></div>`).join('');
+}
+function render(){
+  const pv=$('pv');pv.innerHTML='';pv.style.transform='none';
+  const f=filled();
+  (f.length?f:[{big:'',small:''}]).forEach(s=>pv.appendChild(sheet(s)));
+  $('status').textContent='';
+  scale();save();
+}
+function scale(){const pv=$('pv'),st=$('stage');const k=Math.min(1,st.clientWidth/pv.offsetWidth);pv.style.transform='scale('+k+')';st.style.height=(pv.offsetHeight*k)+'px';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.signs)&&s.signs.length)S=s;}catch(e){}}
+
+load();list();
+$('list').addEventListener('input',e=>{const el=e.target;if(el.dataset.k){S.signs[+el.dataset.i][el.dataset.k]=el.value;render();}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;S.signs.splice(+b.dataset.i,1);if(!S.signs.length)S.signs=[{big:'',small:''}];list();render();});
+$('add').addEventListener('click',()=>{S.signs.push({big:'',small:''});list();render();const ins=$('list').querySelectorAll('.n');ins[ins.length-1].focus();});
+$('printAll').addEventListener('click',()=>{
+  const f=filled();if(!f.length){$('status').textContent='Nothing to print yet.';return;}
+  const pa=$('printArea');pa.innerHTML='';f.forEach(s=>pa.appendChild(sheet(s)));
+  try{window.print();}catch(e){$('status').textContent='Printing is blocked here. Open the page in Safari or Chrome.';}
+});
+window.addEventListener('resize',scale);
+if(document.fonts)document.fonts.ready.then(render);
+render();
+}
+</script>
+</body>
+</html>

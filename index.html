@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Walk Notes</title>
+<title>Notes</title>
 <meta name="claude:search" content="Department walk notes maker. Pick a department, type walk notes one per line with blank lines between areas, mark finished items, add photos from the phone, and print a checklist page per department plus a photo page. Futura-style bold type, black on white, letter paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&display=swap">
 <style>
 :root{--ink:#111;--mute:#666;--line:#d4d4d4;--bg:#f2f2f2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Jost,Futura,"Century Gothic",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px 16px}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
@@ -34,7 +34,7 @@ button.main{background:#111;color:#fff}
 .chk input{width:20px;height:20px}
 .key{font-size:13px;color:var(--mute);margin:6px 0 0;padding-left:18px}
 .key li{margin:2px 0}
-.key code{font:700 13px Jost,sans-serif;background:#e4e4e4;padding:1px 5px;border-radius:4px;color:#111}
+.key code{font:700 13px Futura,Jost,sans-serif;background:#e4e4e4;padding:1px 5px;border-radius:4px;color:#111}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
 .th{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#ddd}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
@@ -80,41 +80,42 @@ button.main{background:#111;color:#fff}
 <style>
 .topnav{display:flex;flex-wrap:wrap;gap:6px 26px;max-width:1240px;margin:0 auto;padding:18px 16px 0}
 .topnav .in{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
-.topnav a{font:700 12.5px/1.2 Jost,Futura,"Century Gothic",sans-serif;letter-spacing:.1em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a{font:700 12.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.1em;color:#999;text-decoration:none;padding:6px 0}
 .topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
 .topnav a:hover{color:#111}
 .topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 @media print{.topnav{display:none!important}}
 </style>
+<style>
+button,label,.lab,.chip,.res,.status,.thumbs button{text-transform:uppercase;letter-spacing:.04em}
+input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing:.04em}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap">
+<style>
+#day,.f input,.res .big{font-family:"Space Mono","Courier New",monospace!important;font-weight:700!important}
+</style>
 </head>
 <body>
-<nav class="topnav" aria-label="Tools"><div class="in"><a href="./" aria-current="page">WALK NOTES</a><a href="load-check.html">LOAD CHECK</a><a href="daily-list.html">DAILY LIST</a></div></nav>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="./" aria-current="page">NOTES</a><a href="load-check.html">LOAD</a><a href="signs.html">SIGNS</a></div></nav>
 <div class="wrap">
 <section class="ctl" aria-label="Walk notes">
-  <h1>WALK NOTES</h1>
+  <h1>NOTES</h1>
 
-  <label for="day">Day</label>
-  <div class="add"><input id="day" autocomplete="off"><button id="today" type="button">Today</button></div>
+  <div class="add"><input id="day" autocomplete="off" aria-label="Day"><button id="today" type="button">Today</button></div>
 
-  <label for="dept">Department</label>
-  <input id="dept" placeholder="Department name" autocomplete="off" autocapitalize="words">
+  <input id="dept" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name" style="margin-top:12px">
   <div class="chips" id="chips" role="group" aria-label="Your departments" style="margin-top:10px"></div>
-  <div class="row"><button id="addDept" type="button">+ Next department</button></div>
+  <div class="row"><button id="addDept" type="button">New note</button></div>
 
-  <label for="notes">Notes</label>
-  <textarea id="notes" autocapitalize="sentences" placeholder="One per line"></textarea>
+  <textarea id="notes" aria-label="Notes" style="margin-top:12px" autocapitalize="sentences"></textarea>
 
   <span class="lab">Photos</span>
   <span class="pick"><button type="button" tabindex="-1" aria-hidden="true">Add photos</button><input type="file" id="photos" accept="image/*" multiple aria-label="Add photos"></span>
   <div class="thumbs" id="thumbs"></div>
 
   <div class="row" style="margin-top:22px">
-    <button class="main" id="printAll" type="button">Print all</button>
-    <button id="printOne" type="button">Print this one</button>
-  </div>
-  <div class="row">
-    <button id="clearDept" type="button">Delete this department</button>
-    <button id="newWalk" type="button" class="danger">New walk</button>
+    <button class="main" id="printOne" type="button">Print</button>
+    <button id="clearDept" type="button">Delete</button>
   </div>
   <p class="status" id="status" aria-live="polite"></p>
 </section>
@@ -153,14 +154,14 @@ function parse(txt){
 }
 const count=d=>parse(d.notes).reduce((a,g)=>a+g.length,0);
 const has=d=>count(d)||d.photos.length;
-const nm=d=>d.name.trim()||'Department';
+const nm=d=>d.name.trim()||'List';
 
 /* pages */
 function listSheet(d){
   const s=document.createElement('div');s.className='sheet';
   const g=parse(d.notes);
-  s.innerHTML='<div class="sh"><h2>'+esc((S.day||todayLabel()).toUpperCase())+'</h2><span>'+esc(d.name.trim()?d.name.trim()+' walk':'')+'</span></div><div class="list">'+
-    (g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>').join(''):'<p class="empty">Notes show up here.</p>')+'</div>';
+  s.innerHTML='<div class="sh"><h2>'+esc((S.day||todayLabel()).toUpperCase())+'</h2><span>'+esc(d.name.trim())+'</span></div><div class="list">'+
+    (g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>').join(''):'')+'</div>';
   return s;
 }
 function photoSheets(d){
@@ -204,7 +205,7 @@ function render(){
   const pv=$('pv');pv.innerHTML='';pv.style.transform='none';
   const ok=pagesFor(C(),pv);
   const c=count(C()),ph=C().photos.length;
-  $('status').textContent=(c?c+' line'+(c===1?'':'s'):'No notes yet')+(ph?', '+ph+' photo'+(ph===1?'':'s'):'')+(c&&!ok?'. Too long for one page, it will run onto a second.':'.');
+  $('status').textContent=c&&!ok?'Too long for one page. It will run onto a second.':'';
   chips();scale();save();
 }
 function scale(){
@@ -257,19 +258,11 @@ $('photos').addEventListener('change',async e=>{
   thumbs();render();
 });
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C().photos.splice(+b.dataset.i,1);thumbs();render();});
-$('printAll').addEventListener('click',()=>doPrint(S.depts.filter(has)));
 $('printOne').addEventListener('click',()=>doPrint([C()]));
 $('clearDept').addEventListener('click',()=>{
   if(S.depts.length>1){S.depts.splice(S.cur,1);S.cur=Math.max(0,S.cur-1);}
   else S.depts[0]={name:'',notes:'',photos:[]};
   fill();render();
-});
-let armed=0;
-$('newWalk').addEventListener('click',e=>{
-  const b=e.currentTarget;
-  if(!armed){armed=setTimeout(()=>{armed=0;b.classList.remove('armed');b.textContent='New walk';},3000);b.classList.add('armed');b.textContent='Tap again to clear all';return;}
-  clearTimeout(armed);armed=0;b.classList.remove('armed');b.textContent='New walk';
-  S={day:todayLabel(),cur:0,depts:[{name:'',notes:'',photos:[]}]};$('day').value=S.day;fill();render();
 });
 window.addEventListener('resize',scale);
 if(document.fonts)document.fonts.ready.then(render);

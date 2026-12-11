@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Load Check</title>
-<meta name="claude:search" content="A simple night crew load calculator. Enter hours scheduled and the load count, and it shows how many cases the crew can throw after time for facing and cleanup and how many won't get done. Bold black and white, built for a phone.">
+<title>Load</title>
+<meta name="claude:search" content="Piece count calculator. Enter total hours and headcount to see how many cases the crew is expected to throw, after the last 2 hours of each shift for facing and cleaning.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&display=swap">
 <style>
 /* VOICE: one question, one answer
@@ -14,7 +14,7 @@
    LAYOUT: one centered column, phone first */
 :root{--ink:#111;--mute:#666;--line:#111}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#f2f2f2;color:var(--ink);font:500 16px/1.45 Jost,Futura,"Century Gothic",sans-serif}
+body{margin:0;background:#f2f2f2;color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 main{max-width:1240px;margin:0 auto;padding:24px 16px 40px}
 main>*{max-width:400px}
@@ -24,39 +24,55 @@ h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 .f label{font-weight:700;font-size:16px}
 .f small{display:block;font-weight:500;color:var(--mute);font-size:13px}
 .f small.ex{margin-top:2px}
-input{width:100%;height:48px;font:700 20px Jost,Futura,sans-serif;text-align:right;padding:0 12px;border:1.5px solid #222;border-radius:8px;background:#fff;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+input{width:100%;height:48px;font:700 20px Futura,Futura,Jost,sans-serif;text-align:right;padding:0 12px;border:1.5px solid #222;border-radius:8px;background:#fff;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input:focus{outline:3px solid #9bb7ff;outline-offset:1px}
-.res{margin-top:22px;border:1.5px solid #222;border-radius:8px;padding:18px;background:#fff}
+.res{margin-top:22px;border:1.5px solid #222;border-radius:8px;padding:18px;background:#fff;min-height:100px}
 .res .big{font-size:30px;font-weight:700;line-height:1.1}
 .res .line{font-size:17px;margin-top:8px}
+.res .line:empty{display:none}
 .res .each{font-size:20px;font-weight:700;margin-top:10px}
 .res .each:empty{display:none}
-.res .math{font-size:14px;color:var(--mute);margin-top:10px}
+.res .math{font-size:15px;margin-top:14px;padding-top:12px;border-top:1px solid #d4d4d4}
+.res .math:empty{display:none}
+.res .math div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.res .math b{font-family:"Space Mono","Courier New",monospace;white-space:nowrap}
+.res .math .tot{border-top:1.5px solid #111;margin-top:4px;padding-top:7px}
 .res.short{background:#111;color:#fff}
-.res.short .math{color:#bbb}
-.fix{margin:14px 0 0;padding:12px 0 0 20px;border-top:1px solid #555;font-size:16px}
+.res.short .math{border-color:#555}
+.res.short .math .tot{border-color:#fff}
+.res.short .fix{border-color:#555}
+.res.short .math{color:#fff}
+.fix{margin:14px 0 0;padding:12px 0 0 22px;border-top:1px solid #d4d4d4;font-size:16px}
 .fix:empty{display:none}
 .fix li{margin-bottom:6px}
 </style>
 <style>
 .topnav{display:flex;flex-wrap:wrap;gap:6px 26px;max-width:1240px;margin:0 auto;padding:18px 16px 0}
 .topnav .in{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
-.topnav a{font:700 12.5px/1.2 Jost,Futura,"Century Gothic",sans-serif;letter-spacing:.1em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a{font:700 12.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.1em;color:#999;text-decoration:none;padding:6px 0}
 .topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
 .topnav a:hover{color:#111}
 .topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 @media print{.topnav{display:none!important}}
 </style>
+<style>
+button,label,.lab,.chip,.res,.status,.thumbs button{text-transform:uppercase;letter-spacing:.04em}
+input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing:.04em}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap">
+<style>
+#day,.f input,.res .big{font-family:"Space Mono","Courier New",monospace!important;font-weight:700!important}
+</style>
 </head>
 <body>
-<nav class="topnav" aria-label="Tools"><div class="in"><a href="./">WALK NOTES</a><a href="load-check.html" aria-current="page">LOAD CHECK</a><a href="daily-list.html">DAILY LIST</a></div></nav>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="./">NOTES</a><a href="load-check.html" aria-current="page">LOAD</a><a href="signs.html">SIGNS</a></div></nav>
 <main>
-  <h1>LOAD CHECK</h1>
-  <div class="f"><label for="sched">Hours scheduled<small>NC form total, minus call-outs for the true number</small><small class="ex">27.5 − 7.5 call-out = 20</small></label><input id="sched" type="number" inputmode="decimal" min="0" step="0.25"></div>
-  <div class="f"><label for="ppl">Crew working</label><input id="ppl" type="number" inputmode="numeric" min="0"></div>
-  <div class="f"><label for="cases">Load count<small>Cases, from Where's My Order</small></label><input id="cases" type="number" inputmode="numeric" min="0"></div>
-  <section class="res" id="res" aria-live="polite"><div class="big" id="big"></div><div class="line" id="line"></div><div class="each" id="each"></div><div class="math" id="math"></div><ol class="fix" id="fix"></ol></section>
+  <h1>LOAD</h1>
+  <div class="f"><label for="sched">Hours</label><input id="sched" type="number" inputmode="decimal" min="0" step="0.25"></div>
+  <div class="f"><label for="ppl">Headcount</label><input id="ppl" type="number" inputmode="numeric" min="0"></div>
+  <div class="f"><label for="cases">Load count</label><input id="cases" type="number" inputmode="numeric" min="0"></div>
+  <section class="res" id="res" aria-live="polite"><div class="big" id="big"></div><div class="line" id="line"></div><div class="line" id="lline"></div><div class="each" id="each"></div><div class="math" id="math"></div><ol class="fix" id="fix"></ol></section>
 </main>
 <script>
 {
@@ -67,35 +83,51 @@ const fmt=n=>(Math.round(n*100)/100).toString();
 const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
 // the last 2 hrs of the night, everyone faces and cleans: 2 hrs x every person
 const FACE=2;
-// about how many cases come on one pallet (used for the breakdown suggestion)
-const PALLET=100;
+const PALLET=100;   // about 100 cases on a pallet
+const CLOSE=20;     // within 20 cases counts as close
+const half=n=>Math.round(n*2)/2;
+const hrs=n=>fmt(n)+(n===1?" hr":" hrs");
 function calc(){
-  const cases=num("cases"),sched=num("sched"),ppl=Math.round(num("ppl"));
-  const res=$("res");res.classList.remove("short");$("fix").innerHTML="";$("each").textContent="";$("math").textContent="";$("line").textContent="";
-  if(!sched||!ppl){$("big").textContent=sched?"Enter crew working":"Enter hours scheduled";return}
-  if(ppl>1&&sched<ppl*4){res.classList.add("short");$("big").textContent="Check hours scheduled";$("line").textContent="Enter everyone's hours added up. Example: "+ppl+" people × 8 hrs = "+(ppl*8)+".";return}
-  // everyone stops throwing for the last 2 hrs of their shift to face and clean
-  const work=Math.max(0,sched-ppl*FACE);
-  const can=Math.floor(work*RATE);
-  $("big").textContent="Can throw "+can.toLocaleString()+" cases";
-  if(!work){res.classList.add("short");$("line").textContent="Not enough hours to throw. Face and clean only.";return}
-  if(!cases){$("line").textContent="Enter the load count.";$("each").textContent="About "+Math.floor(can/ppl)+" cases each";return}
-  const left=cases-can;
-  $("each").textContent="About "+Math.round(cases/ppl)+" cases each";
-  if(left>20){
+  const sched=num("sched"),ppl=Math.round(num("ppl")),load=Math.floor(num("cases"));
+  const res=$("res");res.classList.remove("short");
+  ["big","line","lline","each"].forEach(k=>$(k).textContent="");$("math").innerHTML="";$("fix").innerHTML="";
+  if(!sched||!ppl)return;
+  // typo guards: under 4 hrs a person, or over 12 hrs a person
+  if((ppl>1&&sched<ppl*4)||sched>ppl*12){
+    res.classList.add("short");$("big").textContent="Check hours";
+    $("line").textContent=ppl+(ppl===1?" person":" people")+" × 8 hrs = "+(ppl*8)+" hrs.";return}
+  // the last 2 hrs of every shift are facing and cleanup, every day
+  const face=ppl*FACE,work=Math.max(0,sched-face),can=Math.floor(work*RATE);
+  $("math").innerHTML='<div><span>Hours scheduled</span><b>'+fmt(sched)+'</b></div>'+
+    '<div><span>Facing + cleanup ('+FACE+' each)</span><b>− '+fmt(face)+'</b></div>'+
+    '<div class="tot"><span>Hours on the load</span><b>'+fmt(work)+'</b></div>';
+  if(!work){res.classList.add("short");$("big").textContent="0 cases";$("line").textContent="Face and clean only.";return}
+  $("big").textContent=can.toLocaleString()+" cases";
+  $("line").textContent="At "+RATE+" cases an hour";
+  if(!load){$("each").textContent="About "+Math.floor(can/ppl).toLocaleString()+" each";return}
+  const diff=can-load;
+  if(Math.abs(diff)<=CLOSE){
+    $("lline").textContent="Load is "+load.toLocaleString()+". It'll be close. Keep the pace.";
+    $("each").textContent="About "+Math.floor(load/ppl).toLocaleString()+" each";
+    $("fix").innerHTML="<li>Throw regular aisles first. Bulk aisles (paper, water, soda) last.</li><li>Last "+FACE+" hrs: face and clean.</li>";
+    return}
+  if(diff<0){
     res.classList.add("short");
-    $("line").textContent="Load is "+cases.toLocaleString()+". "+left.toLocaleString()+" left over.";
-    $("each").textContent="About "+Math.floor(can/ppl)+" cases each";
+    $("lline").textContent="Load is "+load.toLocaleString()+". "+(-diff).toLocaleString()+" left over.";
+    $("each").textContent="About "+Math.floor(can/ppl).toLocaleString()+" each";
     const pal=Math.max(1,Math.floor(can/PALLET));
-    $("fix").innerHTML="<li>Break down about "+pal+" pallet"+(pal===1?"":"s")+". Leave the rest wrapped and staged in the back.</li>"
-      +"<li>Throw regular aisles first. Leave bulk aisles (paper, water, soda) for last.</li>"
-      +"<li>Last 2 hrs: face and clean.</li>";
-  }
-  else if(left>-20){$("line").textContent="Load is "+cases.toLocaleString()+". It'll be close.";}
-  else{$("line").textContent="Load is "+cases.toLocaleString()+". "+fmt(-left/RATE)+" hrs extra.";}
+    $("fix").innerHTML="<li>Break down about "+pal+(pal===1?" pallet":" pallets")+". Leave the rest wrapped and staged in the back.</li>"+
+      "<li>Throw regular aisles first. Bulk aisles (paper, water, soda) last.</li>"+
+      "<li>Last "+FACE+" hrs: face and clean.</li>";
+    return}
+  // more hours than load: the extra time goes to backstock, nobody goes home early
+  const extra=half(diff/RATE);
+  $("lline").textContent="Load is "+load.toLocaleString()+". About "+hrs(extra)+" extra.";
+  $("each").textContent="About "+Math.floor(load/ppl).toLocaleString()+" each";
+  $("fix").innerHTML="<li>Throw the load.</li><li>Extra "+hrs(extra)+": work backstock.</li><li>Last "+FACE+" hrs: face and clean.</li>";
 }
-try{const s=JSON.parse(localStorage.getItem("lc9")||"null");if(s)IDS.forEach((id,k)=>{if(s[k])$(id).value=s[k]})}catch(e){}
-IDS.forEach(id=>$(id).addEventListener("input",()=>{calc();try{localStorage.setItem("lc9",JSON.stringify(IDS.map(i=>$(i).value)))}catch(e){}}));
+try{const s=JSON.parse(localStorage.getItem("pc2")||"null");if(s)IDS.forEach((id,k)=>{if(s[k])$(id).value=s[k]})}catch(e){}
+IDS.forEach(id=>$(id).addEventListener("input",()=>{calc();try{localStorage.setItem("pc2",JSON.stringify(IDS.map(i=>$(i).value)))}catch(e){}}));
 calc();
 }
 </script>
