@@ -17,15 +17,24 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Jost,Futura,"Century Gothic",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;max-width:1200px;margin:0 auto;padding:24px 16px}
+.wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px 16px}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<style>.homelink{display:inline-block;margin:0 0 10px;font:700 14px Jost,Futura,sans-serif;color:#666;text-decoration:none;padding:6px 0}.homelink:hover{color:#111}@media print{.homelink{display:none!important}}</style>
+<style>
+.topnav{display:flex;flex-wrap:wrap;gap:6px 26px;max-width:1240px;margin:0 auto;padding:18px 16px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 18px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 12.5px/1.2 Jost,Futura,"Century Gothic",sans-serif;letter-spacing:.1em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav a:hover{color:#111}
+.topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+@media print{.topnav{display:none!important}}
+</style>
 </head>
 <body>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="./">WALK NOTES</a><a href="load-check.html">LOAD CHECK</a><a href="daily-list.html" aria-current="page">DAILY LIST</a></div></nav>
 <style>
-.ctl h1{font-size:26px;letter-spacing:.12em;margin:0 0 4px;font-weight:700}
-.ctl p.hint{margin:0 0 16px;color:var(--mute);font-size:14px}
+.ctl h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
+.ctl p.hint{margin:0 0 6px;color:var(--mute);font-size:14px}
 label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
 input,textarea,select{width:100%;font:500 16px/1.4 inherit;font-family:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:8px;background:#fff;color:var(--ink)}
 textarea{min-height:340px;resize:vertical}
@@ -39,17 +48,14 @@ button.main{background:#111;color:#fff}
 </style>
 <div class="wrap">
 <section class="ctl" aria-label="List details">
-  <a class="homelink" href="../">&larr; All tools</a>
   <h1>DAILY LIST</h1>
-  <p class="hint">One task per line. Leave a blank line between areas.</p>
   <label for="day">Day</label>
   <input id="day" autocomplete="off">
   <label for="who">For</label>
-  <input id="who" list="whoList" autocomplete="off" placeholder="Day stockers">
+  <input id="who" list="whoList" autocomplete="off">
   <datalist id="whoList"><option value="Day stockers"><option value="Night crew"><option value="AGM"><option value="Head clerk"><option value="Frozen"><option value="Dairy"></datalist>
   <label for="tasks">Tasks</label>
   <textarea id="tasks" spellcheck="true"></textarea>
-  <label class="chk"><input type="checkbox" id="tidy" checked> Clean up wording ("kill" becomes "take down", capitals, periods)</label>
   <div class="row">
     <button class="main" id="print" type="button">Print</button>
     <button id="today" type="button">Today</button>
@@ -87,15 +93,13 @@ button.main{background:#111;color:#fff}
 <script>
 {
 const $=id=>document.getElementById(id);
-const dayEl=$('day'),whoEl=$('who'),tasksEl=$('tasks'),tidyEl=$('tidy');
+const dayEl=$('day'),whoEl=$('who'),tasksEl=$('tasks');
 const sheet=$('sheet'),list=$('list'),stage=$('stage');
-const KEY='dailyList.v1';
+const KEY='dailyList.v2';
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function todayLabel(){const d=new Date();return d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' '+(d.getMonth()+1)+'/'+d.getDate();}
 function tidy(t){
   t=t.trim().replace(/\s+/g,' ');
-  if(!tidyEl.checked)return t;
-  t=t.replace(/^kill\b\s*/i,'Take down ');
   t=t.charAt(0).toUpperCase()+t.slice(1);
   if(!/[.!?:]$/.test(t))t+='.';
   return t;
@@ -136,14 +140,12 @@ function scale(){
   sheet.style.transform='scale('+k+')';
   stage.style.height=(sheet.offsetHeight*k)+'px';
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify({day:dayEl.value,who:whoEl.value,tasks:tasksEl.value,tidy:tidyEl.checked}))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){dayEl.value=s.day||'';whoEl.value=s.who||'';tasksEl.value=s.tasks||'';tidyEl.checked=s.tidy!==false;return true}}catch(e){}return false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({day:dayEl.value,who:whoEl.value,tasks:tasksEl.value}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){dayEl.value=s.day||'';whoEl.value=s.who||'';tasksEl.value=s.tasks||'';return true}}catch(e){}return false}
 if(!load()){
-  dayEl.value=todayLabel();whoEl.value='Day stockers';
-  tasksEl.value="Work the load on the floor in the backroom\nOrganize tonight's backstock on the backstock U-boat\n\nWork the cereal shippers in dairy to the shelf\nkill coffee mate from the dump bins\n\nPick up backstock on aisles 8, 4 and 3";
+  dayEl.value=todayLabel();
 }
 [dayEl,whoEl,tasksEl].forEach(el=>el.addEventListener('input',render));
-tidyEl.addEventListener('change',render);
 $('today').addEventListener('click',()=>{dayEl.value=todayLabel();render()});
 $('clear').addEventListener('click',()=>{tasksEl.value='';render();tasksEl.focus()});
 $('print').addEventListener('click',()=>{try{window.print()}catch(e){$('status').textContent='Printing is blocked here. Open the page in Safari or Chrome to print.'}});
