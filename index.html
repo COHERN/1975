@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store 1975 Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&display=swap">
+<style>
+:root{--ink:#111;--mute:#666;--bg:#f2f2f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Jost,Futura,"Century Gothic",sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 18px 48px}
+header{border-bottom:3px solid #111;padding-bottom:14px;margin-bottom:26px}
+h1{margin:0;font-size:clamp(34px,9vw,56px);font-weight:700;letter-spacing:.12em;line-height:1}
+header p{margin:10px 0 0;color:var(--mute);font-weight:700;letter-spacing:.06em;font-size:14px}
+nav{display:grid;gap:14px}
+a.tool{display:flex;align-items:center;gap:18px;background:#fff;border:2px solid #111;border-radius:14px;padding:20px 22px;color:inherit;text-decoration:none;transition:transform .12s,box-shadow .12s}
+a.tool:hover{transform:translateY(-2px);box-shadow:0 6px 0 #111}
+a.tool:focus-visible{outline:3px solid #9bb7ff;outline-offset:3px}
+.num{flex:none;width:54px;height:54px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:700;font-size:22px;letter-spacing:.04em}
+.tool h2{margin:0;font-size:22px;letter-spacing:.1em;font-weight:700}
+.tool p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.go{margin-left:auto;font-size:26px;font-weight:700}
+footer{margin-top:30px;color:var(--mute);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){a.tool{transition:none}a.tool:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>STORE 1975</h1>
+    <p>TOOLS</p>
+  </header>
+  <nav aria-label="Tools">
+    <a class="tool" href="walk/">
+      <span class="num" aria-hidden="true">W</span>
+      <span><h2>WALK NOTES</h2><p>Department walk notes and photos, printed per department.</p></span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="tool" href="load-check/">
+      <span class="num" aria-hidden="true">L</span>
+      <span><h2>LOAD CHECK</h2><p>Hours, crew and load count. See if the load gets thrown.</p></span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="tool" href="daily-list/">
+      <span class="num" aria-hidden="true">D</span>
+      <span><h2>DAILY LIST</h2><p>Type tasks, print a checklist for the shift.</p></span>
+      <span class="go" aria-hidden="true">&rarr;</span>
+    </a>
+  </nav>
+  <footer>Add this page to your home screen for one-tap access.</footer>
+</main>
+</body>
+</html>
