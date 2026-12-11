@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Load Check</title>
+<meta name="claude:search" content="A simple night crew load calculator. Enter hours scheduled and the load count, and it shows how many cases the crew can throw after time for facing and cleanup and how many won't get done. Bold black and white, built for a phone.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&display=swap">
+<style>
+/* VOICE: one question, one answer
+   IDEA: the math on the back of the communication form
+   PICTURE: a big answer box under three inputs
+   COLOUR and TYPE: black on white, box flips black when short; Jost bold
+   LAYOUT: one centered column, phone first */
+:root{--ink:#111;--mute:#666;--line:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.4 Jost,Futura,"Century Gothic",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:480px;margin:0 auto;padding:24px 18px 40px}
+h1{font-size:28px;letter-spacing:.12em;margin:0 0 20px;font-weight:700}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #ddd}
+.f label{font-weight:700;font-size:18px}
+.f small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.f small.ex{font-style:italic;margin-top:2px}
+input{width:100%;height:52px;font:700 22px Jost,Futura,sans-serif;text-align:right;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input:focus{outline:3px solid #9bb7ff;outline-offset:1px}
+.res{margin-top:22px;border:2px solid var(--line);border-radius:14px;padding:18px}
+.res .big{font-size:34px;font-weight:700;line-height:1.1}
+.res .line{font-size:17px;margin-top:8px}
+.res .each{font-size:20px;font-weight:700;margin-top:10px}
+.res .each:empty{display:none}
+.res .math{font-size:14px;color:var(--mute);margin-top:10px}
+.res.short{background:#111;color:#fff}
+.res.short .math{color:#bbb}
+.fix{margin:14px 0 0;padding:12px 0 0 20px;border-top:1px solid #555;font-size:16px}
+.fix:empty{display:none}
+.fix li{margin-bottom:6px}
+</style>
+<style>.homelink{display:inline-block;margin:0 0 10px;font:700 14px Jost,Futura,sans-serif;color:#666;text-decoration:none;padding:6px 0}.homelink:hover{color:#111}@media print{.homelink{display:none!important}}</style>
+</head>
+<body>
+<main>
+  <a class="homelink" href="../">&larr; All tools</a>
+  <h1>LOAD CHECK</h1>
+  <div class="f"><label for="sched">Hours scheduled<small>NC form total, minus call-outs for the true number</small><small class="ex">27.5 − 7.5 call-out = 20</small></label><input id="sched" type="number" inputmode="decimal" min="0" step="0.25"></div>
+  <div class="f"><label for="ppl">Crew working</label><input id="ppl" type="number" inputmode="numeric" min="0"></div>
+  <div class="f"><label for="cases">Load count<small>Cases, from Where's My Order</small></label><input id="cases" type="number" inputmode="numeric" min="0"></div>
+  <section class="res" id="res" aria-live="polite"><div class="big" id="big"></div><div class="line" id="line"></div><div class="each" id="each"></div><div class="math" id="math"></div><ol class="fix" id="fix"></ol></section>
+</main>
+<script>
+{
+const RATE=40;
+const $=id=>document.getElementById(id);
+const IDS=["sched","ppl","cases"];
+const fmt=n=>(Math.round(n*100)/100).toString();
+const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+// the last 2 hrs of the night, everyone faces and cleans: 2 hrs x every person
+const FACE=2;
+// about how many cases come on one pallet (used for the breakdown suggestion)
+const PALLET=100;
+function calc(){
+  const cases=num("cases"),sched=num("sched"),ppl=Math.round(num("ppl"));
+  const res=$("res");res.classList.remove("short");$("fix").innerHTML="";$("each").textContent="";$("math").textContent="";$("line").textContent="";
+  if(!sched||!ppl){$("big").textContent=sched?"Enter crew working":"Enter hours scheduled";return}
+  if(ppl>1&&sched<ppl*4){res.classList.add("short");$("big").textContent="Check hours scheduled";$("line").textContent="Enter everyone's hours added up. Example: "+ppl+" people × 8 hrs = "+(ppl*8)+".";return}
+  // everyone stops throwing for the last 2 hrs of their shift to face and clean
+  const work=Math.max(0,sched-ppl*FACE);
+  const can=Math.floor(work*RATE);
+  $("big").textContent="Can throw "+can.toLocaleString()+" cases";
+  if(!work){res.classList.add("short");$("line").textContent="Not enough hours to throw. Face and clean only.";return}
+  if(!cases){$("line").textContent="Enter the load count.";$("each").textContent="About "+Math.floor(can/ppl)+" cases each";return}
+  const left=cases-can;
+  $("each").textContent="About "+Math.round(cases/ppl)+" cases each";
+  if(left>20){
+    res.classList.add("short");
+    $("line").textContent="Load is "+cases.toLocaleString()+". "+left.toLocaleString()+" left over.";
+    $("each").textContent="About "+Math.floor(can/ppl)+" cases each";
+    const pal=Math.max(1,Math.floor(can/PALLET));
+    $("fix").innerHTML="<li>Break down about "+pal+" pallet"+(pal===1?"":"s")+". Leave the rest wrapped and staged in the back.</li>"
+      +"<li>Throw regular aisles first. Leave bulk aisles (paper, water, soda) for last.</li>"
+      +"<li>Last 2 hrs: face and clean.</li>";
+  }
+  else if(left>-20){$("line").textContent="Load is "+cases.toLocaleString()+". It'll be close.";}
+  else{$("line").textContent="Load is "+cases.toLocaleString()+". "+fmt(-left/RATE)+" hrs extra.";}
+}
+try{const s=JSON.parse(localStorage.getItem("lc9")||"null");if(s)IDS.forEach((id,k)=>{if(s[k])$(id).value=s[k]})}catch(e){}
+IDS.forEach(id=>$(id).addEventListener("input",()=>{calc();try{localStorage.setItem("lc9",JSON.stringify(IDS.map(i=>$(i).value)))}catch(e){}}));
+calc();
+}
+</script>
+</body>
+</html>
