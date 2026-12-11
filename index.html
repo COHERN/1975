@@ -3,53 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Store 1975 Tools</title>
+<title>Daily List</title>
+<meta name="claude:search" content="A daily task list maker. Type a day, who the list is for and tasks one per line, with a blank line between areas, and it lays them out as a printable checklist page with checkboxes. Bold spaced Futura-style heading, clean black on white, made to print on letter paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&display=swap">
 <style>
-:root{--ink:#111;--mute:#666;--bg:#f2f2f2}
-*{box-sizing:border-box}
+/* VOICE: plain shop-floor checklist, black on white
+   IDEA: the printed task sheet a manager hands a stocker
+   PICTURE: the letter page itself, live, beside the inputs
+   COLOUR and TYPE: white, ink, one grey; Jost (Futura look) bold, spaced caps title
+   LAYOUT: inputs column, page preview; stacked on phones */
+:root{--ink:#111;--mute:#666;--line:#d4d4d4;--bg:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Jost,Futura,"Century Gothic",sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 18px 48px}
-header{border-bottom:3px solid #111;padding-bottom:14px;margin-bottom:26px}
-h1{margin:0;font-size:clamp(34px,9vw,56px);font-weight:700;letter-spacing:.12em;line-height:1}
-header p{margin:10px 0 0;color:var(--mute);font-weight:700;letter-spacing:.06em;font-size:14px}
-nav{display:grid;gap:14px}
-a.tool{display:flex;align-items:center;gap:18px;background:#fff;border:2px solid #111;border-radius:14px;padding:20px 22px;color:inherit;text-decoration:none;transition:transform .12s,box-shadow .12s}
-a.tool:hover{transform:translateY(-2px);box-shadow:0 6px 0 #111}
-a.tool:focus-visible{outline:3px solid #9bb7ff;outline-offset:3px}
-.num{flex:none;width:54px;height:54px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:700;font-size:22px;letter-spacing:.04em}
-.tool h2{margin:0;font-size:22px;letter-spacing:.1em;font-weight:700}
-.tool p{margin:3px 0 0;color:var(--mute);font-size:15px}
-.go{margin-left:auto;font-size:26px;font-weight:700}
-footer{margin-top:30px;color:var(--mute);font-size:13px;text-align:center}
-@media (prefers-reduced-motion:reduce){a.tool{transition:none}a.tool:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;max-width:1200px;margin:0 auto;padding:24px 16px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>.homelink{display:inline-block;margin:0 0 10px;font:700 14px Jost,Futura,sans-serif;color:#666;text-decoration:none;padding:6px 0}.homelink:hover{color:#111}@media print{.homelink{display:none!important}}</style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>STORE 1975</h1>
-    <p>TOOLS</p>
-  </header>
-  <nav aria-label="Tools">
-    <a class="tool" href="walk/">
-      <span class="num" aria-hidden="true">W</span>
-      <span><h2>WALK NOTES</h2><p>Department walk notes and photos, printed per department.</p></span>
-      <span class="go" aria-hidden="true">&rarr;</span>
-    </a>
-    <a class="tool" href="load-check/">
-      <span class="num" aria-hidden="true">L</span>
-      <span><h2>LOAD CHECK</h2><p>Hours, crew and load count. See if the load gets thrown.</p></span>
-      <span class="go" aria-hidden="true">&rarr;</span>
-    </a>
-    <a class="tool" href="daily-list/">
-      <span class="num" aria-hidden="true">D</span>
-      <span><h2>DAILY LIST</h2><p>Type tasks, print a checklist for the shift.</p></span>
-      <span class="go" aria-hidden="true">&rarr;</span>
-    </a>
-  </nav>
-  <footer>Add this page to your home screen for one-tap access.</footer>
-</main>
+<style>
+.ctl h1{font-size:26px;letter-spacing:.12em;margin:0 0 4px;font-weight:700}
+.ctl p.hint{margin:0 0 16px;color:var(--mute);font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,textarea,select{width:100%;font:500 16px/1.4 inherit;font-family:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:340px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid #9bb7ff;outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:700 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer}
+button.main{background:#111;color:#fff}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
+.chk input{width:20px;height:20px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<div class="wrap">
+<section class="ctl" aria-label="List details">
+  <a class="homelink" href="../">&larr; All tools</a>
+  <h1>DAILY LIST</h1>
+  <p class="hint">One task per line. Leave a blank line between areas.</p>
+  <label for="day">Day</label>
+  <input id="day" autocomplete="off">
+  <label for="who">For</label>
+  <input id="who" list="whoList" autocomplete="off" placeholder="Day stockers">
+  <datalist id="whoList"><option value="Day stockers"><option value="Night crew"><option value="AGM"><option value="Head clerk"><option value="Frozen"><option value="Dairy"></datalist>
+  <label for="tasks">Tasks</label>
+  <textarea id="tasks" spellcheck="true"></textarea>
+  <label class="chk"><input type="checkbox" id="tidy" checked> Clean up wording ("kill" becomes "take down", capitals, periods)</label>
+  <div class="row">
+    <button class="main" id="print" type="button">Print</button>
+    <button id="today" type="button">Today</button>
+    <button id="clear" type="button">Clear tasks</button>
+  </div>
+  <p class="note" id="status"></p>
+</section>
+<style>
+.stage{overflow:hidden}
+.sheet{width:8.5in;height:11in;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.15);padding:.62in .7in;transform-origin:top left;position:relative}
+.sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111;padding-bottom:8px}
+.sh h2{margin:0;font-size:28pt;font-weight:700;letter-spacing:.12em;line-height:1}
+.sh span{font-size:14pt;font-weight:700}
+.list{margin-top:6px}
+.grp{margin-top:var(--gg)}
+.t{display:flex;gap:12pt;align-items:flex-start;font-size:var(--fs);line-height:1.25;font-weight:700;margin-top:var(--tg)}
+.t i{flex:none;width:.78em;height:.78em;border:1.3px solid #111;margin-top:.2em}
+.empty{color:#999;font-size:14pt;margin-top:24px}
+@media print{
+  @page{size:letter;margin:0}
+  body{background:#fff}
+  .ctl{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  .stage{height:auto!important;overflow:visible}
+  .sheet{box-shadow:none;transform:none!important}
+}
+</style>
+<section class="stage" id="stage" aria-label="Printable page preview">
+  <div class="sheet" id="sheet">
+    <div class="sh"><h2 id="pDay"></h2><span id="pWho"></span></div>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const dayEl=$('day'),whoEl=$('who'),tasksEl=$('tasks'),tidyEl=$('tidy');
+const sheet=$('sheet'),list=$('list'),stage=$('stage');
+const KEY='dailyList.v1';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function todayLabel(){const d=new Date();return d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' '+(d.getMonth()+1)+'/'+d.getDate();}
+function tidy(t){
+  t=t.trim().replace(/\s+/g,' ');
+  if(!tidyEl.checked)return t;
+  t=t.replace(/^kill\b\s*/i,'Take down ');
+  t=t.charAt(0).toUpperCase()+t.slice(1);
+  if(!/[.!?:]$/.test(t))t+='.';
+  return t;
+}
+function groups(){
+  const out=[];let cur=[];
+  for(const raw of tasksEl.value.split('\n')){
+    const line=raw.replace(/^\s*([-*•]|\d+[.)])\s*/,'');
+    if(!line.trim()){if(cur.length){out.push(cur);cur=[];}continue;}
+    cur.push(tidy(line));
+  }
+  if(cur.length)out.push(cur);
+  return out;
+}
+function render(){
+  $('pDay').textContent=(dayEl.value||todayLabel()).toUpperCase();
+  $('pWho').textContent=whoEl.value;
+  const g=groups();
+  list.innerHTML=g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>').join(''):'<p class="empty">Your tasks show up here.</p>';
+  fit(g.reduce((n,x)=>n+x.length,0));
+  save(); scale();
+}
+// shrink type until the list fits on one page
+function fit(n){
+  const avail=sheet.clientHeight-parseFloat(getComputedStyle(sheet).paddingBottom)-list.offsetTop;
+  let fs=15,ok=false;
+  for(;fs>=10;fs-=.5){
+    sheet.style.setProperty('--fs',fs+'pt');
+    sheet.style.setProperty('--tg',(fs*.62)+'pt');
+    sheet.style.setProperty('--gg',(fs*.9)+'pt');
+    if(list.scrollHeight<=avail){ok=true;break;}
+  }
+  $('status').textContent=n?(ok?n+' task'+(n===1?'':'s')+', fits on one page.':'Too long for one page. It will run onto a second page.'):'';
+}
+function scale(){
+  if(matchMedia('print').matches)return;
+  const k=Math.min(1,stage.clientWidth/sheet.offsetWidth);
+  sheet.style.transform='scale('+k+')';
+  stage.style.height=(sheet.offsetHeight*k)+'px';
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({day:dayEl.value,who:whoEl.value,tasks:tasksEl.value,tidy:tidyEl.checked}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){dayEl.value=s.day||'';whoEl.value=s.who||'';tasksEl.value=s.tasks||'';tidyEl.checked=s.tidy!==false;return true}}catch(e){}return false}
+if(!load()){
+  dayEl.value=todayLabel();whoEl.value='Day stockers';
+  tasksEl.value="Work the load on the floor in the backroom\nOrganize tonight's backstock on the backstock U-boat\n\nWork the cereal shippers in dairy to the shelf\nkill coffee mate from the dump bins\n\nPick up backstock on aisles 8, 4 and 3";
+}
+[dayEl,whoEl,tasksEl].forEach(el=>el.addEventListener('input',render));
+tidyEl.addEventListener('change',render);
+$('today').addEventListener('click',()=>{dayEl.value=todayLabel();render()});
+$('clear').addEventListener('click',()=>{tasksEl.value='';render();tasksEl.focus()});
+$('print').addEventListener('click',()=>{try{window.print()}catch(e){$('status').textContent='Printing is blocked here. Open the page in Safari or Chrome to print.'}});
+window.addEventListener('resize',scale);
+window.addEventListener('beforeprint',()=>{sheet.style.transform='none';});
+window.addEventListener('afterprint',scale);
+if(document.fonts)document.fonts.ready.then(render);
+render();
+}
+</script>
 </body>
 </html>
