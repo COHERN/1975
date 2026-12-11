@@ -17,7 +17,11 @@
 body{margin:0;background:#f2f2f2;color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 main{max-width:1240px;margin:0 auto;padding:24px 16px 40px}
-main>*{max-width:400px}
+main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 24px;align-items:start}
+.ins{min-width:0}
+.res{margin-top:0!important;min-height:280px!important}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.res{margin-top:22px!important;min-height:100px!important}}
+@media(min-width:861px){.res{padding:28px 32px!important}.res .big{font-size:44px!important}.res .line{font-size:19px!important}.res .each{font-size:24px!important}.res .math{font-size:17px!important;max-width:520px}.fix{font-size:18px!important}}
 h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 .hint{margin:0 0 10px;color:var(--mute);font-size:14px}
 .f{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #d4d4d4}
@@ -64,14 +68,22 @@ input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing
 <style>
 #day,.f input,.res .big{font-family:"Space Mono","Courier New",monospace!important;font-weight:700!important}
 </style>
+<style>
+input.num{display:block;width:100%;height:auto;margin-top:12px;font:700 16px/1.4 "Space Mono","Courier New",monospace;text-align:left;padding:10px 12px;border:1.5px solid #222;border-radius:8px;background:#fff}
+input.num::placeholder{font-family:Futura,Jost,"Century Gothic",sans-serif;color:#999}
+.ins h1{margin-bottom:10px}
+@media(max-width:860px){.res{margin-top:16px!important}}
+</style>
 </head>
 <body>
 <nav class="topnav" aria-label="Tools"><div class="in"><a href="./">NOTES</a><a href="load-check.html" aria-current="page">LOAD</a><a href="signs.html">SIGNS</a></div></nav>
 <main>
+  <div class="ins">
   <h1>LOAD</h1>
-  <div class="f"><label for="sched">Hours</label><input id="sched" type="number" inputmode="decimal" min="0" step="0.25"></div>
-  <div class="f"><label for="ppl">Headcount</label><input id="ppl" type="number" inputmode="numeric" min="0"></div>
-  <div class="f"><label for="cases">Load count</label><input id="cases" type="number" inputmode="numeric" min="0"></div>
+  <input id="sched" class="num" type="number" inputmode="decimal" min="0" step="0.25" placeholder="Hours" aria-label="Hours">
+  <input id="ppl" class="num" type="number" inputmode="numeric" min="0" placeholder="Headcount" aria-label="Headcount">
+  <input id="cases" class="num" type="number" inputmode="numeric" min="0" placeholder="Load count" aria-label="Load count">
+  </div>
   <section class="res" id="res" aria-live="polite"><div class="big" id="big"></div><div class="line" id="line"></div><div class="line" id="lline"></div><div class="each" id="each"></div><div class="math" id="math"></div><ol class="fix" id="fix"></ol></section>
 </main>
 <script>
@@ -87,10 +99,36 @@ const PALLET=100;   // about 100 cases on a pallet
 const CLOSE=20;     // within 20 cases counts as close
 const half=n=>Math.round(n*2)/2;
 const hrs=n=>fmt(n)+(n===1?" hr":" hrs");
+const SHIFT=8;
+const up4=n=>Math.ceil(n*4)/4;
+function needs(load,ppl){
+  const res=$("res");
+  const onLoad=up4(load/RATE);
+  // with no headcount, use 8-hour shifts: each person gives 6 hrs on the load
+  if(!ppl)ppl=Math.max(1,Math.ceil(onLoad/(SHIFT-FACE)));
+  const face=ppl*FACE,total=onLoad+face,per=total/ppl;
+  $("big").textContent=fmt(total)+" hrs";
+  $("line").textContent="To throw "+load.toLocaleString()+" cases at "+RATE+" an hour";
+  $("math").innerHTML='<div><span>Hours on the load</span><b>'+fmt(onLoad)+'</b></div>'+
+    '<div><span>Facing + cleanup ('+FACE+' each)</span><b>+ '+fmt(face)+'</b></div>'+
+    '<div class="tot"><span>Hours needed</span><b>'+fmt(total)+'</b></div>';
+  if(num("ppl")&&per>12){
+    res.classList.add("short");
+    const need=Math.ceil(onLoad/(SHIFT-FACE));
+    $("lline").textContent=fmt(Math.round(per*4)/4)+" hrs each is too much for "+ppl+".";
+    $("each").textContent="Schedule "+need+" people × "+SHIFT+" hrs";
+    return}
+  $("each").textContent=ppl+(ppl===1?" person":" people")+", about "+fmt(Math.round(per*4)/4)+" hrs each";
+}
 function calc(){
-  const sched=num("sched"),ppl=Math.round(num("ppl")),load=Math.floor(num("cases"));
+  const sched=num("sched"),load=Math.floor(num("cases"));let ppl=Math.round(num("ppl"));
   const res=$("res");res.classList.remove("short");
   ["big","line","lline","each"].forEach(k=>$(k).textContent="");$("math").innerHTML="";$("fix").innerHTML="";
+  // only the load is known: work out the hours and people it takes
+  if(load&&!sched){needs(load,ppl);return}
+  // hours and load but no headcount: assume 8-hour shifts
+  let assumed=false;
+  if(sched&&!ppl&&load){ppl=Math.max(1,Math.round(sched/8));assumed=true}
   if(!sched||!ppl)return;
   // typo guards: under 4 hrs a person, or over 12 hrs a person
   if((ppl>1&&sched<ppl*4)||sched>ppl*12){

@@ -94,6 +94,12 @@ input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing
 <style>
 #day,.f input,.res .big{font-family:"Space Mono","Courier New",monospace!important;font-weight:700!important}
 </style>
+<style>
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btns>button,.btns>.pick,.btns>.pick>button{width:100%;margin:0}
+.btns .pick{display:flex}
+</style>
+<style>.thumbs:empty{display:none}</style>
 </head>
 <body>
 <nav class="topnav" aria-label="Tools"><div class="in"><a href="./" aria-current="page">NOTES</a><a href="load-check.html">LOAD</a><a href="signs.html">SIGNS</a></div></nav>
@@ -105,16 +111,15 @@ input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing
 
   <input id="dept" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name" style="margin-top:12px">
   <div class="chips" id="chips" role="group" aria-label="Your departments" style="margin-top:10px"></div>
-  <div class="row"><button id="addDept" type="button">New note</button></div>
 
   <textarea id="notes" aria-label="Notes" style="margin-top:12px" autocapitalize="sentences"></textarea>
 
-  <span class="lab">Photos</span>
-  <span class="pick"><button type="button" tabindex="-1" aria-hidden="true">Add photos</button><input type="file" id="photos" accept="image/*" multiple aria-label="Add photos"></span>
   <div class="thumbs" id="thumbs"></div>
 
-  <div class="row" style="margin-top:22px">
+  <div class="btns">
     <button class="main" id="printOne" type="button">Print</button>
+    <button id="addDept" type="button">New note</button>
+    <span class="pick"><button type="button" tabindex="-1" aria-hidden="true">Add photos</button><input type="file" id="photos" accept="image/*" multiple aria-label="Add photos"></span>
     <button id="clearDept" type="button">Delete</button>
   </div>
   <p class="status" id="status" aria-live="polite"></p>

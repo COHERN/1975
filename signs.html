@@ -48,6 +48,11 @@ button.main{background:#111;color:#fff}
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap">
+<style>
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btns>button,.btns>.pick,.btns>.pick>button{width:100%;margin:0}
+.btns .pick{display:flex}
+</style>
 </head>
 <body>
 <nav class="topnav" aria-label="Tools"><div class="in"><a href="./">NOTES</a><a href="load-check.html">LOAD</a><a href="signs.html" aria-current="page">SIGNS</a></div></nav>
@@ -55,11 +60,9 @@ button.main{background:#111;color:#fff}
 <section class="ctl" aria-label="Signs">
   <h1>SIGNS</h1>
   <div id="list"></div>
-  <div class="row">
-    <button id="add" type="button">New sign</button>
-  </div>
-  <div class="row">
+  <div class="btns">
     <button class="main" id="printAll" type="button">Print</button>
+    <button id="add" type="button">New sign</button>
   </div>
   <p class="status" id="status" aria-live="polite"></p>
 </section>
@@ -68,7 +71,6 @@ button.main{background:#111;color:#fff}
 </section>
 </div>
 <div id="printArea" aria-hidden="true"></div>
-<svg id="measure" aria-hidden="true"><text id="mt"></text></svg>
 
 <script>
 {
@@ -81,8 +83,8 @@ let S={signs:[{big:'',small:''}]};
 
 /* same geometry as the printed U-boat signs (points, landscape letter) */
 const W=792,H=612,M=72,PAD=38,CUT=18,XL=M+PAD,XR=W-M-PAD,USE=XR-XL-40;
-const mt=$('mt');
-function tw(t,size){mt.setAttribute('font-family',FONT);mt.setAttribute('font-weight','700');mt.setAttribute('font-size',size);mt.textContent=t;return t?mt.getComputedTextLength():0;}
+const ctx=document.createElement('canvas').getContext('2d');
+function tw(t,size){if(!t)return 0;ctx.font='700 '+size+'px '+FONT;return ctx.measureText(t).width;}
 function wrap(t,size,w){const out=[];let cur='';for(const word of t.split(/\s+/).filter(Boolean)){const test=(cur+' '+word).trim();if(tw(test,size)<=w)cur=test;else{if(cur)out.push(cur);cur=word;}}if(cur)out.push(cur);return out;}
 function balance2(t,size){const w=t.split(/\s+/).filter(Boolean);if(w.length<2)return[t];let best=1,bv=1e9;for(let i=1;i<w.length;i++){const v=Math.max(tw(w.slice(0,i).join(' '),size),tw(w.slice(i).join(' '),size));if(v<bv){bv=v;best=i;}}return[w.slice(0,best).join(' '),w.slice(best).join(' ')];}
 
