@@ -104,6 +104,25 @@ input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing
 </style>
 <style>.thumbs:empty{display:none}</style>
 <style>#day{display:block;width:100%;margin-top:0;cursor:pointer;text-transform:uppercase}#day::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}</style>
+<style>
+/* keep every box the same width and height on iPad/iPhone */
+.ctl input,.ctl textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-left:0;margin-right:0}
+.ctl input{min-height:46px;font-size:16px;padding:10px 12px}
+#day{-webkit-appearance:none;appearance:none;line-height:1.4;text-align:left;background:#fff}
+#day::-webkit-date-and-time-value{text-align:left;margin:0}
+#day::-webkit-datetime-edit{padding:0}
+#dept{margin-top:12px!important}
+#notes{margin-top:12px!important}
+</style>
+<style>
+/* print: let the printer's own margins win so nothing shrinks or spills onto a blank page */
+@media print{
+  @page{size:letter;margin:.5in}
+  html,body{width:auto!important;margin:0!important;padding:0!important}
+  #printArea .sheet{width:auto!important;height:auto!important;min-height:0!important;padding:0!important;overflow:visible!important;box-shadow:none!important}
+}
+</style>
+<style>.sh span{text-align:right}.sh .ts{display:block;font:700 10pt "Space Mono","Courier New",monospace;margin-top:3pt}</style>
 </head>
 <body>
 <nav class="topnav" aria-label="Tools"><div class="in"><a href="./" aria-current="page">NOTES</a><a href="load-check.html">LOAD</a><a href="signs.html">SIGNS</a><a href="daily.html">DAILY</a><a href="safety.html">FOOD SAFETY</a><a href="glossary.html">GLOSSARY</a></div></nav>
@@ -172,7 +191,8 @@ function listSheet(d){
   const s=document.createElement('div');s.className='sheet';
   const g=parse(d.notes);
   const fs=(d.fs||[]);
-  s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'</span></div><div class="list">'+
+  const now=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'<small class="ts">'+esc(now)+'</small></span></div><div class="list">'+
     (fs.length?'<div class="fs"><div class="fsh">Food safety</div>'+fs.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>':'')+
     (g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>').join(''):'')+'</div>';
   return s;

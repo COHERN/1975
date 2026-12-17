@@ -53,6 +53,13 @@ button.main{background:#111;color:#fff}
 .btns>button,.btns>.pick,.btns>.pick>button{width:100%;margin:0}
 .btns .pick{display:flex}
 </style>
+<style>
+@media print{
+  @page{size:letter landscape;margin:0}
+  #printArea .sheet{width:100%!important;height:auto!important;box-shadow:none!important}
+  #printArea .sheet svg{width:100%!important;height:auto!important;max-height:100vh}
+}
+</style>
 </head>
 <body>
 <nav class="topnav" aria-label="Tools"><div class="in"><a href="./">NOTES</a><a href="load-check.html">LOAD</a><a href="signs.html" aria-current="page">SIGNS</a><a href="daily.html">DAILY</a><a href="safety.html">FOOD SAFETY</a><a href="glossary.html">GLOSSARY</a></div></nav>
