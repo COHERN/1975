@@ -29,10 +29,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Futura,Jos
 main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
 main>*{max-width:820px}
 h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .tabs button{min-height:44px;padding:0 2px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.04em;cursor:pointer}
 .tabs button[aria-selected="true"]{background:#111;color:#fff}
 .date{font:700 15px "Space Mono","Courier New",monospace;margin:18px 0 6px;text-transform:uppercase}
+.score{font:700 15px "Space Mono","Courier New",monospace;margin:0 0 6px;text-transform:uppercase}
 h2{font-size:13px;letter-spacing:.1em;margin:18px 0 6px;font-weight:700;text-transform:uppercase}
 h2 span{font-family:"Space Mono","Courier New",monospace;margin-right:8px}
 ul{list-style:none;margin:0;padding:0;background:#fff;border:1.5px solid #222;border-radius:8px}
@@ -43,7 +44,8 @@ li label{cursor:pointer;font-weight:700}
 li .sev{display:inline-block;margin:0 8px 4px 0;padding:2px 6px;border-radius:4px;font:700 10.5px/1.2 "Space Mono","Courier New",monospace;letter-spacing:.04em;vertical-align:2px}
 li .sev.maj{background:#eb0000;color:#fff}
 li .sev.min{background:#ffc000;color:#111}
-@media print{li .sev{-webkit-print-color-adjust:exact;print-color-adjust:exact}li .sev.maj{background:#000;color:#fff}li .sev.min{background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000}}
+li .sev.low{background:#d9d9d9;color:#111}
+@media print{li .sev{-webkit-print-color-adjust:exact;print-color-adjust:exact}li .sev.maj{background:#000;color:#fff}li .sev.min{background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000}li .sev.low{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #000;border-radius:10px}}
 li .ex{display:block;margin-top:3px;font-weight:500;font-size:14px;color:#777}
 li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
 li .h{font:700 12px "Space Mono","Courier New",monospace;border:1.5px solid #111;border-radius:4px;padding:1px 5px;align-self:start}
@@ -77,6 +79,7 @@ li.done .h{opacity:.4}
   <h1>FOOD SAFETY</h1>
   <div class="tabs" id="tabs" role="tablist" aria-label="Area"></div>
   <p class="date" id="date"></p>
+  <p class="score" id="score"></p>
   <div id="out"></div>
   <div class="btns"><button type="button" class="main" id="print">Print</button><button type="button" id="send">Send to notes</button><button type="button" id="reset">Reset</button></div>
   <p class="status" id="status" aria-live="polite"></p>
@@ -98,15 +101,16 @@ const DEPT=[
     ["Gloves reused",ALL,"e.g. gloves removed and put back on"]]],
   ["Hot holding (135°F or above)",[
     ["Prep area: hot food below 135°F","D","e.g. rotisserie chicken in the warmer reads 120°F"],
-    ["Sales floor: hot case below 135°F","D","e.g. fried chicken in the hot case reads 125°F"]]],
+    ["Sales floor: hot case below 135°F","D","e.g. fried chicken in the hot case reads 125°F"],
+    ["Time as a public health control not marked","D","e.g. hot product below 135°F with no discard time on a timer or log"]]],
   ["Cold holding (41°F or below)",[
     ["Prep area: cold food above 41°F",ALL,"e.g. cut fruit or sliced meat held at room temperature"],
-    ["Sales floor: cold case above 41°F",ALL,"e.g. case stocked above the load line, product reads 45°F"]]],
+    ["Sales floor: cold case above 41°F",ALL+"GE","e.g. case stocked above the load line, product reads 45°F"]]],
   ["Date marking",[
     ["Prep area: expired ready-to-eat food",ALL,"e.g. opened sauce or prepared food past its use-by date"],
-    ["Sales floor: expired ready-to-eat food",ALL,"e.g. prior-day cut fruit still in the case"],
+    ["Sales floor: expired ready-to-eat food",ALL+"GE","e.g. prior-day cut fruit still in the case"],
     ["Food held over 24 hours without a date mark",ALL,"e.g. opened cheese with no label, cold protein without dated parchment"],
-    ["Sales floor: product out of date or missing a date",ALL,"e.g. package with no sell-by label"]]],
+    ["Sales floor: product out of date or missing a date",ALL+"GE","e.g. package with no sell-by label"]]],
   ["Cross-contamination",[
     ["Food uncovered with overhead contamination risk",ALL,"e.g. open product under leaking plumbing, condensation or a cardboard box"],
     ["Raw animal foods stored above other foods","DM","e.g. raw chicken stored above deli meat or beef"],
@@ -133,7 +137,7 @@ const DEPT=[
     ["Improper wash, rinse, sanitize procedure",ALL,"e.g. sanitize step skipped, or items towel-dried"],
     ["Dish machine final rinse below 180°F","B","e.g. gauge reads 165°F"]]],
   ["Pests",[
-    ["Evidence of pests observed",ALL,"e.g. droppings, flies in the back room, insects in traps"]]],
+    ["Evidence of pests observed",ALL+"GE","e.g. droppings, flies in the back room, insects in traps"]]],
   ["Hand sinks",[
     ["Hand sink not supplied",ALL,"e.g. out of soap or paper towels"],
     ["Hand sink used for other purposes",ALL,"e.g. used to dump liquids, rinse utensils or store items"],
@@ -147,13 +151,13 @@ const DEPT=[
     ["Food thawing by an unapproved method","DM","e.g. thawing at room temperature or in standing water"],
     ["Vacuum-packed raw fish thawing while sealed","M","e.g. package not opened before thawing"]]],
   ["Chemicals",[
-    ["Chemicals improperly stored",ALL,"e.g. chemicals stored above food or packaging"],
-    ["Chemicals not labeled",ALL,"e.g. unlabeled spray bottle"],
-    ["Chemicals improperly used or dispensed",ALL,"e.g. degreaser used on a food contact surface"]]],
+    ["Chemicals improperly stored",ALL+"GE","e.g. chemicals stored above food or packaging"],
+    ["Chemicals not labeled",ALL+"GE","e.g. unlabeled spray bottle"],
+    ["Chemicals improperly used or dispensed",ALL+"GE","e.g. degreaser used on a food contact surface"]]],
   ["Floors and drains",[
-    ["Floors soiled",ALL,"e.g. buildup under racks or equipment"],
-    ["Drains soiled",ALL,"e.g. food buildup, or a missing basket or cover"],
-    ["Standing water observed",ALL,"e.g. water pooled under a sink or case"]]],
+    ["Floors soiled",ALL+"GE","e.g. buildup under racks or equipment"],
+    ["Drains soiled",ALL+"GE","e.g. food buildup, or a missing basket or cover"],
+    ["Standing water observed",ALL+"GE","e.g. water pooled under a sink or case"]]],
   ["Storage and equipment",[
     ["Clean items stored wet or in an unsanitary manner",ALL,"e.g. pans stacked while still wet"],
     ["In-use utensils stored improperly",ALL,"e.g. scoop handle buried in product"],
@@ -161,15 +165,25 @@ const DEPT=[
     ["Knives or utensils damaged or rusted",ALL,"e.g. rust on a knife blade"],
     ["Unapproved utensils or surfaces",ALL,"e.g. wooden spoon or wood-handled knife"],
     ["Food contact surface damaged",ALL,"e.g. cracked table top or chipped container"]]],
+  ["Non-food contact surfaces and facility",[
+    ["Non-food contact surfaces soiled",ALL+"GE","e.g. hand sink, faucet, cold case, walls, shelving or equipment handles with buildup"],
+    ["Walls, ceilings or fixtures in disrepair",ALL+"GE","e.g. holes, peeling paint or water damage"],
+    ["Non-food contact equipment damaged or iced over",ALL+"GE","e.g. broken shelving cabinet, ice buildup in a freezer"],
+    ["Packaging or supplies not 6 inches off the floor or not protected",ALL+"GE","e.g. packaging on a low shelf, containers not stored inverted"],
+    ["Personal food or drink in a work area",ALL+"GE","e.g. employee drink stored under the wrapper"]]],
   ["Shellfish tags",[
     ["Shellstock tags not kept 90 days or not with product","M","e.g. no tag for oysters in the case"],
     ["No last-sold date recorded on the tag","M","e.g. tag filed without a date"]]]
 ];
-/* H and M codes, from the D65 department check */
+/* H and M codes from the D65 department check; L items from Ecolab audits. Ecolab deducts H 7, M 4, L 1 from 100 */
 const MINOR_SEC=new Set(["Hand sinks","Cooling","Thawing","Chemicals","Floors and drains","Storage and equipment","Shellfish tags"]);
 const MINOR_ITEM=new Set(["Food held over 24 hours without a date mark","Sales floor: product out of date or missing a date"]);
-const SEV={};DEPT.forEach(([sec,items])=>items.forEach(([x])=>{SEV[x]=(MINOR_SEC.has(sec)||MINOR_ITEM.has(x))?'M':'H';}));
-const AREAS=[["DELI","D"],["BAKERY","B"],["PRODUCE","P"],["MEAT","M"]];
+const LOW_SEC=new Set(["Non-food contact surfaces and facility"]);
+const SEV={};DEPT.forEach(([sec,items])=>items.forEach(([x])=>{SEV[x]=LOW_SEC.has(sec)?'L':(MINOR_SEC.has(sec)||MINOR_ITEM.has(x))?'M':'H';}));
+const PTS={H:7,M:4,L:1};
+const RATE=[[97,'Best in class'],[93,'Very good'],[80,'Good'],[70,'Needs improvement'],[60,'Underperforming'],[0,'Poor']];
+function score(){const s=checks();let all=0,dep=0;s.forEach(k=>{const i=k.indexOf('|'),a=k.slice(0,i),x=k.slice(i+1);const p=PTS[SEV[x]]||0;all+=p;if(a===cur)dep+=p;});const sc=Math.max(0,100-all);const r=RATE.find(([m])=>sc>=m)[1];$('score').textContent=(dep?'−'+dep+' · ':'')+'Store '+sc+' · '+r;}
+const AREAS=[["DELI","D"],["BAKERY","B"],["PRODUCE","P"],["MEAT","M"],["GROCERY","G"],["DUG","E"]];
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -179,7 +193,7 @@ try{const v=localStorage.getItem('safety.area');if(v&&AREAS.some(a=>a[1]===v))cu
 function checks(){try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){return new Set()}}
 function saveChecks(s){try{localStorage.setItem(KEY,JSON.stringify([...s]))}catch(e){}}
 try{Object.keys(localStorage).filter(k=>k.startsWith('safety.v2.')&&k!==KEY).forEach(k=>localStorage.removeItem(k))}catch(e){}
-function row(id,x,ex,on){return `<li class="${on?'done':''}"><input type="checkbox" id="${esc(id)}" ${on?'checked':''}><label for="${esc(id)}"><span class="sev ${SEV[x]==='H'?'maj':'min'}">${SEV[x]}</span>${esc(x)}<span class="ex">${esc(ex)}</span></label></li>`;}
+function row(id,x,ex,on){return `<li class="${on?'done':''}"><input type="checkbox" id="${esc(id)}" ${on?'checked':''}><label for="${esc(id)}"><span class="sev ${SEV[x]==='H'?'maj':SEV[x]==='M'?'min':'low'}">${SEV[x]}</span>${esc(x)}<span class="ex">${esc(ex)}</span></label></li>`;}
 function render(){
   $('tabs').innerHTML=AREAS.map(([n,k])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===cur}">${n}</button>`).join('');
   const d=new Date();
@@ -190,11 +204,12 @@ function render(){
     if(!f.length)return'';
     const any=f.some(([x])=>done.has(cur+'|'+x));return `<section class="sec${any?'':' none'}"><h2>${esc(t)}</h2><ul>`+f.map(([x,,ex])=>{const id=cur+'|'+x;return row(id,x,ex,done.has(id));}).join('')+'</ul></section>';
   }).join('');
+  score();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('safety.area',cur)}catch(_){}render();});
-$('out').addEventListener('change',e=>{const s=checks();e.target.checked?s.add(e.target.id):s.delete(e.target.id);saveChecks(s);e.target.closest('li').classList.toggle('done',e.target.checked);const sec=e.target.closest('.sec');if(sec)sec.classList.toggle('none',!sec.querySelector('li.done'));$('status').textContent='';});
+$('out').addEventListener('change',e=>{const s=checks();e.target.checked?s.add(e.target.id):s.delete(e.target.id);saveChecks(s);e.target.closest('li').classList.toggle('done',e.target.checked);const sec=e.target.closest('.sec');if(sec)sec.classList.toggle('none',!sec.querySelector('li.done'));$('status').textContent='';score();});
 const found=()=>{const s=checks();const out=[];DEPT.forEach(([,items])=>items.forEach(([x,a])=>{if(a.includes(cur)&&s.has(cur+'|'+x))out.push(x+' ('+SEV[x]+')')}));return out;};
-const DNAME={D:'Deli',B:'Bakery',P:'Produce',M:'Meat & Seafood'};
+const DNAME={D:'Deli',B:'Bakery',P:'Produce',M:'Meat & Seafood',G:'Grocery',E:'DUG'};
 $('send').addEventListener('click',()=>{
   const list=found();
   let N;try{N=JSON.parse(localStorage.getItem('walkNotes.v2')||'null')}catch(e){}
