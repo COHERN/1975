@@ -40,6 +40,10 @@ li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:st
 li:first-child{border-top:0}
 li input{width:20px;height:20px;margin:1px 0 0;accent-color:#111;cursor:pointer}
 li label{cursor:pointer;font-weight:700}
+li .sev{display:inline-block;margin:0 8px 4px 0;padding:2px 6px;border-radius:4px;font:700 10.5px/1.2 "Space Mono","Courier New",monospace;letter-spacing:.04em;vertical-align:2px}
+li .sev.maj{background:#eb0000;color:#fff}
+li .sev.min{background:#ffc000;color:#111}
+@media print{li .sev{-webkit-print-color-adjust:exact;print-color-adjust:exact}li .sev.maj{background:#000;color:#fff}li .sev.min{background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000}}
 li .ex{display:block;margin-top:3px;font-weight:500;font-size:14px;color:#777}
 li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
 li .h{font:700 12px "Space Mono","Courier New",monospace;border:1.5px solid #111;border-radius:4px;padding:1px 5px;align-self:start}
@@ -85,85 +89,86 @@ li.done .h{opacity:.4}
    Each line: [what to look for, departments, example] */
 const ALL="DBPM";
 const DEPT=[
-  ["Hands",[
-    ["Didn't wash hands when needed",ALL,"e.g. went from the trash or raw meat to ready-to-eat food"],
-    ["Handwashing done wrong",ALL,"e.g. no soap, or wiped hands on an apron"]]],
-  ["Gloves",[
-    ["Bare hands on ready-to-eat food",ALL,"e.g. grabbing a cookie, cut fruit or deli meat with no gloves"],
-    ["Gloves not changed",ALL,"e.g. same gloves after touching raw meat, a phone or the trash"],
-    ["Gloves re-used",ALL,"e.g. gloves taken off, then put back on"]]],
-  ["Hot food (135°F and up)",[
-    ["Hot food under 135°F in prep","D","e.g. chicken in the warmer reads 120°F"],
-    ["Hot case under 135°F","D","e.g. fried chicken in the hot case reads 125°F"]]],
-  ["Cold food (41°F and below)",[
-    ["Cold food over 41°F in prep",ALL,"e.g. cut fruit or sliced meat left out on the counter"],
-    ["Sales floor case over 41°F",ALL,"e.g. case stocked past the load line, product reads 45°F"]]],
-  ["Dates",[
-    ["Expired food in prep",ALL,"e.g. opened sauce or prepped food past its use-by"],
-    ["Expired food on the sales floor",ALL,"e.g. yesterday's cut fruit still in the case"],
-    ["No date on food held over 24 hours",ALL,"e.g. opened bag of cheese with no label, cold protein with no dated parchment"],
-    ["Sales floor item out of date or missing a date",ALL,"e.g. package with no sell-by label"]]],
-  ["Contamination",[
-    ["Food uncovered with something overhead",ALL,"e.g. open product under a dripping pipe, condensation or a cardboard box"],
-    ["Raw meat stored above other food","DM","e.g. raw chicken on a shelf above deli meat or beef"],
-    ["Raw and ready-to-eat mixed","M","e.g. same cutting board used for raw meat, then cooked"],
-    ["Nut cross-contact","B","e.g. nut topping scoop used on a nut-free item"],
-    ["Produce Maxx not between 30 and 60","P","e.g. test strip reads under 30"]]],
-  ["Food contact surfaces",[
-    ["Dirty utensils, knives, scoops, tongs, thermometers",ALL,"e.g. food left on a thermometer probe"],
-    ["Dirty cutting boards",ALL,"e.g. stains or residue after cleaning"],
-    ["Dirty containers, pans, bowls",ALL,"e.g. \"clean\" pans with dried-on food"],
-    ["Dirty prep sink","DPM","e.g. food debris left in the sink"],
-    ["Dirty scale pad","DPM","e.g. residue on the scale between orders"],
-    ["Dirty slicer","DM","e.g. buildup behind the blade or under the guard"],
-    ["Dirty knife holders","DM","e.g. crumbs or residue in the slots"],
-    ["Dirty ice machine (inside)","BM","e.g. black or pink buildup inside"],
-    ["Dirty mixer and attachments","B","e.g. dough dried on the hook"],
-    ["Dirty icing tips, cake stands","B","e.g. dried icing left on tips"],
-    ["Dirty wrapper machine, under the belts","M","e.g. meat juice buildup under the belts"],
-    ["Dirty grinder, cuber, band saw","M","e.g. meat left on the band saw blade"],
-    ["Dirty food processor, chopper, dicer","P","e.g. produce stuck in the dicer blades"]]],
-  ["Sanitizer",[
-    ["3-compartment sink wrong strength",ALL,"e.g. test strip doesn't match the chart"],
-    ["Bucket or spray bottle wrong strength",ALL,"e.g. bucket tests at zero"],
-    ["Sanitizer not made fresh today",ALL,"e.g. yesterday's spray bottle or bucket still in use. Sanitizer weakens over the day, so start fresh bottles every day"],
-    ["Sanitizer test strips missing or expired",ALL,"e.g. no strips at the 3-compartment sink, or strips past their date"],
-    ["Wash, rinse, sanitize done wrong",ALL,"e.g. skipped the sanitize step, or towel-dried"],
-    ["Dish machine under 180°F final rinse","B","e.g. gauge reads 165°F"]]],
+  ["Handwashing",[
+    ["Associate did not wash hands when required",ALL,"e.g. moved from trash or raw meat to ready-to-eat food without washing"],
+    ["Improper handwashing procedure",ALL,"e.g. no soap used, or hands dried on an apron"]]],
+  ["Gloves and bare-hand contact",[
+    ["Bare-hand contact with ready-to-eat food",ALL,"e.g. cookies, cut fruit or deli meat handled without gloves"],
+    ["Gloves not changed when required",ALL,"e.g. same gloves worn after handling raw meat, a phone or trash"],
+    ["Gloves reused",ALL,"e.g. gloves removed and put back on"]]],
+  ["Hot holding (135°F or above)",[
+    ["Prep area: hot food below 135°F","D","e.g. rotisserie chicken in the warmer reads 120°F"],
+    ["Sales floor: hot case below 135°F","D","e.g. fried chicken in the hot case reads 125°F"]]],
+  ["Cold holding (41°F or below)",[
+    ["Prep area: cold food above 41°F",ALL,"e.g. cut fruit or sliced meat held at room temperature"],
+    ["Sales floor: cold case above 41°F",ALL,"e.g. case stocked above the load line, product reads 45°F"]]],
+  ["Date marking",[
+    ["Prep area: expired ready-to-eat food",ALL,"e.g. opened sauce or prepared food past its use-by date"],
+    ["Sales floor: expired ready-to-eat food",ALL,"e.g. prior-day cut fruit still in the case"],
+    ["Food held over 24 hours without a date mark",ALL,"e.g. opened cheese with no label, cold protein without dated parchment"],
+    ["Sales floor: product out of date or missing a date",ALL,"e.g. package with no sell-by label"]]],
+  ["Cross-contamination",[
+    ["Food uncovered with overhead contamination risk",ALL,"e.g. open product under leaking plumbing, condensation or a cardboard box"],
+    ["Raw animal foods stored above other foods","DM","e.g. raw chicken stored above deli meat or beef"],
+    ["Raw and ready-to-eat foods or equipment not separated","M","e.g. one cutting board used for raw and cooked product"],
+    ["Potential nut cross-contact","B","e.g. nut topping scoop used on a nut-free item"],
+    ["Produce Maxx not between 30 and 60 ppm","P","e.g. test strip reads below 30"]]],
+  ["Food contact surfaces not clean",[
+    ["Utensils, knives, scoops, tongs or thermometers",ALL,"e.g. food residue on a thermometer probe"],
+    ["Cutting boards",ALL,"e.g. stains or residue after cleaning"],
+    ["Containers, pans and bowls",ALL,"e.g. clean pans with dried-on food"],
+    ["Prep sink","DPM","e.g. food debris left in the sink"],
+    ["Scale pad","DPM","e.g. residue on the scale between orders"],
+    ["Slicer","DM","e.g. buildup behind the blade or under the guard"],
+    ["Knife holders","DM","e.g. debris or residue in the slots"],
+    ["Ice machine interior","BM","e.g. black or pink buildup inside"],
+    ["Mixer and attachments","B","e.g. dried dough on the hook"],
+    ["Icing tips and cake stands","B","e.g. dried icing left on tips"],
+    ["Wrapper machine, under the belts","M","e.g. meat juice buildup under the belts"],
+    ["Grinder, cuber or band saw","M","e.g. meat residue on the band saw blade"],
+    ["Food processor, chopper or dicer","P","e.g. produce left in the dicer blades"]]],
+  ["Cleaning and sanitizing",[
+    ["3-compartment sink: improper sanitizer concentration",ALL,"e.g. test strip does not match the chart"],
+    ["Buckets or spray bottles: improper sanitizer concentration",ALL,"e.g. bucket tests at zero"],
+    ["Improper wash, rinse, sanitize procedure",ALL,"e.g. sanitize step skipped, or items towel-dried"],
+    ["Dish machine final rinse below 180°F","B","e.g. gauge reads 165°F"]]],
   ["Pests",[
-    ["Signs of pests",ALL,"e.g. droppings, flies in the back, insects in traps"]]],
+    ["Evidence of pests observed",ALL,"e.g. droppings, flies in the back room, insects in traps"]]],
   ["Hand sinks",[
-    ["Hand sink out of soap or paper towels",ALL,"e.g. empty soap dispenser"],
-    ["Hand sink used for something else",ALL,"e.g. dumping coffee, rinsing utensils, items stored in it"],
-    ["Hand sink blocked",ALL,"e.g. a cart or rack parked in front of it"],
-    ["Hand sink water under 85°F or no water",ALL,"e.g. hot water not working"]]],
+    ["Hand sink not supplied",ALL,"e.g. out of soap or paper towels"],
+    ["Hand sink used for other purposes",ALL,"e.g. used to dump liquids, rinse utensils or store items"],
+    ["Hand sink not accessible",ALL,"e.g. blocked by a cart or rack"],
+    ["Hand sink water below 85°F or unavailable",ALL,"e.g. no hot water"]]],
   ["Cooling",[
-    ["Chill log missing or not matching the floor","DP","e.g. product on the floor not on the log"],
-    ["Food cooling in a deep pan or bowl","P","e.g. should be in shallow pans"],
-    ["Fruit sitting out waiting to be packaged","P","e.g. a full tub of cut melon on the counter"]]],
+    ["Chill log missing or not verified to product","DP","e.g. product on the sales floor not recorded on the log"],
+    ["Food cooling in a deep pan or bowl","P","e.g. product should be cooled in shallow pans"],
+    ["Fruit held at room temperature waiting for packaging","P","e.g. a full tub of cut melon on the counter"]]],
   ["Thawing",[
-    ["Food thawing the wrong way","DM","e.g. on the counter, or in standing water instead of running cold water"],
-    ["Vacuum-packed raw fish thawing sealed","M","e.g. package not opened before thawing"]]],
+    ["Food thawing by an unapproved method","DM","e.g. thawing at room temperature or in standing water"],
+    ["Vacuum-packed raw fish thawing while sealed","M","e.g. package not opened before thawing"]]],
   ["Chemicals",[
-    ["Chemicals stored wrong",ALL,"e.g. a box of chemicals on top of food packaging"],
-    ["Chemicals not labeled",ALL,"e.g. unmarked spray bottle"],
-    ["Chemicals used wrong",ALL,"e.g. degreaser on a food surface, not using the dispenser"]]],
-  ["Floors & drains",[
-    ["Floors dirty",ALL,"e.g. buildup under racks or equipment"],
-    ["Drains dirty",ALL,"e.g. food buildup, missing basket or cover"],
-    ["Standing water",ALL,"e.g. puddle under a sink or case"]]],
-  ["Storage & equipment",[
-    ["Food packaging stored on the floor",ALL,"e.g. cake boxes, to-go containers or trays on the floor"],
-    ["Clean items stored wet or dirty",ALL,"e.g. pans stacked while still wet"],
-    ["Utensils stored wrong while in use",ALL,"e.g. scoop handle buried in the product"],
+    ["Chemicals improperly stored",ALL,"e.g. chemicals stored above food or packaging"],
+    ["Chemicals not labeled",ALL,"e.g. unlabeled spray bottle"],
+    ["Chemicals improperly used or dispensed",ALL,"e.g. degreaser used on a food contact surface"]]],
+  ["Floors and drains",[
+    ["Floors soiled",ALL,"e.g. buildup under racks or equipment"],
+    ["Drains soiled",ALL,"e.g. food buildup, or a missing basket or cover"],
+    ["Standing water observed",ALL,"e.g. water pooled under a sink or case"]]],
+  ["Storage and equipment",[
+    ["Clean items stored wet or in an unsanitary manner",ALL,"e.g. pans stacked while still wet"],
+    ["In-use utensils stored improperly",ALL,"e.g. scoop handle buried in product"],
     ["Cutting board with deep grooves",ALL,"e.g. cuts deep enough to hold food"],
     ["Knives or utensils damaged or rusted",ALL,"e.g. rust on a knife blade"],
-    ["Wood-handled or unapproved utensils",ALL,"e.g. wooden spoon or wood-handled knife"],
+    ["Unapproved utensils or surfaces",ALL,"e.g. wooden spoon or wood-handled knife"],
     ["Food contact surface damaged",ALL,"e.g. cracked table top or chipped container"]]],
   ["Shellfish tags",[
-    ["Tags not kept 90 days or not with the product","M","e.g. tag missing for oysters in the case"],
-    ["No last-sold date on the tag","M","e.g. tag filed with no date written"]]]
+    ["Shellstock tags not kept 90 days or not with product","M","e.g. no tag for oysters in the case"],
+    ["No last-sold date recorded on the tag","M","e.g. tag filed without a date"]]]
 ];
+/* H and M codes, from the D65 department check */
+const MINOR_SEC=new Set(["Hand sinks","Cooling","Thawing","Chemicals","Floors and drains","Storage and equipment","Shellfish tags"]);
+const MINOR_ITEM=new Set(["Food held over 24 hours without a date mark","Sales floor: product out of date or missing a date"]);
+const SEV={};DEPT.forEach(([sec,items])=>items.forEach(([x])=>{SEV[x]=(MINOR_SEC.has(sec)||MINOR_ITEM.has(x))?'M':'H';}));
 const AREAS=[["DELI","D"],["BAKERY","B"],["PRODUCE","P"],["MEAT","M"]];
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -174,7 +179,7 @@ try{const v=localStorage.getItem('safety.area');if(v&&AREAS.some(a=>a[1]===v))cu
 function checks(){try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){return new Set()}}
 function saveChecks(s){try{localStorage.setItem(KEY,JSON.stringify([...s]))}catch(e){}}
 try{Object.keys(localStorage).filter(k=>k.startsWith('safety.v2.')&&k!==KEY).forEach(k=>localStorage.removeItem(k))}catch(e){}
-function row(id,x,ex,on){return `<li class="${on?'done':''}"><input type="checkbox" id="${esc(id)}" ${on?'checked':''}><label for="${esc(id)}">${esc(x)}<span class="ex">${esc(ex)}</span></label></li>`;}
+function row(id,x,ex,on){return `<li class="${on?'done':''}"><input type="checkbox" id="${esc(id)}" ${on?'checked':''}><label for="${esc(id)}"><span class="sev ${SEV[x]==='H'?'maj':'min'}">${SEV[x]}</span>${esc(x)}<span class="ex">${esc(ex)}</span></label></li>`;}
 function render(){
   $('tabs').innerHTML=AREAS.map(([n,k])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===cur}">${n}</button>`).join('');
   const d=new Date();
@@ -188,7 +193,7 @@ function render(){
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('safety.area',cur)}catch(_){}render();});
 $('out').addEventListener('change',e=>{const s=checks();e.target.checked?s.add(e.target.id):s.delete(e.target.id);saveChecks(s);e.target.closest('li').classList.toggle('done',e.target.checked);const sec=e.target.closest('.sec');if(sec)sec.classList.toggle('none',!sec.querySelector('li.done'));$('status').textContent='';});
-const found=()=>{const s=checks();const out=[];DEPT.forEach(([,items])=>items.forEach(([x,a])=>{if(a.includes(cur)&&s.has(cur+'|'+x))out.push(x)}));return out;};
+const found=()=>{const s=checks();const out=[];DEPT.forEach(([,items])=>items.forEach(([x,a])=>{if(a.includes(cur)&&s.has(cur+'|'+x))out.push(x+' ('+SEV[x]+')')}));return out;};
 const DNAME={D:'Deli',B:'Bakery',P:'Produce',M:'Meat & Seafood'};
 $('send').addEventListener('click',()=>{
   const list=found();
