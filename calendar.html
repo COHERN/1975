@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendar</title>
+<meta name="claude:search" content="Store fiscal calendar: periods, fiscal weeks, period and quarter closes, holidays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Space+Mono:wght@700&display=swap">
+<style>
+:root{--ink:#111;--bg:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
+.topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav a:hover{color:#111}
+.topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.topnav details{position:relative}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary::-webkit-details-marker{display:none}
+.topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
+.topnav summary:hover,.topnav details[open] summary{color:#111}
+.topnav summary.cur{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;min-width:150px;background:#fff;border:1.5px solid #111;border-radius:8px;padding:6px 0}
+.topnav .menu.r{left:auto;right:0;min-width:210px}
+.topnav .menu a{padding:10px 16px;box-shadow:none!important;color:#111}
+.topnav .menu a[aria-current="page"]{color:#111;text-decoration:underline;text-underline-offset:4px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+main>*{max-width:820px}
+h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
+dl{margin:0;background:#fff;border:1.5px solid #222;border-radius:8px}
+.term{padding:14px 16px;border-top:1px solid #e2e2e2}
+.term:first-child{border-top:0}
+dt{font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+dd{margin:4px 0 0}
+dd .ex{display:block;margin-top:4px;font-size:14px;color:#777}
+@media print{.topnav{display:none}body{background:#fff}dl{border:0}.term{break-inside:avoid;padding:8px 0}}
+main>*{max-width:none}
+.now{font:700 15px "Space Mono","Courier New",monospace;margin:4px 0 14px;text-transform:uppercase}
+.nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;max-width:520px;margin-bottom:12px}
+.nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Futura,Jost,sans-serif;cursor:pointer}
+.nav button:disabled{opacity:.25;cursor:default}
+.nav button:focus-visible,.tod:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.nav h2{margin:0;text-align:center;font-size:26px;letter-spacing:.06em;color:#c8102e;line-height:1.1}
+.nav h2 small{display:block;font:700 12px/1.4 "Space Mono",monospace;letter-spacing:.04em;color:#111}
+.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
+.mo{background:#fff;border:1.5px solid #111;border-radius:8px;overflow:hidden;max-width:520px}
+.mo h3{display:none;margin:0;padding:8px 10px;font-size:13px;letter-spacing:.08em;border-bottom:1.5px solid #111;text-align:center}
+.mo table{width:100%;border-collapse:collapse;table-layout:fixed}
+.mo th{font:700 10px/1 Futura,Jost,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
+.mo td{text-align:center;padding:4px 0;border:1px solid #ddd;vertical-align:top;height:58px}
+.mo td:empty,.mo td.blank{background:#fff}
+.mo td.we{background:#ececec}
+.mo td.sun .n{color:#c8102e}
+.mo td .hn{display:block;font:700 7.5px/1.1 Futura,Jost,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
+.mo tr td:first-child{border-left:0}
+.mo tr:last-child td{border-bottom:0}
+.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Futura,Jost,sans-serif}
+.mo td.hol .n{color:#c8102e}
+.mo td.pc .n{border:2px solid #c8102e;border-radius:50%}
+.mo td.qc .n{border:2px solid #c8102e;border-radius:4px}
+.mo td.today .n{background:#111;color:#fff;border-radius:50%}
+.mo td.today.qc .n{border-radius:4px}
+.mo td.wk{font:700 13px/1 "Space Mono",monospace;background:#111;color:#fff;vertical-align:middle;border-color:#111;width:13%}
+.mo th.wk{font-size:9px;width:13%}
+.mo tr.cur td:not(.wk){box-shadow:inset 0 3px 0 #111}
+.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hl b{font-family:"Space Mono",monospace;display:inline-block;min-width:34px;color:#c8102e}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Futura,Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:16px;height:16px;border:2px solid #c8102e}
+.key i.c{border-radius:50%}.key i.s{border-radius:3px}
+#all{display:none}
+.tod[hidden]{display:none}
+@media print{
+  @page{size:letter;margin:.4in}
+  .topnav,.nav,.tod,#one,#hl,.now{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  h1{font-size:18px;margin:0 0 8px}
+  #all{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #all .mo{max-width:none;break-inside:avoid;border-width:1px}
+  #all .mo h3{display:block}
+  #all .mo td{height:24px;padding:1px 0}
+  #all .mo td .hn{display:none}
+  .mo td.sun .n{color:#111}
+  .mo td.wk{background:#e6e6e6!important;color:#111;border-color:#ddd}
+  .mo td.we{background:#f0f0f0}
+  .mo tr.cur td{box-shadow:none!important}
+  #all .mo td .n{width:18px;height:18px;font-size:10px}
+  #all .mo th{padding:3px 0;font-size:7px}
+  #all .mo td.wk{font-size:9px}
+  .mo td.hol .n,.hl b{color:#111;text-decoration:underline}
+  .mo td.pc .n,.mo td.qc .n,.key i{border-color:#111}
+  .mo td.today .n{background:none;color:#111}
+  .mo tr.cur td{background:none!important}
+  .key{margin-top:8px;font-size:9px}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="daily.html">DAILY</a><a href="./">NOTES</a><a href="walk.html">WALK</a><a href="safety.html">FOOD SAFETY</a><details><summary class="cur">MISC</summary><div class="menu"><a href="load-check.html">LOAD</a><a href="signs.html">SIGNS</a><a href="cards.html">CARDS</a><a href="glossary.html">GLOSSARY</a><a href="calendar.html" aria-current="page">CALENDAR</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
+<main>
+  <h1>CALENDAR</h1>
+  <p class="now" id="now"></p>
+  <div class="nav"><button type="button" id="prev" aria-label="Previous month">‹</button><h2 id="title"></h2><button type="button" id="next" aria-label="Next month">›</button></div>
+  <button type="button" class="tod" id="tod">TODAY</button>
+  <div id="one"></div>
+  <div id="all"></div>
+  <div class="key"><span><i class="c"></i>Period close</span><span><i class="s"></i>Quarter close</span></div>
+</main>
+<script>
+{
+/* fiscal years start on a Sunday; 52 weeks, 4 weeks a period, 13 periods. Promo week = fiscal week + 8.
+   FY2027 matches the company calendar; FY2026 is counted back 52 weeks from it. */
+const FY={2026:'2026-03-01',2027:'2027-02-28',2028:'2028-02-27'};
+const HOL={
+  2026:[['2026-05-25','Memorial Day'],['2026-06-19','Juneteenth Day'],['2026-07-03','Independence Day'],['2026-09-07','Labor Day'],['2026-11-26','Thanksgiving Day'],['2026-12-25','Christmas Day'],['2027-01-01','New Years Day'],['2027-01-18','Martin Luther King Jr Day']],
+  2027:[['2027-05-31','Memorial Day'],['2027-06-18','Juneteenth Day'],['2027-07-05','Independence Day'],['2027-09-06','Labor Day'],['2027-11-25','Thanksgiving Day'],['2027-12-24','Christmas Day'],['2027-12-31','New Years Day'],['2028-01-17','Martin Luther King Jr Day']]
+};
+const $=id=>document.getElementById(id);
+const pd=s=>{const [a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c);};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MON=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const t0=new Date(),today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+function infoY(y,d){const st=pd(FY[y]);const days=Math.round((d-st)/864e5);if(days<0||days>=364)return null;const wk=Math.floor(days/7)+1,p=Math.ceil(wk/4);return {y,wk,p,promo:((wk+7)%52)+1,pc:d.getDay()===6&&wk%4===0,qc:d.getDay()===6&&wk%4===0&&[4,7,10,13].includes(p)};}
+const info=d=>{for(const y in FY){const i=infoY(+y,d);if(i)return i;}return null;};
+const HOLS={};Object.values(HOL).flat().forEach(([d,n])=>HOLS[d]=n);
+const first=pd(FY[2026]),lastDay=new Date(pd(FY[2027]));lastDay.setDate(lastDay.getDate()+363);
+const minM=new Date(first.getFullYear(),first.getMonth(),1),maxM=new Date(lastDay.getFullYear(),lastDay.getMonth(),1);
+const nowM=new Date(today.getFullYear(),today.getMonth(),1);
+let view=nowM<minM?minM:nowM>maxM?maxM:nowM;
+function periods(m){const last=new Date(m.getFullYear(),m.getMonth()+1,0),ps=[];for(let d=new Date(m);d<=last;d.setDate(d.getDate()+1)){const i=info(d);if(i&&!ps.includes(i.p))ps.push(i.p);}return ps;}
+function month(m){
+  const last=new Date(m.getFullYear(),m.getMonth()+1,0);let rows='';
+  for(let w=new Date(m.getFullYear(),m.getMonth(),1-m.getDay());w<=last;w.setDate(w.getDate()+7)){
+    let cells='',wi=null,isCur=false;
+    for(let k=0;k<7;k++){const d=new Date(w.getFullYear(),w.getMonth(),w.getDate()+k);const i=info(d);if(i&&!wi)wi=i;if(+d===+today)isCur=true;
+      if(d.getMonth()!==m.getMonth()){cells+='<td></td>';continue;}
+      const h=HOLS[key(d)];const dw=d.getDay();const c=[dw===0||dw===6?'we':'',dw===0?'sun':'',h?'hol':'',i&&i.qc?'qc':i&&i.pc?'pc':'',+d===+today?'today':''].filter(Boolean).join(' ');
+      cells+=`<td class="${c}"><span class="n">${d.getDate()}</span>${h?`<span class="hn">${h.replace(/ Day$/,'')}</span>`:''}</td>`;}
+    rows+=`<tr${isCur?' class="cur"':''}>${cells}<td class="wk">${wi?wi.wk:''}</td></tr>`;
+  }
+  const ps=periods(m);
+  return `<section class="mo"><h3>${MON[m.getMonth()]} ${m.getFullYear()} · ${ps.map(p=>'P'+p).join('/')}</h3><table><thead><tr><th>SUN</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th><th class="wk">WK</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+}
+function render(){
+  const ps=periods(view);
+  $('title').innerHTML=`${MON[view.getMonth()]}<small>${view.getFullYear()} · ${ps.map(p=>'P'+p).join(' · ')}</small>`;
+  $('one').innerHTML=month(view);
+  $('prev').disabled=+view<=+minM;$('next').disabled=+view>=+maxM;
+  $('tod').hidden=+view===+nowM;
+  // print: the fiscal year of the month on screen
+  const fy=(info(new Date(view.getFullYear(),view.getMonth(),15))||{y:2027}).y,st=pd(FY[fy]),en=new Date(st);en.setDate(en.getDate()+363);
+  let all='';for(let m=new Date(st.getFullYear(),st.getMonth()+(st.getDate()>1?1:0),1);m<=en;m=new Date(m.getFullYear(),m.getMonth()+1,1))all+=month(m);
+  $('all').innerHTML=all;
+}
+$('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render();});
+$('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render();});
+$('tod').addEventListener('click',()=>{view=nowM;render();});
+const ti=info(today);
+$('now').textContent=ti?('Today · P'+ti.p+' · WK '+ti.wk+(ti.wk%4===0?([4,7,10,13].includes(ti.p)?' · QUARTER CLOSES SAT':' · PERIOD CLOSES SAT'):'')):'';
+render();
+document.addEventListener("click",e=>{document.querySelectorAll(".topnav details[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});
+}
+</script>
+</body>
+</html>

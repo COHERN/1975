@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk</title>
+<meta name="claude:search" content="Store walk standards by department with target times. Check what was missed, print it or send it to Notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Space+Mono:wght@700&display=swap">
+<style>
+:root{--ink:#111;--mute:#888;--bg:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Futura,Jost,"Century Gothic",sans-serif}
+.topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav a:hover{color:#111}
+.topnav a:focus-visible,button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.topnav details{position:relative}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary::-webkit-details-marker{display:none}
+.topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
+.topnav summary:hover,.topnav details[open] summary{color:#111}
+.topnav summary.cur{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;min-width:150px;background:#fff;border:1.5px solid #111;border-radius:8px;padding:6px 0}
+.topnav .menu.r{left:auto;right:0;min-width:210px}
+.topnav .menu a{padding:10px 16px;box-shadow:none!important;color:#111}
+.topnav .menu a[aria-current="page"]{color:#111;text-decoration:underline;text-underline-offset:4px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+main>*{max-width:820px}
+h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+li .h{white-space:nowrap}
+.tabs button{min-height:44px;padding:0 2px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.04em;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#111;color:#fff}
+.date{font:700 15px "Space Mono","Courier New",monospace;margin:18px 0 6px;text-transform:uppercase}
+.score{font:700 15px "Space Mono","Courier New",monospace;margin:0 0 6px;text-transform:uppercase}
+h2{font-size:13px;letter-spacing:.1em;margin:18px 0 6px;font-weight:700;text-transform:uppercase}
+h2 span{font-family:"Space Mono","Courier New",monospace;margin-right:8px}
+ul{list-style:none;margin:0;padding:0;background:#fff;border:1.5px solid #222;border-radius:8px}
+li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:11px 14px;border-top:1px solid #e2e2e2}
+li:first-child{border-top:0}
+li input{width:20px;height:20px;margin:1px 0 0;accent-color:#111;cursor:pointer}
+li label{cursor:pointer;font-weight:700}
+li .sev{display:inline-block;margin:0 8px 4px 0;padding:2px 6px;border-radius:4px;font:700 10.5px/1.2 "Space Mono","Courier New",monospace;letter-spacing:.04em;vertical-align:2px}
+li .sev.maj{background:#eb0000;color:#fff}
+li .sev.min{background:#ffc000;color:#111}
+li .sev.low{background:#d9d9d9;color:#111}
+@media print{.btns a.sub{display:none}li .sev{-webkit-print-color-adjust:exact;print-color-adjust:exact}li .sev.maj{background:#000;color:#fff}li .sev.min{background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000}li .sev.low{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #000;border-radius:10px}}
+li .ex{display:block;margin-top:3px;font-weight:500;font-size:14px;color:#777}
+li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
+li .h{font:700 12px "Space Mono","Courier New",monospace;border:1.5px solid #111;border-radius:4px;padding:1px 5px;align-self:start}
+li.done{background:#f4f4f4;box-shadow:inset 4px 0 0 #111}
+li.done .h{opacity:.4}
+.btns a.sub{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;text-decoration:none;font:700 16px/1 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.btns button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 16px/1 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.btns button.main{background:#111;color:#fff}
+.status{font-size:13px;color:#666;margin-top:10px;min-height:1.2em;text-transform:uppercase;letter-spacing:.04em}
+.fixed{display:none}
+@media print{
+  @page{size:letter;margin:.5in}
+  .topnav,.tabs,.btns{display:none!important}
+  body{background:#fff;font-size:12pt}
+  main{padding:0}
+  ul{border:1px solid #111;border-radius:0;break-inside:auto}
+  li{padding:5px 8px;break-inside:avoid}
+  li input{appearance:none;-webkit-appearance:none;width:13px;height:13px;border:1.2px solid #111;border-radius:0}
+  li .ex{color:#444}
+  li:not(.done),.sec.none{display:none!important}
+  li.done{background:none;box-shadow:none}
+  .status{display:none}
+  .fixed{display:block!important;margin-top:24pt;font-weight:700}
+  h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="daily.html">DAILY</a><a href="./">NOTES</a><a href="walk.html" aria-current="page">WALK</a><a href="safety.html">FOOD SAFETY</a><details><summary>MISC</summary><div class="menu"><a href="load-check.html">LOAD</a><a href="signs.html">SIGNS</a><a href="cards.html">CARDS</a><a href="glossary.html">GLOSSARY</a><a href="calendar.html">CALENDAR</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
+<main>
+  <h1>WALK</h1>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Department"></div>
+  <p class="date" id="date"></p>
+  <ul id="out"></ul>
+  <div class="btns"><button type="button" class="main" id="print">Print</button><button type="button" id="send">Send to notes</button><button type="button" id="reset">Reset</button></div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <p class="fixed">Fixed by ______________________ &nbsp; Time ________</p>
+</main>
+<script>
+{
+/* department standards in walk order. [standard, target time]. Checked = missed. */
+const WALK=[
+ ["OUTSIDE","Outside",[
+  ["Back of building clean. Pallets stacked, no debris",""],
+  ["Parking lot clean, no trash",""],
+  ["Carts collected, corral full at the entrance",""],
+  ["Hand baskets stocked at the doors",""],
+  ["Ads at the entrance",""],
+  ["Entrance, mats and windows clean",""]]],
+ ["GROCERY","Grocery",[
+  ["Store faced","8 AM"],
+  ["Skyline even, no face-overs",""],
+  ["Every item tagged",""],
+  ["Holes scanned and PI checked",""],
+  ["Picklist and PI walk done","10 AM"],
+  ["Holes still on the picklist added to the SD list",""],
+  ["Ad items, displays and end caps full",""],
+  ["Shippers spaced and faced",""],
+  ["No boxes or backstock on the sales floor",""],
+  ["Backstock on U-boats, 2–5 U-boats max",""]]],
+ ["FROZEN","Frozen",[
+  ["Ad items full",""],
+  ["End cap schematic posted and set",""],
+  ["Faced and tagged",""],
+  ["Doors clean, no frost buildup",""]]],
+ ["MEAT","Meat & Seafood",[
+  ["Production set within 1 hour of manager start",""],
+  ["VisionPro overs and unders reviewed",""],
+  ["Packages full, right tray and label",""],
+  ["No discolored product",""],
+  ["Schematic set, full variety",""],
+  ["Grind about 50% done","2 PM"],
+  ["Seafood frozen work ahead full and signed",""]]],
+ ["DELI","Deli",[
+  ["Food safety walked first. Market Guard, drains, slicers, temps",""],
+  ["Hot case 135°F or above",""],
+  ["VisionPro overs and unders reviewed",""],
+  ["Orders follow the suggested order",""],
+  ["Cases full and signed",""]]],
+ ["PRODUCE","Produce",[
+  ["Wet rack ¾ done","7 AM"],
+  ["Wet rack set","8 AM"],
+  ["Wet rack trimmed, crisped and touched",""],
+  ["One wet rack section deep cleaned this week",""],
+  ["Bagged salads no more than 2 dates",""],
+  ["Set sizes followed, no extra backstock",""],
+  ["Fresh Cut first list done","11 AM"],
+  ["Fresh Cut second list done","Noon"],
+  ["Fresh Cut fruit two-bite size, right weight",""]]],
+ ["BAKERY","Bakery",[
+  ["Breakfast table up","8 AM"],
+  ["Cream island filled from VisionPro","10 AM"],
+  ["All tables done","11 AM"],
+  ["Cakes follow the cake book",""],
+  ["Burnt or pale product pulled",""],
+  ["French bread 40%","8 AM"],
+  ["French bread 20% each","4, 5, 6 PM"]]],
+ ["FLORAL","Floral",[
+  ["Blooming upgraded, monochromatic",""],
+  ["Roses within P+5",""],
+  ["Bouquets in front, cuts in back",""],
+  ["Signs on every bucket",""],
+  ["Arrangement case full and dated",""],
+  ["Balloons full, matched to cards, none shrunken",""]]],
+ ["LIQUOR","Liquor",[
+  ["Beer filled and faced",""],
+  ["Wine wall straight, no snakes",""],
+  ["Displays turn in 2–3 weeks",""],
+  ["Vendor orders reviewed before they are written",""],
+  ["Shippers and tie-ins in the department maintained",""]]],
+ ["DUG","DUG",[
+  ["Slot out of stocks reviewed",""],
+  ["Out of stocks approved by a manager",""],
+  ["Picker scorecard reviewed",""],
+  ["Communication board current",""]]],
+ ["STARBUCKS","Starbucks",[
+  ["Clean, safe and ready",""],
+  ["Pull sheet followed",""],
+  ["Drains clean",""],
+  ["Customers greeted, names used",""],
+  ["Event pulls planned ahead",""]]],
+ ["FRONT END","Front End",[
+  ["Self-checkout attendant up and engaged",""],
+  ["Bottom of basket checked",""],
+  ["Checkstand candy full, rotated to busy registers",""],
+  ["Dress code",""],
+  ["Front end clean",""],
+  ["Cash sign-offs done",""]]]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const KEY='walk.v1.'+iso(new Date());
+try{Object.keys(localStorage).filter(k=>k.startsWith('walk.v1.')&&k!==KEY).forEach(k=>localStorage.removeItem(k))}catch(e){}
+let cur=0;try{const v=+localStorage.getItem('walk.area');if(v>=0&&v<WALK.length)cur=v}catch(e){}
+function checks(){try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){return new Set()}}
+function saveChecks(s){try{localStorage.setItem(KEY,JSON.stringify([...s]))}catch(e){}}
+function render(){
+  $('tabs').innerHTML=WALK.map(([n],i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===cur}">${n}</button>`).join('');
+  const d=new Date();
+  $('date').textContent=d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate()+' · '+WALK[cur][0];
+  const done=checks();
+  $('out').innerHTML=WALK[cur][2].map(([x,t])=>{const id=cur+'|'+x,on=done.has(id);return `<li class="${on?'done':''}"><input type="checkbox" id="${esc(id)}" ${on?'checked':''}><label for="${esc(id)}">${esc(x)}</label>${t?`<span class="h">${esc(t)}</span>`:'<span></span>'}</li>`;}).join('');
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;try{localStorage.setItem('walk.area',cur)}catch(_){}$('status').textContent='';render();});
+$('out').addEventListener('change',e=>{const s=checks();e.target.checked?s.add(e.target.id):s.delete(e.target.id);saveChecks(s);e.target.closest('li').classList.toggle('done',e.target.checked);$('status').textContent='';});
+const found=()=>{const s=checks();return WALK[cur][2].filter(([x])=>s.has(cur+'|'+x)).map(([x,t])=>t?x+' by '+t:x);};
+$('send').addEventListener('click',()=>{
+  const list=found();
+  if(!list.length){$('status').textContent='Nothing checked.';return;}
+  let N;try{N=JSON.parse(localStorage.getItem('walkNotes.v2')||'null')}catch(e){}
+  if(!N||!Array.isArray(N.depts)||!N.depts.length)N={cur:0,depts:[{name:'',notes:'',photos:[]}]};
+  const name=WALK[cur][1];
+  let i=N.depts.findIndex(d=>(d.name||'').trim().toLowerCase()===name.toLowerCase()||(name==='Meat & Seafood'&&/^meat/i.test((d.name||'').trim())));
+  if(i<0){i=N.depts.findIndex(d=>!(d.name||'').trim()&&!(d.notes||'').trim()&&!(d.photos||[]).length&&!(d.fs||[]).length);
+    if(i<0){N.depts.push({name:'',notes:'',photos:[]});i=N.depts.length-1;}
+    N.depts[i].name=name;}
+  const have=(N.depts[i].notes||'').split('\n').map(l=>l.trim().replace(/\.$/,'').toLowerCase());
+  const add=list.filter(l=>!have.includes(l.toLowerCase()));
+  N.depts[i].notes=((N.depts[i].notes||'').replace(/\s+$/,'')+(add.length&&(N.depts[i].notes||'').trim()?'\n':'')+add.join('\n'));
+  N.cur=i;
+  try{localStorage.setItem('walkNotes.v2',JSON.stringify(N));location.href='./';}
+  catch(e){$('status').textContent='Could not save. Notes may be full of photos.';}
+});
+$('reset').addEventListener('click',()=>{const s=checks();[...s].filter(k=>k.startsWith(cur+'|')).forEach(k=>s.delete(k));saveChecks(s);$('status').textContent='';render();});
+$('print').addEventListener('click',()=>{if(!found().length){$('status').textContent='Nothing checked.';return;}try{window.print()}catch(e){}});
+render();
+document.addEventListener("click",e=>{document.querySelectorAll(".topnav details[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});
+}
+</script>
+</body>
+</html>

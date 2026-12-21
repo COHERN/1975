@@ -50,16 +50,51 @@ input:focus{outline:3px solid #9bb7ff;outline-offset:1px}
 .fix{margin:14px 0 0;padding:12px 0 0 22px;border-top:1px solid #d4d4d4;font-size:16px}
 .fix:empty{display:none}
 .fix li{margin-bottom:6px}
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:0 24px;align-items:start}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr)}.res{margin-top:18px!important;min-height:0!important}.res:has(#big:empty){display:none}}
+.ins input{text-align:left}
+#load{margin-bottom:10px}
+.crew{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:8px}
+.row input{font-size:17px}
+.row input.h{text-align:right}
+.tr,.x{min-height:48px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 14px/1 Futura,Jost,sans-serif;cursor:pointer}
+.tr[aria-pressed="true"]{background:#111;color:#fff}
+.x{font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 15px/1 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.two button.main{background:#111;color:#fff}
+details.ais{margin-top:10px;border:1.5px solid #111;border-radius:8px;background:#fff}
+details.ais summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font:700 15px/1 Futura,Jost,sans-serif;letter-spacing:.04em}
+details.ais summary::-webkit-details-marker{display:none}
+details.ais summary::after{content:"";margin-left:8px;border:5px solid transparent;border-top:6px solid #111;border-bottom:0}
+details.ais[open] summary::after{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 10px 12px}
+.grid label{display:flex;flex-direction:column;gap:4px;font:700 12px/1 "Space Mono",monospace;text-align:center}
+.grid input{text-align:center;font-size:17px;padding:0 4px;height:44px}
+.res table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+.res th{text-align:left;font:700 11px/1 Futura,Jost,sans-serif;letter-spacing:.08em;color:#777;padding:0 0 8px;border-bottom:1.5px solid currentColor}
+.res td{padding:8px 0;border-bottom:1px solid #e2e2e2;font-weight:700;vertical-align:top}
+.res.short td{border-color:#444}
+.res td.n{font-family:"Space Mono",monospace;font-size:14px;padding-left:8px}
+.res td.r,.res th.r{text-align:right;white-space:nowrap;padding-left:10px}
+.res .stay{margin-top:10px;font-weight:700}
+.res .stay:empty{display:none}
+.res .two{margin-top:16px}
+.res.short .two button{background:#fff;color:#111;border-color:#fff}
+.res.short .two button.main{background:#333;color:#fff;border-color:#fff}
+.res:not(.on) .two{display:none}
+@media print{.ins,.two{display:none!important}.res{border:0;background:#fff!important;color:#111!important}}
 </style>
 <style>
 .topnav{display:flex;flex-wrap:wrap;gap:6px 26px;max-width:1240px;margin:0 auto;padding:18px 16px 0}
-.topnav .in{display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
-.topnav a{font:700 12px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.07em;color:#999;text-decoration:none;padding:6px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
 .topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
 .topnav a:hover{color:#111}
 .topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .topnav details{position:relative}
-.topnav summary{list-style:none;cursor:pointer;font:700 12px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.07em;color:#999;padding:6px 0}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
 .topnav summary::-webkit-details-marker{display:none}
 .topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
 .topnav summary:hover,.topnav details[open] summary{color:#111}
@@ -91,107 +126,102 @@ input.num::placeholder{font-family:Futura,Jost,"Century Gothic",sans-serif;color
 </style>
 </head>
 <body>
-<nav class="topnav" aria-label="Tools"><div class="in"><a href="daily.html">DAILY</a><a href="./">NOTES</a><a href="safety.html">FOOD SAFETY</a><details><summary class="cur">MISC</summary><div class="menu"><a href="load-check.html" aria-current="page">LOAD</a><a href="signs.html">SIGNS</a><a href="glossary.html">GLOSSARY</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="daily.html">DAILY</a><a href="./">NOTES</a><a href="walk.html">WALK</a><a href="safety.html">FOOD SAFETY</a><details><summary class="cur">MISC</summary><div class="menu"><a href="load-check.html" aria-current="page">LOAD</a><a href="signs.html">SIGNS</a><a href="cards.html">CARDS</a><a href="glossary.html">GLOSSARY</a><a href="calendar.html">CALENDAR</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
 <main>
   <div class="ins">
   <h1>LOAD</h1>
-  <input id="sched" class="num" type="number" inputmode="decimal" min="0" step="0.25" placeholder="Hours" aria-label="Hours">
-  <input id="ppl" class="num" type="number" inputmode="numeric" min="0" placeholder="Headcount" aria-label="Headcount">
-  <input id="cases" class="num" type="number" inputmode="numeric" min="0" placeholder="Load count" aria-label="Load count">
-  <div class="btns"><button type="button" id="reset">Reset</button></div>
+  <input id="load" class="num" type="number" inputmode="numeric" min="0" placeholder="Load count" aria-label="Load count">
+  <div class="crew" id="crew"></div>
+  <div class="two"><button type="button" id="add">Add</button><button type="button" id="reset">Reset</button></div>
   </div>
-  <section class="res" id="res" aria-live="polite"><div class="big" id="big"></div><div class="line" id="line"></div><div class="line" id="lline"></div><div class="line need" id="need"></div><div class="each" id="each"></div><div class="math" id="math"></div><ol class="fix" id="fix"></ol></section>
+  <section class="res" id="res" aria-live="polite"><div class="big" id="big"></div><div class="line" id="line"></div><div class="line need" id="need"></div><div id="tbl"></div><div class="stay" id="stay"></div><ol class="fix" id="fix"></ol><div class="two"><button type="button" class="main" id="copy">Copy</button><button type="button" id="print">Print</button></div></section>
 </main>
 <script>
 {
-const RATE=40;
+/* 40 cases an hour on every hour worked, facing and cleanup included (same as the NC form).
+   With aisle counts, whole aisles go out: regular aisles first, bulk (pet, cleaning, paper) last. */
+const RATE=40,SHIFT=7.5;
+const AISLES=[3,4,6,7,8,9,10,11,12,13,14,15];
+const ORDER=[14,15,11,13,12,10,9,8,4,6,3,7];
 const $=id=>document.getElementById(id);
-const IDS=["sched","ppl","cases"];
-const fmt=n=>(Math.round(n*100)/100).toString();
-const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
-// the last 2 hrs of the night, everyone faces and cleans: 2 hrs x every person
-const FACE=2;
-const PALLET=100;   // about 100 cases on a pallet
-const CLOSE=20;     // within 20 cases counts as close
-const half=n=>Math.round(n*2)/2;
-const hrs=n=>fmt(n)+(n===1?" hr":" hrs");
-const SHIFT=8;
-const up4=n=>Math.ceil(n*4)/4;
-function needs(load,ppl){
-  const res=$("res");
-  const onLoad=up4(load/RATE);
-  // with no headcount, use 8-hour shifts: each person gives 6 hrs on the load
-  if(!ppl)ppl=Math.max(1,Math.ceil(onLoad/(SHIFT-FACE)));
-  const face=ppl*FACE,total=onLoad+face,per=total/ppl;
-  $("big").textContent=fmt(total)+" hrs";
-  $("line").textContent="To throw "+load.toLocaleString()+" cases at "+RATE+" an hour";
-  $("math").innerHTML='<div><span>Hours on the load</span><b>'+fmt(onLoad)+'</b></div>'+
-    '<div><span>Facing + cleanup ('+FACE+' each)</span><b>+ '+fmt(face)+'</b></div>'+
-    '<div class="tot"><span>Hours needed</span><b>'+fmt(total)+'</b></div>';
-  if(num("ppl")&&per>12){
-    res.classList.add("short");
-    const need=Math.ceil(onLoad/(SHIFT-FACE));
-    $("lline").textContent=fmt(Math.round(per*4)/4)+" hrs each is too much for "+ppl+".";
-    $("each").textContent="Schedule "+need+" people × "+SHIFT+" hrs";
-    return}
-  $("each").textContent=ppl+(ppl===1?" person":" people")+", about "+fmt(Math.round(per*4)/4)+" hrs each";
-}
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Math.round(n*4)/4).toString();
+const blank=()=>({load:'',crew:[{n:'',h:'',t:false},{n:'',h:'',t:false}],a:{}});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem('load3')||'null');if(v&&Array.isArray(v.crew))S=v}catch(e){}
+S.a={};
+const save=()=>{try{localStorage.setItem('load3',JSON.stringify(S))}catch(e){}};
+const aisle=a=>Math.max(0,Math.floor(parseFloat(S.a[a])||0));
+const aisleSum=()=>AISLES.reduce((s,a)=>s+aisle(a),0);
+function drawCrew(){$('crew').innerHTML=S.crew.map((c,i)=>`<div class="row" data-i="${i}"><input class="nm" placeholder="Name" aria-label="Name" value="${esc(c.n)}"><input class="h" type="number" inputmode="decimal" min="0" step="0.25" placeholder="Hrs" aria-label="Hours" value="${esc(c.h)}"><button type="button" class="x" aria-label="Remove">×</button></div>`).join('');}
+function drawGrid(){}
+let OUT='';
 function calc(){
-  const sched=num("sched"),load=Math.floor(num("cases"));let ppl=Math.round(num("ppl"));
-  const res=$("res");res.classList.remove("short");
-  ["big","line","lline","need","each"].forEach(k=>$(k).textContent="");$("math").innerHTML="";$("fix").innerHTML="";
-  // only the load is known: work out the hours and people it takes
-  if(load&&!sched){needs(load,ppl);return}
-  // hours and load but no headcount: assume 8-hour shifts
-  let assumed=false;
-  if(sched&&!ppl&&load){ppl=Math.max(1,Math.round(sched/8));assumed=true}
-  if(!sched||!ppl)return;
-  // typo guards: under 4 hrs a person, or over 12 hrs a person
-  if((ppl>1&&sched<ppl*4)||sched>ppl*12){
-    res.classList.add("short");$("big").textContent="Check hours";
-    $("line").textContent=ppl+(ppl===1?" person":" people")+" × 8 hrs = "+(ppl*8)+" hrs.";return}
-  // the last 2 hrs of every shift are facing and cleanup, every day
-  const face=ppl*FACE,work=Math.max(0,sched-face),can=Math.floor(work*RATE);
-  $("math").innerHTML='<div><span>Hours scheduled</span><b>'+fmt(sched)+'</b></div>'+
-    '<div><span>Facing + cleanup ('+FACE+' each)</span><b>− '+fmt(face)+'</b></div>'+
-    '<div class="tot"><span>Hours on the load</span><b>'+fmt(work)+'</b></div>';
-  if(!work){res.classList.add("short");$("big").textContent="0 cases";$("line").textContent="Face and clean only.";return}
-  $("big").textContent=can.toLocaleString()+" cases";
-  $("line").textContent="At "+RATE+" cases an hour";
-  if(!load){$("each").textContent="About "+Math.floor(can/ppl).toLocaleString()+" each";return}
-  const diff=can-load;
-  if(Math.abs(diff)<=CLOSE){
-    $("lline").textContent="Load is "+load.toLocaleString()+". It'll be close. Keep the pace.";
-    $("each").textContent="About "+Math.floor(load/ppl).toLocaleString()+" each";
-    $("fix").innerHTML="<li>Throw regular aisles first. Bulk aisles (paper, water, soda) last.</li><li>Last "+FACE+" hrs: face and clean.</li>";
+  const res=$('res');res.classList.remove('short','on');['big','line','need','stay'].forEach(k=>$(k).textContent='');$('tbl').innerHTML='';$('fix').innerHTML='';OUT='';
+  const sum=aisleSum();
+  if(sum){$('load').value=sum;S.load=String(sum)}
+  const load=Math.floor(parseFloat(S.load)||0);
+  const crew=S.crew.map(c=>({n:(c.n||'').trim()||'',h:parseFloat(c.h)||0})).filter(c=>c.h>0);
+  crew.forEach((c,i)=>{if(!c.n)c.n='Person '+(i+1)});
+  const cap=Math.floor(crew.reduce((s,c)=>s+c.h*RATE,0));
+  const hrs=crew.reduce((s,c)=>s+c.h,0);
+  if(!crew.length){
+    if(!load)return;
+    const need=load/RATE;
+    $('big').textContent=fmt(need)+' hrs';
+    $('line').textContent='To throw '+load.toLocaleString()+' cases at '+RATE+' an hour';
+    $('need').textContent=Math.ceil(need/SHIFT)+' people at '+SHIFT+' hrs';
     return}
-  if(diff<0){
-    res.classList.add("short");
-    $("lline").textContent="Load is "+load.toLocaleString()+". "+(-diff).toLocaleString()+" left over.";
-    $("need").textContent="Needs "+fmt(up4(-diff/RATE))+" more hrs";
-    $("each").textContent="About "+Math.floor(can/ppl).toLocaleString()+" each";
-    const pal=Math.max(1,Math.floor(can/PALLET));
-    $("fix").innerHTML="<li>Break down about "+pal+(pal===1?" pallet":" pallets")+". Leave the rest wrapped and staged in the back.</li>"+
-      "<li>Throw regular aisles first. Bulk aisles (paper, water, soda) last.</li>"+
-      "<li>Last "+FACE+" hrs: face and clean.</li>";
-    return}
-  // more hours than load: the extra time goes to backstock, nobody goes home early
-  const extra=half(diff/RATE);
-  $("lline").textContent="Load is "+load.toLocaleString()+". About "+hrs(extra)+" extra.";
-  $("each").textContent="About "+Math.floor(load/ppl).toLocaleString()+" each";
-  $("fix").innerHTML="<li>Throw the load.</li><li>Extra "+hrs(extra)+": work backstock.</li><li>Last "+FACE+" hrs: face and clean.</li>";
+  if(!load){$('big').textContent=cap.toLocaleString()+' cases';$('line').textContent=fmt(hrs)+' hrs at '+RATE+' an hour';return}
+  res.classList.add('on');
+  // assign whole aisles when we have counts
+  let stay=[],stayN=0;
+  crew.forEach(c=>{c.cap=c.h*RATE;c.left=c.cap;c.got=[];c.cs=0});
+  if(sum){
+    ORDER.forEach(a=>{const n=aisle(a);if(!n)return;const fit=crew.filter(c=>c.left>=n*0.9).sort((x,y)=>y.left-x.left);if(!fit.length){stay.push(a);return}const c=fit[0];c.got.push(a);c.cs+=n;c.left-=n;});
+    stay.sort((x,y)=>x-y);stayN=stay.reduce((s,a)=>s+aisle(a),0);
+  }else{stayN=Math.max(0,load-cap)}
+  const short=stayN>0;
+  const thrown=load-stayN;
+  if(short){res.classList.add('short');
+    $('big').textContent=thrown.toLocaleString()+' of '+load.toLocaleString()+' cases';
+    $('line').textContent=stayN.toLocaleString()+' stay for tomorrow';
+    $('need').textContent='Needs '+fmt(Math.ceil(stayN/RATE*4)/4)+' more hrs';
+  }else{
+    $('big').textContent=load.toLocaleString()+' cases';
+    const extra=(cap-load)/RATE;
+    $('line').textContent=extra>=0.5?'About '+fmt(Math.round(extra*2)/2)+' hrs extra':'It\'ll be close. Keep the pace.';
+  }
+  if(!sum){
+    const give=Math.min(load,cap);let left=give;
+    crew.forEach((c,i)=>{c.cs=i===crew.length-1?left:Math.round(give*c.cap/cap);left-=c.cs;});
+    $('tbl').innerHTML='<table><thead><tr><th>NAME</th><th class="r">CASES</th><th class="r">HRS</th></tr></thead><tbody>'+crew.map(c=>`<tr><td>${esc(c.n)}</td><td class="n r">${c.cs}</td><td class="n r">${c.h}</td></tr>`).join('')+'</tbody></table>';
+  }
+  if(sum){
+    $('tbl').innerHTML='<table><thead><tr><th>NAME</th><th>AISLES</th><th class="r">CASES</th><th class="r">HRS</th></tr></thead><tbody>'+crew.map(c=>`<tr><td>${esc(c.n)}</td><td class="n">${c.got.join(', ')||'—'}</td><td class="n r">${c.cs}</td><td class="n r">${c.h}</td></tr>`).join('')+'</tbody></table>';
+  }
+  const and=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+  const ub=Math.floor(Math.max(0,cap-load)/RATE);
+  const C=[];
+  C.push('Load is '+load.toLocaleString()+' cases. Work your assigned aisles.'+(short?(stay.length?' Aisles '+stay.join(', ')+' ('+stayN.toLocaleString()+' cases) stay for tomorrow.':' About '+stayN.toLocaleString()+' cases stay for tomorrow.'):''));
+  if(short)C.push('Break down the pallets that are mostly your aisles. Stray cases go on U-boats by aisle.');
+  else if(ub>=1)C.push('Done early? Work the backstock U-boats at the front of the trailer, at least 1 U-boat an hour (about '+ub+' tonight).');
+  C.push('Facing comes first. Store faced and ready at open.');
+  $('fix').innerHTML=C.map(x=>'<li>'+esc(x)+'</li>').join('');
+  OUT=crew.map(c=>c.n+(sum?' - Aisles '+(c.got.join(', ')||'none'):'')+' - '+c.cs+' cases').join('\n')+'\n\n'+C.map((x,i)=>(i+1)+'. '+x).join('\n');
 }
-try{const s=JSON.parse(localStorage.getItem("pc2")||"null");if(s)IDS.forEach((id,k)=>{if(s[k])$(id).value=s[k]})}catch(e){}
-IDS.forEach(id=>$(id).addEventListener("input",()=>{calc();try{localStorage.setItem("pc2",JSON.stringify(IDS.map(i=>$(i).value)))}catch(e){}}));
-calc();
+$('load').addEventListener('input',()=>{S.load=$('load').value;save();calc();});
+$('crew').addEventListener('input',e=>{const r=e.target.closest('.row');if(!r)return;const c=S.crew[+r.dataset.i];if(e.target.classList.contains('nm'))c.n=e.target.value;else c.h=e.target.value;save();calc();});
+$('crew').addEventListener('click',e=>{const r=e.target.closest('.row');if(!r)return;const i=+r.dataset.i;
+  if(e.target.classList.contains('x')){S.crew.splice(i,1);if(!S.crew.length)S.crew.push({n:'',h:'',t:false});drawCrew();}
+  else return;save();calc();});
+$('add').addEventListener('click',()=>{S.crew.push({n:'',h:'',t:false});save();drawCrew();const l=$('crew').querySelectorAll('.nm');l[l.length-1].focus();});
+$('reset').addEventListener('click',()=>{S=blank();save();$('load').value='';drawCrew();drawGrid();calc();});
+$('copy').addEventListener('click',async()=>{if(!OUT)return;const b=$('copy');try{await navigator.clipboard.writeText(OUT);b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1500);});
+$('print').addEventListener('click',()=>{if(OUT)try{window.print()}catch(e){}});
+$('load').value=S.load||'';drawCrew();drawGrid();calc();
+document.addEventListener("click",e=>{document.querySelectorAll(".topnav details[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});
 }
 </script>
-<script>
-document.getElementById('reset').addEventListener('click',()=>{
-  ['sched','ppl','cases'].forEach(k=>{const i=document.getElementById(k);i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));});
-  document.getElementById('sched').focus();
-});
-</script>
-<script id="misc-close">document.addEventListener("click",e=>{document.querySelectorAll(".topnav details[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});</script>
 </body>
 </html>
