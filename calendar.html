@@ -74,34 +74,32 @@ main>*{max-width:none}
 .key i.c{border-radius:50%}.key i.s{border-radius:3px}
 #all{display:none}
 .tod[hidden]{display:none}
-@media print{
-  @page{size:letter;margin:.4in}
-  .topnav,.nav,.tod,#one,#hl,.now{display:none!important}
-  body{background:#fff}
-  main{padding:0}
-  h1{font-size:18px;margin:0 0 8px}
-  #all{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  #all .mo{max-width:none;break-inside:avoid;border-width:1px}
-  #all .mo h3{display:block}
-  #all .mo td{height:24px;padding:1px 0}
-  #all .mo td .hn{display:none}
-  .mo td.sun .n{color:#111}
-  .mo td.wk{background:#e6e6e6!important;color:#111;border-color:#ddd}
-  .mo td.we{background:#f0f0f0}
-  .mo tr.cur td{box-shadow:none!important}
-  #all .mo td .n{width:18px;height:18px;font-size:10px}
-  #all .mo th{padding:3px 0;font-size:7px}
-  #all .mo td.wk{font-size:9px}
-  .mo td.hol .n,.hl b{color:#111;text-decoration:underline}
-  .mo td.pc .n,.mo td.qc .n,.key i{border-color:#111}
-  .mo td.today .n{background:none;color:#111}
-  .mo tr.cur td{background:none!important}
-  .key{margin-top:8px;font-size:9px}
-}
 </style>
 <style id="center">@media screen{.topnav,main{max-width:552px!important}}</style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<style id="print-month">
+.cbtn{max-width:520px;margin-top:18px}
+.cbtn button{width:100%;min-height:48px;border:1.5px solid #111;border-radius:8px;background:#111;color:#fff;font:700 14px/1 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.cbtn button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+@media print{
+  @page{size:letter landscape;margin:.4in}
+  html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topnav,h1,.now,.tod,.cbtn,#all,.nav button,.gl-x{display:none!important}
+  main{max-width:none!important;padding:0!important}
+  .nav{display:block!important;max-width:none!important;margin:0 0 10px!important}
+  .nav h2{font-size:34px!important}
+  .nav h2 small{font-size:14px!important}
+  #one{display:block!important}
+  #one .mo{max-width:none!important;border-width:2px}
+  #one .mo th{font-size:12px!important;padding:8px 0!important}
+  #one .mo td{height:88px!important}
+  #one .mo td .n{width:44px!important;height:44px!important;font-size:28px!important}
+  #one .mo td .hn{display:block!important;font-size:10px!important}
+  #one .mo td.wk{font-size:18px!important}
+  .key{font-size:11px!important;margin-top:10px!important}
+}
+</style>
 </head>
 <body>
 <nav class="topnav" aria-label="Tools"><div class="in"><a href="./">TODAY</a><a href="notes.html">NOTES</a><a href="safety.html">FOOD SAFETY</a><details><summary class="cur">MISC</summary><div class="menu"><a href="load-check.html">LOAD</a><a href="signs.html">SIGNS</a><a href="calendar.html" aria-current="page">CALENDAR</a><a href="history.html">HISTORY</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
@@ -113,6 +111,7 @@ main>*{max-width:none}
   <div id="one"></div>
   <div id="all"></div>
   <div class="key"><span><i class="c"></i>Period close</span><span><i class="s"></i>Quarter close</span></div>
+  <div class="cbtn"><button type="button" id="print">Print</button></div>
 </main>
 <script>
 {
@@ -163,6 +162,7 @@ function render(){
 $('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render();});
 $('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render();});
 $('tod').addEventListener('click',()=>{view=nowM;render();});
+$('print').addEventListener('click',()=>{try{window.print();}catch(e){}});
 const ti=info(today);
 $('now').textContent=ti?('Today · P'+ti.p+' · WK '+ti.wk+(ti.wk%4===0?([4,7,10,13].includes(ti.p)?' · QUARTER CLOSES SAT':' · PERIOD CLOSES SAT'):'')):'';
 render();

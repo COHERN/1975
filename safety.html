@@ -225,7 +225,11 @@ $('send').addEventListener('click',()=>{
   if(i<0){i=N.depts.findIndex(d=>!(d.name||'').trim()&&!(d.notes||'').trim()&&!(d.photos||[]).length&&!(d.fs||[]).length);
     if(i<0){N.depts.push({name:'',notes:'',photos:[]});i=N.depts.length-1;}
     N.depts[i].name=name;}
-  N.depts[i].fs=list;N.cur=i;
+  // findings go into the note text box, each on its own line, without repeats
+  const d=N.depts[i],have=new Set((d.notes||'').split('\n').map(l=>l.trim().toLowerCase()).filter(Boolean));
+  const add=list.filter(l=>!have.has(l.toLowerCase()));
+  if(add.length)d.notes=((d.notes||'').replace(/\s+$/,'')+((d.notes||'').trim()?'\n':'')+add.join('\n'));
+  d.fs=[];N.cur=i;
   try{localStorage.setItem('walkNotes.v2',JSON.stringify(N));location.href='notes.html';}
   catch(e){$('status').textContent='Could not save. Notes may be full of photos.';}
 });

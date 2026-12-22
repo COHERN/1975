@@ -62,6 +62,7 @@ li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
 @media(max-width:480px){.days{gap:4px}.days button{font-size:9px}.days button b{font-size:18px}li{gap:10px;padding:12px}}
 @media print{.topnav,.days,.btns,.links{display:none!important}body{background:#fff}ul{border:0}li{padding:7px 0}}
 </style>
+<style id="h1fit">h1#date{font-size:clamp(18px,5.4vw,26px);letter-spacing:.08em}</style>
 <style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -69,8 +70,7 @@ li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
 <body>
 <nav class="topnav" aria-label="Tools"><div class="in"><a href="./" aria-current="page">TODAY</a><a href="notes.html">NOTES</a><a href="safety.html">FOOD SAFETY</a><details><summary>MISC</summary><div class="menu"><a href="load-check.html">LOAD</a><a href="signs.html">SIGNS</a><a href="calendar.html">CALENDAR</a><a href="history.html">HISTORY</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
 <main>
-  <h1>TODAY</h1>
-  <p class="date" id="date"></p>
+  <h1 id="date">TODAY</h1>
   <p class="date fiscal" id="fiscal"></p>
   <p class="date hol" id="hol" hidden></p>
   <div style="height:10px"></div>
@@ -104,35 +104,30 @@ const LINKS={
 /* every day, in the order sent */
 const EVERY=[
   ["PIC Closing List left on SD desk from prior night","7:30 AM","","Closing PIC"],
-  ["PI/PPI confirmed on the Excel sheet","2 PM","PPI Confirmation","AGM / ASD"],
   ["ASD/AGM to scrub FAR Central OOS Report ('00' Report 10-15 a day)","10 AM","","AGM / ASD"],
   ["Opening CC List","7:30 AM","","SD / ASD"],
   ["Morning Huddle using \"Daily Sales Huddle\" off email","8 AM","","SD / ASD"],
   ["Outside walk: back of building, parking lot, carts, baskets, ads, trash","7:30 AM","","SD / ASD"],
   ["Hot sheet review: sales, labor, unapproved overtime","8 AM","","SD / ASD"],
   ["Store faced. Address gaps immediately","8 AM","","AGM / ASD"],
-  ["Picklist and PI walk complete. No PI adjustments after 10 AM. Holes still on the picklist go on the SD list","10 AM","","AGM / ASD"],
+  ["Picklist, PI walk and Daily 1's, Nones, Somes done in each department (remember Negative PIs and SA where needed in viewing window). No PI adjustments after 10 AM. Holes still on the picklist go on the SD list","10 AM","","AGM / ASD"],
   ["P.A.R.T. reviewed and SD approvals complete","1 PM","","SD / ASD"],
-  ["PPI alerts worked, goal 100%. P.A.R.T. requests in early","10 AM","Spotlight","AGM / ASD"],
+  ["PPI alerts worked in the morning (goal 100%, P.A.R.T. requests in early) and confirmed on the Excel sheet","2 PM",["Spotlight","PPI Confirmation"],"AGM / ASD"],
   ["Distress and donations scanned. UROC takes up to an hour to update","10 AM","","AGM / ASD"],
-  ["DSD invoices received the same day the load arrives","EOD","","AGM / ASD"],
   ["Meat production set within 1 hour of meat manager start","8 AM","","SD / ASD"],
-  ["Follow-up lap on walk notes before lunch","11:30 AM","","SD / ASD"],
   ["Follow-up lap on walk notes after lunch","1 PM","","SD / ASD"],
   ["Sign 510/846 bookkeeping reports","10 AM","","SD / ASD"],
   ["SD Food Safety Walk submit","1 PM","Food Safety Form","SD / ASD"],
   ["Daily Sales and Labor Tracking on the Excel sheet if in \"orange\"","Noon","","SD / ASD"],
   ["VisionPro Calculator on the Excel sheet if under 85% PP prior day (what happened yesterday, and what are we doing to complete the list today?)","12:30 PM","","SD / ASD"],
-  ["Daily 1's, Nones, Somes done in each department (remember Negative PIs & Picklist as well and SA where needed in viewing window)","2 PM","","AGM / ASD"],
   ["Daily Payroll/T&A/Sweeps pulled","9 AM","","Bookkeeper / FEM"],
   ["Market Guard Temp Checks","9 AM","","Bookkeeper"],
   ["Market Guard Temp Checks","1 PM","","FEM"],
   ["Market Guard Temp Checks","5 PM","","FEM"],
   ["Market Guard Temp Checks","9 PM","","Closing PIC"],
-  ["Prime Time/PIC Evening Walk Guide walked with PIC","3 PM","","SD / ASD"],
+  ["Prime Time/PIC Evening Walk Guide walked with PIC. Front page ad items full","3 PM","","SD / ASD"],
   ["NC Communication Board updated","4:30 PM","Night Crew Form","ASD"],
   ["Front Page Ad Check AM","9 AM","","AGM / ASD"],
-  ["Front Page Ad Check PM","3 PM","","AGM / ASD"],
   ["DUG out of stocks","1 PM","","DUG PIC"],
   ["DUG out of stocks","5 PM","","DUG PIC"]
 ];
@@ -195,13 +190,14 @@ ORDER_DAYS.forEach(d=>{
                ["Order and cart review before orders go out at 2 PM. Keep UROC open after the last item so the cart sends","1:30 PM","","AGM / ASD"]);
 });
 // sort each day by due time; items with only a day name go last
-DAYS.forEach(list=>{const k=t=>{const m=mins(t[1]);return m===null?9999:m;};list.sort((x,y)=>k(x)-k(y));});
+// rotation reminders (due Thursday) sit just before the 1 PM tasks
+DAYS.forEach(list=>{const k=t=>{const m=mins(t[1]);return m!==null?m:/rotation/i.test(t[0])?779:9999;};list.sort((x,y)=>k(x)-k(y));});
 // days off: SD Sun & Thu, ASD Tue & Sat (AGM covers until 1:30, SD after), AGM Wed & Fri (ASD covers). SD in: shared SD/ASD tasks are the SD's. Rotations stay with the AGM.
 const OFF={0:['SD'],2:['ASD'],3:['AGM'],4:['SD'],5:['AGM'],6:['ASD']};
 function cover(who,day,t,due){if(!who)return who;if(/rotation/i.test(t))return who;const sdIn=!(OFF[day]||[]).includes('SD');if(sdIn&&who==='SD / ASD')return 'SD';if(!OFF[day])return who;const off=OFF[day];const roles=who.split(' / ');if(!roles.some(r=>off.includes(r)))return who;const left=roles.filter(r=>!off.includes(r));const m=mins(due),late=m!==null&&m>=810;if(off.includes('ASD')&&(!left.length||(left.length===1&&left[0]==='AGM')))return late?'SD':'AGM';return left.length?left.join(' / '):'ASD';}
 // fiscal calendar: weeks run Sun-Sat, 4 weeks a period, 13 periods. Promo week = fiscal week + 8. Quarters close after P4, P7, P10, P13
 const FY_START=[[2028,'2028-02-27'],[2027,'2027-02-28'],[2026,'2026-03-01']];
-function fiscal(d){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());for(const [y,s] of FY_START){const [a,b,c]=s.split('-').map(Number);const st=new Date(a,b-1,c);if(t>=st){const days=Math.round((t-st)/864e5);const wk=Math.floor(days/7)+1;if(wk>52)return null;const p=Math.ceil(wk/4),promo=((wk+7)%52)+1;let close='';if(wk%4===0)close=[4,7,10,13].includes(p)?' · QUARTER CLOSES SAT':' · PERIOD CLOSES SAT';return {wk,p,promo,label:'FY'+y+' · P'+p+' · WK '+wk+close};}}return null;}
+function fiscal(d){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());for(const [y,s] of FY_START){const [a,b,c]=s.split('-').map(Number);const st=new Date(a,b-1,c);if(t>=st){const days=Math.round((t-st)/864e5);const wk=Math.floor(days/7)+1;if(wk>52)return null;const p=Math.ceil(wk/4),promo=((wk+7)%52)+1;let close='';if(wk%4===0)close=[4,7,10,13].includes(p)?' · QUARTER CLOSES SAT':' · PERIOD CLOSES SAT';return {wk,p,promo,label:'FISCAL YEAR '+y+' · P'+p+' · WEEK '+wk+close};}}return null;}
 const NAMES=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 const ORDER=[0,1,2,3,4,5,6];
 
@@ -229,7 +225,7 @@ function tabs(){return;
 function render(){
   tabs();
   const d=dateFor(cur);
-  $('date').textContent=d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate();
+  $('date').textContent='TODAY IS '+d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+', '+(d.getMonth()+1)+'/'+d.getDate();
   const fy=fiscal(d);$('fiscal').textContent=fy?fy.label:'';
   const done=load(cur);
   const t0=new Date(),nowM=t0.getHours()*60+t0.getMinutes();
