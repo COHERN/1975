@@ -40,6 +40,12 @@ h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 
 .date{font:700 15px "Space Mono","Courier New",monospace;margin:4px 0 4px;text-transform:uppercase}
 .hstat{font-size:13px;color:#666;margin-top:10px;min-height:1.2em;text-transform:uppercase;letter-spacing:.04em}
+.date.hol .hl1{display:block}
+.date.dq{margin-top:2px}
+.date.hol .hq{display:block;margin:6px 0 2px;color:#111;font:500 italic 14px/1.4 Futura,Jost,"Century Gothic",sans-serif;text-transform:none;letter-spacing:.01em}
+.fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+.fx-stripe{position:fixed;left:0;right:0;top:0;height:8px;z-index:50;pointer-events:none;background:linear-gradient(#c8102e 0 33%,#fff 33% 66%,#1f3a93 66%)}
+@media print{.fx,.fx-stripe{display:none!important}}
 .date.hol{color:#c8102e;font-size:13px;margin:0 0 6px}
 .date.hol[hidden]{display:none}
 .date.fiscal{margin:0 0 6px;font-size:13px}
@@ -62,7 +68,7 @@ li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
 @media(max-width:480px){.days{gap:4px}.days button{font-size:9px}.days button b{font-size:18px}li{gap:10px;padding:12px}}
 @media print{.topnav,.days,.btns,.links{display:none!important}body{background:#fff}ul{border:0}li{padding:7px 0}}
 </style>
-<style id="h1fit">h1#date{font-size:clamp(18px,5.4vw,26px);letter-spacing:.08em}</style>
+<style id="h1fit">h1#date{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-size:clamp(18px,5.4vw,26px);letter-spacing:.08em}</style>
 <style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -104,28 +110,28 @@ const LINKS={
 /* every day, in the order sent */
 const EVERY=[
   ["PIC Closing List left on SD desk from prior night","7:30 AM","","Closing PIC"],
-  ["ASD/AGM to scrub FAR Central OOS Report ('00' Report 10-15 a day)","10 AM","","AGM / ASD"],
+  ["Scrub the 00 report, 10-15 items","10 AM","","AGM / ASD"],
   ["Opening CC List","7:30 AM","","SD / ASD"],
   ["Morning Huddle using \"Daily Sales Huddle\" off email","8 AM","","SD / ASD"],
   ["Outside walk: back of building, parking lot, carts, baskets, ads, trash","7:30 AM","","SD / ASD"],
   ["Hot sheet review: sales, labor, unapproved overtime","8 AM","","SD / ASD"],
   ["Store faced. Address gaps immediately","8 AM","","AGM / ASD"],
-  ["Picklist, PI walk and Daily 1's, Nones, Somes done in each department (remember Negative PIs and SA where needed in viewing window). No PI adjustments after 10 AM. Holes still on the picklist go on the SD list","10 AM","","AGM / ASD"],
+  ["Picklist and Ones, Tons, Nones walk. No PI changes after 10 AM","10 AM","","AGM / ASD"],
   ["P.A.R.T. reviewed and SD approvals complete","1 PM","","SD / ASD"],
-  ["PPI alerts worked in the morning (goal 100%, P.A.R.T. requests in early) and confirmed on the Excel sheet","2 PM",["Spotlight","PPI Confirmation"],"AGM / ASD"],
-  ["Distress and donations scanned. UROC takes up to an hour to update","10 AM","","AGM / ASD"],
+  ["PPI alerts worked and confirmed","2 PM",["Spotlight","PPI Confirmation"],"AGM / ASD"],
+  ["Distress and donations scanned early","10 AM","","AGM / ASD"],
   ["Meat production set within 1 hour of meat manager start","8 AM","","SD / ASD"],
   ["Follow-up lap on walk notes after lunch","1 PM","","SD / ASD"],
   ["Sign 510/846 bookkeeping reports","10 AM","","SD / ASD"],
   ["SD Food Safety Walk submit","1 PM","Food Safety Form","SD / ASD"],
-  ["Daily Sales and Labor Tracking on the Excel sheet if in \"orange\"","Noon","","SD / ASD"],
-  ["VisionPro Calculator on the Excel sheet if under 85% PP prior day (what happened yesterday, and what are we doing to complete the list today?)","12:30 PM","","SD / ASD"],
+  ["Sales and labor tracker if in orange","Noon","","SD / ASD"],
+  ["VisionPro calculator if under 85% PP","12:30 PM","","SD / ASD"],
   ["Daily Payroll/T&A/Sweeps pulled","9 AM","","Bookkeeper / FEM"],
   ["Market Guard Temp Checks","9 AM","","Bookkeeper"],
   ["Market Guard Temp Checks","1 PM","","FEM"],
   ["Market Guard Temp Checks","5 PM","","FEM"],
   ["Market Guard Temp Checks","9 PM","","Closing PIC"],
-  ["Prime Time/PIC Evening Walk Guide walked with PIC. Front page ad items full","3 PM","","SD / ASD"],
+  ["Prime Time walk with PIC. Ad items full","3 PM","","SD / ASD"],
   ["NC Communication Board updated","4:30 PM","Night Crew Form","ASD"],
   ["Front Page Ad Check AM","9 AM","","AGM / ASD"],
   ["DUG out of stocks","1 PM","","DUG PIC"],
@@ -134,13 +140,14 @@ const EVERY=[
 const ins=(after,items)=>{const out=EVERY.slice();const i=out.findIndex(t=>t[0].startsWith(after))+1;out.splice(i,0,...items);return out;};
 
 /* weekly rotation date checks: Sunday through Thursday, due Thursday */
-const ROT=["Weekly rotation date checks. Scan out the outdates and turn in the form","Thursday","","AGM"];
-const ROT_DUE=["Weekly rotation date checks. Scan out the outdates and turn in the form","1 PM","","AGM"];
+const ROT=["Rotation date checks. Outdates out, form turned in","Thursday","","AGM"];
+const ROT_DUE=["Rotation date checks. Outdates out, form turned in","1 PM","","AGM"];
 
 /* index 0 = Sunday */
 const DAYS=[
   EVERY.concat([ROT,
     ["Starbucks Deep Dive walk","11:30 AM","Starbucks Deep Dive","ASD"],
+    ["Check pre-books","10 AM","","SD / ASD"],
     ["Sales Message review for the coming week. Reminder to contact vendors","11 AM",["Grocery Sales Message","TAB Sales Message"],"ASD"]
   ]),
   EVERY.concat([ROT,
@@ -148,23 +155,23 @@ const DAYS=[
     ["Milk Rack Cleaning Confirmation Form","10 AM","D66 Dairy Rack Cleaning","AGM / ASD"],
     ["Weekly Compliance Self Audit QR plan for the week","Thursday","","SD / ASD"],
     ["Safety Link done once this week. Plan which day","11:30 AM","Safety Walk","SD / ASD"],
-    ["Last minute labor adjustments if absolutely needed (salaried PTO, etc.)","8 AM","","SD / ASD"]
+    ["Labor adjustments if needed","8 AM","","SD / ASD"]
   ]),
   EVERY.concat([ROT,
-    ["Department Head meeting agenda (incorporate P&L meeting into 2nd Tuesday of period)","10 AM","","SD / ASD"],
+    ["Department head meeting agenda. P&L on 2nd Tuesday","10 AM","","SD / ASD"],
     ["Profit Hour Department Head Meeting","11 AM","","SD / ASD"],
     ["Next week's xRx Sales and Labor in Empower to match projections","2 PM","","SD / ASD"],
-    ["Schedules for following week complete for ALL departments. Use the \"Empower Checklist\" as a tool","EOD","","SD / ASD"],
+    ["All schedules done for next week. Use the Empower Checklist from email","EOD","","SD / ASD"],
     ["All RGS departments approximately between 97%-103%","3 PM","","SD / ASD"],
-    ["Front End Service Efficiency to 97% minimum (checker, CC, FEM, SCO, DUG)","3 PM","","FEM"],
-    ["Ad set complete: ad items full, signs up, endcaps and displays built in every department","3 PM","","AGM / ASD"]
+    ["Front end service efficiency 97%+","3 PM","","FEM"],
+    ["Ad set done: items full, signs up, displays built","3 PM","","AGM / ASD"]
   ]),
   EVERY.concat([ROT,
     ["Sales Message dive during Store Walk","10 AM",["Grocery Sales Message","TAB Sales Message"],"ASD"],
     ["SD/ASD/PIC schedule for following week on the Excel sheet","3 PM","D66 Schedules","SD / ASD"],
     ["Back Room Communication Board updated (AGM, ASD, ICC)","11:30 AM","","AGM / ASD"],
     ["Rotation Reminder","Thursday","","AGM"],
-    ["Closing PIC remove carts from corral for evening floor crew cleaning","8 PM","","Closing PIC"]
+    ["Pull carts from the corral for floor crew","8 PM","","Closing PIC"]
   ]),
   EVERY.concat([ROT_DUE,
     ["Rotation Calendar confirmed on the Excel sheet, link submitted","10 AM","","AGM"],
@@ -178,16 +185,19 @@ const DAYS=[
     ["COS Inventory Build Review with ICC/AGM","10 AM","","AGM / ASD"],
     ["Labor Discrepancy due in Teams (>$1000)","3 PM","","SD / ASD"],
     ["Safety Link due. Last chance","3 PM","Safety Walk","SD / ASD"],
-    ["Starbucks Link due. Last chance","3 PM","Starbucks Deep Dive","SD / ASD"]
+    ["Starbucks Link due. Last chance","3 PM","Starbucks Deep Dive","SD / ASD"],
+    ["Pre-books complete","EOD","","SD / ASD"]
   ]),
-  EVERY
+  EVERY.concat([
+    ["Check pre-books","10 AM","","SD / ASD"]
+  ])
 ];
 // order days (Sun for Mon, Mon for Tue, Tue for Wed, Fri for Sat): ASD lunch at 11, order audit at noon, orders go out at 2 PM
 const ORDER_DAYS=[0,1,2,5];
 ORDER_DAYS.forEach(d=>{
   DAYS[d]=DAYS[d].map(t=>(t[1]==='11 AM'||t[1]==='11:30 AM')?[t[0],'10:30 AM',t[2],t[3]]:t);
-  DAYS[d].push(["Order audit: scan lows, ad items and outs. Add store orders (water, Soleil, displays, end caps). On the POG, not Afresh and FAR not ordering? SNOW ticket","Noon","","AGM / ASD"],
-               ["Order and cart review before orders go out at 2 PM. Keep UROC open after the last item so the cart sends","1:30 PM","","AGM / ASD"]);
+  DAYS[d].push(["Order audit: Ones, Tons, Nones, ad items, store orders. Not ordering? SNOW ticket","Noon","","AGM / ASD"],
+               ["Cart review. Keep UROC open until it sends","1:30 PM","","AGM / ASD"]);
 });
 // sort each day by due time; items with only a day name go last
 // rotation reminders (due Thursday) sit just before the 1 PM tasks
@@ -197,7 +207,7 @@ const OFF={0:['SD'],2:['ASD'],3:['AGM'],4:['SD'],5:['AGM'],6:['ASD']};
 function cover(who,day,t,due){if(!who)return who;if(/rotation/i.test(t))return who;const sdIn=!(OFF[day]||[]).includes('SD');if(sdIn&&who==='SD / ASD')return 'SD';if(!OFF[day])return who;const off=OFF[day];const roles=who.split(' / ');if(!roles.some(r=>off.includes(r)))return who;const left=roles.filter(r=>!off.includes(r));const m=mins(due),late=m!==null&&m>=810;if(off.includes('ASD')&&(!left.length||(left.length===1&&left[0]==='AGM')))return late?'SD':'AGM';return left.length?left.join(' / '):'ASD';}
 // fiscal calendar: weeks run Sun-Sat, 4 weeks a period, 13 periods. Promo week = fiscal week + 8. Quarters close after P4, P7, P10, P13
 const FY_START=[[2028,'2028-02-27'],[2027,'2027-02-28'],[2026,'2026-03-01']];
-function fiscal(d){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());for(const [y,s] of FY_START){const [a,b,c]=s.split('-').map(Number);const st=new Date(a,b-1,c);if(t>=st){const days=Math.round((t-st)/864e5);const wk=Math.floor(days/7)+1;if(wk>52)return null;const p=Math.ceil(wk/4),promo=((wk+7)%52)+1;let close='';if(wk%4===0)close=[4,7,10,13].includes(p)?' · QUARTER CLOSES SAT':' · PERIOD CLOSES SAT';return {wk,p,promo,label:'FISCAL YEAR '+y+' · P'+p+' · WEEK '+wk+close};}}return null;}
+function fiscal(d){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());for(const [y,s] of FY_START){const [a,b,c]=s.split('-').map(Number);const st=new Date(a,b-1,c);if(t>=st){const days=Math.round((t-st)/864e5);const wk=Math.floor(days/7)+1;if(wk>52)return null;const p=Math.ceil(wk/4),promo=((wk+7)%52)+1;let close='';if(wk%4===0)close=[4,7,10,13].includes(p)?' · QUARTER CLOSES SAT':' · PERIOD CLOSES SAT';return {wk,p,promo,label:'P'+p+' · WEEK '+wk+close};}}return null;}
 const NAMES=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 const ORDER=[0,1,2,3,4,5,6];
 
@@ -256,10 +266,111 @@ const HOL={
   2026:[['2026-05-25','Memorial Day'],['2026-06-19','Juneteenth Day'],['2026-07-03','Independence Day'],['2026-09-07','Labor Day'],['2026-11-26','Thanksgiving Day'],['2026-12-25','Christmas Day'],['2027-01-01','New Years Day'],['2027-01-18','Martin Luther King Jr Day']],
   2027:[['2027-05-31','Memorial Day'],['2027-06-18','Juneteenth Day'],['2027-07-05','Independence Day'],['2027-09-06','Labor Day'],['2027-11-25','Thanksgiving Day'],['2027-12-24','Christmas Day'],['2027-12-31','New Years Day'],['2028-01-17','Martin Luther King Jr Day']]
 };
+// extra days that get a touch on Today but aren't store holidays
+const EXTRA=[['2027-02-15','Presidents Day'],['2028-02-21','Presidents Day'],['2027-10-31','Halloween'],['2028-10-31','Halloween']];
+const QUOTE={
+  'New Years Day':['What you do makes a difference.','Jane Goodall'],
+  'Martin Luther King Jr Day':['The time is always right to do what is right.','Martin Luther King Jr.'],
+  'Presidents Day':['Do what you can, with what you have, where you are.','Theodore Roosevelt'],
+  'Memorial Day':['A nation reveals itself not only by the men it produces but also by the men it honors, the men it remembers.','John F. Kennedy'],
+  'Juneteenth Day':['If there is no struggle, there is no progress.','Frederick Douglass'],
+  'Independence Day':['Ask not what your country can do for you, ask what you can do for your country.','John F. Kennedy'],
+  'Labor Day':['Far and away the best prize that life offers is the chance to work hard at work worth doing.','Theodore Roosevelt'],
+  'Halloween':['We are what we pretend to be.','Kurt Vonnegut'],
+  'Thanksgiving Day':['The highest appreciation is not to utter words, but to live by them.','John F. Kennedy'],
+  'Christmas Day':['I will honour Christmas in my heart, and try to keep it all the year.','Charles Dickens']
+};
+const FX=n=>/Christmas/.test(n)?'snow':/New Year/.test(n)?'confetti':/Thanksgiving/.test(n)?'leaves':/Independence/.test(n)?'fireworks':/Memorial|Labor/.test(n)?'stripe':/Halloween/.test(n)?'bats':'';
 const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate());
 const pd=s=>{const [a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c);};
-const up=Object.values(HOL).flat().map(([d,n])=>[pd(d),n]).filter(([d])=>{const k=Math.round((d-d0)/864e5);return k>=0&&k<=7;}).sort((a,b)=>a[0]-b[0]);
-if(up.length){const el=document.getElementById('hol');el.textContent=up.map(([d,n])=>{const k=Math.round((d-d0)/864e5);return n.toUpperCase()+' · '+(k===0?'TODAY':k===1?'TOMORROW':d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' '+(d.getMonth()+1)+'/'+d.getDate());}).join('   ');el.hidden=false;}
+const all=[...Object.values(HOL).flat(),...EXTRA].map(([d,n])=>[pd(d),n]);
+const up=all.filter(([d])=>{const k=Math.round((d-d0)/864e5);return k>=0&&k<=7;}).sort((a,b)=>a[0]-b[0]);
+const el=document.getElementById('hol');
+if(up.length){
+  el.innerHTML='';
+  up.forEach(([d,n])=>{const k=Math.round((d-d0)/864e5);
+    const line=document.createElement('span');line.className='hl1';
+    line.textContent=n.toUpperCase()+' IS '+(k===0?'TODAY':k===1?'TOMORROW':d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' '+(d.getMonth()+1)+'/'+d.getDate());
+    el.appendChild(line);
+    if(QUOTE[n]){const q=document.createElement('span');q.className='hq';q.textContent='“'+QUOTE[n][0]+'” — '+QUOTE[n][1];el.appendChild(q);}
+  });
+  el.hidden=false;
+}
+// daily quote: off unless turned on for this phone (tap the date header 5 times fast to turn on or off)
+let DAILY_QUOTES=false;try{DAILY_QUOTES=localStorage.getItem('dq.on')==='1';}catch(e){}
+const DQ=[
+  ['Our life is frittered away by detail. Simplify, simplify.','Henry David Thoreau'],
+  ['Happiness only real when shared.','Alexander Supertramp'],
+  ['Nothing great was ever achieved without enthusiasm.','Ralph Waldo Emerson'],
+  ['Well done is better than well said.','Benjamin Franklin'],
+  ['The mountains are calling and I must go.','John Muir'],
+  ['Change is the law of life.','John F. Kennedy'],
+  ['Things do not change; we change.','Henry David Thoreau'],
+  ['Keep your eyes on the stars, and your feet on the ground.','Theodore Roosevelt'],
+  ['Courage is resistance to fear, mastery of fear, not absence of fear.','Mark Twain'],
+  ['Alone we can do so little; together we can do so much.','Helen Keller'],
+  ['You must do the thing you think you cannot do.','Eleanor Roosevelt'],
+  ['A journey of a thousand miles begins with a single step.','Lao Tzu'],
+  ['You can\'t wait for inspiration. You have to go after it with a club.','Jack London'],
+  ['The only way to have a friend is to be one.','Ralph Waldo Emerson'],
+  ['Not until we are lost do we begin to understand ourselves.','Henry David Thoreau'],
+  ['We must accept finite disappointment, but never lose infinite hope.','Martin Luther King Jr.'],
+  ['Lost time is never found again.','Benjamin Franklin'],
+  ['In every walk with nature one receives far more than he seeks.','John Muir'],
+  ['Optimism is the faith that leads to achievement.','Helen Keller'],
+  ['I am large, I contain multitudes.','Walt Whitman'],
+  ['What you do makes a difference.','Jane Goodall'],
+  ['It is never too late to give up our prejudices.','Henry David Thoreau'],
+  ['The most effective way to do it, is to do it.','Amelia Earhart'],
+  ['Rather than love, than money, than fame, give me truth.','Henry David Thoreau']
+];
+function showDQ(){
+  const old=document.querySelector('.dq');if(old)old.remove();
+  if(!DAILY_QUOTES||el.querySelector('.hq'))return;
+  const day=Math.floor((d0-new Date(d0.getFullYear(),0,1))/864e5)+d0.getFullYear()*7;
+  const [q,w]=DQ[day%DQ.length];
+  const dq=document.createElement('p');dq.className='date hol dq';
+  const sp=document.createElement('span');sp.className='hq';sp.textContent='“'+q+'” — '+w;dq.appendChild(sp);
+  el.after(dq);
+}
+showDQ();
+{let n=0,tm=0;document.getElementById('date').addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);
+  if(n>=5){n=0;DAILY_QUOTES=!DAILY_QUOTES;try{localStorage.setItem('dq.on',DAILY_QUOTES?'1':'0');}catch(e){}showDQ();}});}
+// festive touch, only on the day itself (preview any of them with ?fx=snow, confetti, leaves, fireworks, stripe or bats)
+const pv=new URLSearchParams(location.search).get('fx');
+const todayH=all.find(([d])=>+d===+d0);
+const fx=pv||(todayH?FX(todayH[1]):'');
+if(fx==='stripe'){const s=document.createElement('div');s.className='fx-stripe';document.body.prepend(s);}
+else if(fx){
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const c=document.createElement('canvas');c.className='fx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  const g=c.getContext('2d');let W,H;const rs=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);};rs();addEventListener('resize',rs);
+  const R=(a,b)=>a+Math.random()*(b-a);
+  const RUN={snow:20000,confetti:9000,leaves:16000,fireworks:7000,bats:9000}[fx]||10000;
+  let P=[];
+  const COL={confetti:['#c8102e','#111','#f2b705','#1f6feb','#2da44e'],leaves:['#b5541c','#d98e04','#8c2f0a','#c46a1b'],fireworks:['#c8102e','#1f6feb','#f2b705','#ffffff']};
+  function spawn(){
+    if(fx==='snow')return {x:R(0,W),y:R(-H,0),r:R(1.5,3.5),vy:R(.4,1.1),vx:R(-.3,.3),w:R(0,6.28)};
+    if(fx==='confetti')return {x:R(0,W),y:R(-H*.6,-10),w:R(5,9),h:R(3,6),vy:R(1.5,3),vx:R(-.6,.6),a:R(0,6.28),va:R(-.15,.15),c:COL.confetti[Math.floor(R(0,5))]};
+    if(fx==='leaves')return {x:R(0,W),y:R(-H,0),s:R(7,12),vy:R(.6,1.3),w:R(0,6.28),a:R(0,6.28),va:R(-.03,.03),c:COL.leaves[Math.floor(R(0,4))]};
+    if(fx==='bats')return {x:R(-W*.6,-20),y:R(40,H*.45),s:R(10,16),vx:R(1.8,3),w:R(0,6.28)};
+  }
+  const N={snow:70,confetti:90,leaves:22,bats:7}[fx]||0;for(let i=0;i<N;i++)P.push(spawn());
+  let bursts=[],nextB=0;
+  function burst(){const x=R(W*.15,W*.85),y=R(H*.12,H*.4),col=COL.fireworks[Math.floor(R(0,4))];for(let i=0;i<38;i++){const a=i/38*6.28,v=R(1.5,3.4);bursts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col});}}
+  const t0=performance.now();
+  function frame(now){
+    const el2=now-t0,fade=el2>RUN-1500?Math.max(0,(RUN-el2)/1500):1;
+    g.clearRect(0,0,W,H);g.globalAlpha=fade*(fx==='snow'?.85:1);
+    if(fx==='snow'){g.fillStyle='#b9c7d6';P.forEach(p=>{p.w+=.02;p.x+=p.vx+Math.sin(p.w)*.3;p.y+=p.vy;if(p.y>H+5){p.y=-5;p.x=R(0,W);}g.beginPath();g.arc(p.x,p.y,p.r,0,6.28);g.fill();});}
+    if(fx==='confetti'){P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.a*2)));g.restore();});}
+    if(fx==='leaves'){P.forEach(p=>{p.w+=.02;p.a+=p.va;p.x+=Math.sin(p.w)*.8;p.y+=p.vy;if(p.y>H+15){p.y=-15;p.x=R(0,W);}g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.beginPath();g.ellipse(0,0,p.s,p.s*.5,0,0,6.28);g.fill();g.restore();});}
+    if(fx==='bats'){g.fillStyle='#111';P.forEach(p=>{p.w+=.35;p.x+=p.vx;p.y+=Math.sin(p.w*.3)*.6;const f=Math.sin(p.w)*p.s*.45;g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(p.x-p.s*.5,p.y-f-p.s*.3,p.x-p.s,p.y-f*.2);g.quadraticCurveTo(p.x-p.s*.5,p.y+p.s*.1,p.x,p.y+p.s*.25);g.quadraticCurveTo(p.x+p.s*.5,p.y+p.s*.1,p.x+p.s,p.y-f*.2);g.quadraticCurveTo(p.x+p.s*.5,p.y-f-p.s*.3,p.x,p.y);g.fill();});}
+    if(fx==='fireworks'){if(now>nextB&&el2<RUN-1800){burst();nextB=now+R(600,1100);}bursts=bursts.filter(b=>b.l>0);bursts.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.04;b.vx*=.985;b.l-=.016;g.globalAlpha=fade*Math.max(0,b.l);g.fillStyle=b.c;g.fillRect(b.x-1.5,b.y-1.5,3,3);});}
+    if(el2<RUN&&!still)requestAnimationFrame(frame);else if(!still)c.remove();
+  }
+  if(still){if(fx==='fireworks')burst();frame(t0+RUN/2);}else requestAnimationFrame(frame);
+}
 }
 </script>
 <style id="gloss-css">
@@ -272,7 +383,7 @@ if(up.length){const el=document.getElementById('hol');el.textContent=up.map(([d,
 </style>
 <script id="gloss">
 (()=>{
-const G={"d": {"Gross": "The money the store keeps after paying for the product. Sales minus what the product cost us. Shrink, markdowns and giving product away all lower it.", "Shrink": "Product we paid for but never sold. Out-of-dates, damages, theft, waste and count errors are all shrink.", "PI": "Perpetual inventory. The number of an item the system thinks we have in the store. Orders and picklists run off it, so it has to be right.", "OOS": "Out of stock. An item with an empty spot on the shelf.", "DUG": "Drive Up & Go. Online orders that our team picks and brings out to the customer.", "COS": "Center of store. The grocery aisles in the middle of the store, like canned goods, cereal, snacks and paper.", "Ship vs Scan": "Comparing what the warehouse shipped us to what scanned at the register. A big gap means product is missing, stolen or counted wrong.", "PIC": "Person in charge. The leader running the store or a department when the managers aren't there.", "U-boat": "A tall, narrow cart used to work freight out to the aisles.", "Shipper": "A cardboard display that comes packed with product, ready to stand on the floor.", "Picklist": "A list of items low on the shelf that the system shows we have in the back. Pull them and fill the holes.", "Fiscal week": "The company's accounting week. Week 1 starts in late February or early March, and the year runs 52 weeks in 13 periods of 4 weeks. Sales, labor, shrink, the P&L and period closes are tracked by it.", "Promo week": "The week number marketing uses for the weekly ad. It runs 8 weeks ahead of the fiscal week, and the ad runs Wednesday to Tuesday.", "FaR": "The system that forecasts sales and writes the store's grocery orders automatically. Holes it should be ordering show up on the FaR Central OOS report.", "P.A.R.T.": "PI Adjustment Request Tool. Scan an item with the iPad and Bluetooth scanner and request a PI change. The system approves most requests on its own and flags the rest for the SD or ASD to approve or deny. Finish approvals by 1 PM. Unreviewed requests count as rejected.", "PPI": "Alerts in Spotlight that flag items whose PI looks wrong. Working them keeps product on the shelf and the inventory right.", "Spotlight": "The app with daily PPI alerts and negative PI batches to work.", "ASN": "Advance ship notice. The warehouse's list of what's on the truck before it arrives. ASNs need to close after the load is received.", "UROC": "The iPad ordering app. Review and adjust FAR and Data Science orders, DSD milk, eggs and deli commissary, and create store added orders. Adjust as close to order time as you can, and keep the app open after the last item so the cart sends.", "VisionPro": "The production planning tool for fresh departments. It says how much to make and shows overs and unders.", "Market Guard": "The case temperature checks done through the day so a failing case gets caught before product is lost.", "BOB": "Bottom of basket. Items left in the bottom of a cart that don't get rung up.", "NPS": "Net Promoter Score. The customer survey score on whether shoppers would recommend the store.", "TCS and RTE": "TCS is food that needs time and temperature control to stay safe. RTE is ready-to-eat food that won't be cooked again.", "P+5": "The pull rule for roses. Pull them 5 days after the date on the Julian date code.", "Set size": "How much of an item is set on the shelf or case before more is ordered.", "Distress": "Product marked down or thrown out because it didn't sell in time. Overproduction shows up there a few days later.", "DSD": "Direct store delivery. Vendors bring product straight to the store instead of through the warehouse. Invoices have to be received the same day the load arrives or PI and the next order come out wrong.", "DSORD": "Data Science orders. Rapid Response and planned orders built on top of FAR. They show up in UROC 2 hours before order time and can be adjusted up or down. FAR orders can only be adjusted up.", "Afresh": "The ordering system for fresh departments. Afresh items can't be ordered in UROC.", "Commissary": "An outside kitchen that makes food for the store, like the deli's ready meals. Commissary items are zero inventory and made to order.", "SAO": "Store added order. An order the store adds on top of what FAR wrote. Lots of SAOs can mean the PI is too high.", "Exception/Neg PI": "Items where the PI is wrong or below zero. A lot of them means the counts are off. Blank counts on bread and milk can mean PI is too high.", "Retail Cockpit": "The reports that show how the store is doing on PI adjustments, P.A.R.T. approvals, picklists and PPI alerts.", "SNOW ticket": "A help ticket. Use one when an item is on the planogram, isn't Afresh and FAR isn't ordering it. Pick the issue \"Item is in schematic/POG, but FAR is not ordering\".", "PP": "Proper production. The percent of what VisionPro said to make that the department actually made right. Under 85% the day before goes on the Excel sheet.", "RGS": "Run Great Stores. How the schedule gets built and rolled out. Each department's hours should land between 97% and 103% of what RGS says.", "xRx": "Sales without pharmacy. Labor and sales plans in Empower are built off it.", "Daily 1's, Nones, Somes": "Walking your aisles or department and checking on-hand counts. 1's: an item showing 1 on hand. Scan it and make sure the PI matches the shelf. If not, go find it. Nones: out of stocks. Scan them and make sure PI is 0. If it's not, put it on a picklist, find it and work it, or correct the PI if it's not there. Somes: just a few on the shelf. Scan it, make sure PI is right and fix it if not.", "SD, ASD, AGM": "SD is the Store Director who runs the store. ASDs are the Assistant Store Directors who cover the SD's days off. The AGM runs center store, including orders, rotations, the back room and night crew.", "FEM": "Front End Manager. Runs the checkstands, self-checkout and courtesy clerks.", "CC": "Courtesy clerk. Bags groceries, brings in carts and keeps the front clean.", "ICC": "Inventory control clerk. Handles the back room, receiving and inventory counts.", "NC": "Night crew. Stocks the load overnight and faces the store so it's ready at open.", "SCO": "Self-checkout.", "T&A": "Time and attendance. The punches and timecards that payroll is built off.", "Empower": "The scheduling and labor system. Schedules, sales plans and labor goals live here.", "Hot sheet": "The morning report with yesterday's sales, labor and unapproved overtime.", "00 report": "Double negative. The item hasn't been ordered or received in a certain amount of time and has fallen off the system. Not ordered, not received. Kick it back on by ordering it manually on the handheld. Scrub 10 to 15 a day.", "Backstock": "Product that didn't fit on the shelf and goes back to the back room to be worked later.", "Rotation": "Checking dates and moving the oldest product to the front. Outdates get scanned out and the rotation form turned in by Thursday.", "POG": "Planogram. The map of where each item goes on the shelf and how many facings it gets.", "Prime Time": "The evening rush. The store needs to be full and faced before it hits, which is why the walk with the PIC is at 3 PM.", "Profit Hour": "The Tuesday department head meeting on sales, labor and the plan for the week.", "510 and 846": "The 510 is the daily checker report: refunds, voids, deposit refunds, error corrections and coupons for each operator number. An asterisk (*) next to an operator means they're over the store average. The 846 is the same thing rolled up for the week. Use them to catch checker errors or theft.", "Expanded P&L": "The profit and loss report in EBI (Power BI). Pick period to date or quarter to date, store and department. The 40 Line P&L is the printable version, and the Product Analysis report shows sales, shrink and gross by department.", "Blocking and facing": "Pulling product to the front edge of the shelf and lining it up neat, so every spot looks full."}, "a": {"Gross": ["Gross", 0], "Shrink": ["Shrink", 0], "PI": ["PI", 1], "OOS": ["OOS", 1], "DUG": ["DUG", 1], "COS": ["COS", 1], "Ship vs Scan": ["Ship vs Scan", 0], "PIC": ["PIC", 1], "U-boat": ["U-boat", 0], "Shipper": ["Shipper", 0], "Picklist": ["Picklist", 0], "Fiscal week": ["Fiscal week", 0], "Promo week": ["Promo week", 0], "P.A.R.T.": ["P.A.R.T.", 1], "PPI": ["PPI", 1], "Spotlight": ["Spotlight", 0], "ASN": ["ASN", 1], "UROC": ["UROC", 1], "VisionPro": ["VisionPro", 0], "Market Guard": ["Market Guard", 0], "BOB": ["BOB", 1], "NPS": ["NPS", 1], "P+5": ["P+5", 1], "Set size": ["Set size", 0], "Distress": ["Distress", 0], "DSD": ["DSD", 1], "DSORD": ["DSORD", 1], "Afresh": ["Afresh", 0], "Commissary": ["Commissary", 0], "SAO": ["SAO", 1], "Retail Cockpit": ["Retail Cockpit", 0], "SNOW ticket": ["SNOW ticket", 0], "PP": ["PP", 1], "RGS": ["RGS", 1], "xRx": ["xRx", 0], "FEM": ["FEM", 1], "CC": ["CC", 1], "ICC": ["ICC", 1], "NC": ["NC", 1], "SCO": ["SCO", 1], "T&A": ["T&A", 1], "Empower": ["Empower", 0], "Hot sheet": ["Hot sheet", 0], "Backstock": ["Backstock", 0], "Rotation": ["Rotation", 0], "POG": ["POG", 1], "Prime Time": ["Prime Time", 0], "Profit Hour": ["Profit Hour", 0], "Expanded P&L": ["Expanded P&L", 0], "Blocking and facing": ["Blocking and facing", 0], "TCS": ["TCS and RTE", 1], "RTE": ["TCS and RTE", 1], "SD": ["SD, ASD, AGM", 1], "ASD": ["SD, ASD, AGM", 1], "AGM": ["SD, ASD, AGM", 1], "Daily 1's": ["Daily 1's, Nones, Somes", 0], "Nones": ["Daily 1's, Nones, Somes", 0], "Somes": ["Daily 1's, Nones, Somes", 0], "510": ["510 and 846", 0], "846": ["510 and 846", 0], "00 report": ["00 report", 0], "'00' Report": ["00 report", 0], "FAR": ["FaR", 1], "FaR": ["FaR", 1], "Exception/Neg PI": ["Exception/Neg PI", 0], "Negative PI": ["Exception/Neg PI", 0], "PART": ["P.A.R.T.", 1], "SNOW": ["SNOW ticket", 1], "pick list": ["Picklist", 0], "picklists": ["Picklist", 0], "shippers": ["Shipper", 0], "U-boats": ["U-boat", 0], "P&L": ["Expanded P&L", 1]}};
+const G={"d": {"Gross": "The money the store keeps after paying for the product. Sales minus what the product cost us. Shrink, markdowns and giving product away all lower it.", "Shrink": "Product we paid for but never sold. Out-of-dates, damages, theft, waste and count errors are all shrink.", "PI": "Perpetual inventory. The number of an item the system thinks we have in the store. Orders and picklists run off it, so it has to be right.", "OOS": "Out of stock. An item with an empty spot on the shelf.", "DUG": "Drive Up & Go. Online orders that our team picks and brings out to the customer.", "COS": "Center of store. The grocery aisles in the middle of the store, like canned goods, cereal, snacks and paper.", "Ship vs Scan": "Comparing what the warehouse shipped us to what scanned at the register. A big gap means product is missing, stolen or counted wrong.", "PIC": "Person in charge. The leader running the store or a department when the managers aren't there.", "U-boat": "A tall, narrow cart used to work freight out to the aisles.", "Shipper": "A cardboard display that comes packed with product, ready to stand on the floor.", "Picklist": "A list of items low on the shelf that the system shows we have in the back. Pull them and fill the holes.", "Fiscal week": "The company's accounting week. Week 1 starts in late February or early March, and the year runs 52 weeks in 13 periods of 4 weeks. Sales, labor, shrink, the P&L and period closes are tracked by it.", "Promo week": "The week number marketing uses for the weekly ad. It runs 8 weeks ahead of the fiscal week, and the ad runs Wednesday to Tuesday.", "FaR": "The system that forecasts sales and writes the store's grocery orders automatically. Holes it should be ordering show up on the FaR Central OOS report.", "P.A.R.T.": "PI Adjustment Request Tool. Scan an item with the iPad and Bluetooth scanner and request a PI change. The system approves most requests on its own and flags the rest for the SD or ASD to approve or deny. Finish approvals by 1 PM. Unreviewed requests count as rejected.", "PPI": "Alerts in Spotlight that flag items whose PI looks wrong. Working them keeps product on the shelf and the inventory right.", "Spotlight": "The app with daily PPI alerts and negative PI batches to work.", "ASN": "Advance ship notice. The warehouse's list of what's on the truck before it arrives. ASNs need to close after the load is received.", "UROC": "The iPad ordering app. Review and adjust FAR and Data Science orders, DSD milk, eggs and deli commissary, and create store added orders. Adjust as close to order time as you can, and keep the app open after the last item so the cart sends.", "VisionPro": "The production planning tool for fresh departments. It says how much to make and shows overs and unders.", "Market Guard": "The case temperature checks done through the day so a failing case gets caught before product is lost.", "BOB": "Bottom of basket. Items left in the bottom of a cart that don't get rung up.", "NPS": "Net Promoter Score. The customer survey score on whether shoppers would recommend the store.", "TCS and RTE": "TCS is food that needs time and temperature control to stay safe. RTE is ready-to-eat food that won't be cooked again.", "P+5": "The pull rule for roses. Pull them 5 days after the date on the Julian date code.", "Set size": "How much of an item is set on the shelf or case before more is ordered.", "Distress": "Product marked down or thrown out because it didn't sell in time. Overproduction shows up there a few days later.", "DSD": "Direct store delivery. Vendors bring product straight to the store instead of through the warehouse. Invoices have to be received the same day the load arrives or PI and the next order come out wrong.", "DSORD": "Data Science orders. Rapid Response and planned orders built on top of FAR. They show up in UROC 2 hours before order time and can be adjusted up or down. FAR orders can only be adjusted up.", "Afresh": "The ordering system for fresh departments. Afresh items can't be ordered in UROC.", "Commissary": "An outside kitchen that makes food for the store, like the deli's ready meals. Commissary items are zero inventory and made to order.", "SAO": "Store added order. An order the store adds on top of what FAR wrote. Lots of SAOs can mean the PI is too high.", "Exception/Neg PI": "Items where the PI is wrong or below zero. A lot of them means the counts are off. Blank counts on bread and milk can mean PI is too high.", "Retail Cockpit": "The reports that show how the store is doing on PI adjustments, P.A.R.T. approvals, picklists and PPI alerts.", "SNOW ticket": "A ServiceNow help ticket. Use one when an item is on the planogram, isn't Afresh and FAR isn't ordering it. Pick the issue \"Item is in schematic/POG, but FAR is not ordering\".", "PP": "Proper production. The percent of what VisionPro said to make that the department actually made right. Under 85% the day before goes on the Excel sheet.", "RGS": "Run Great Stores. How the schedule gets built and rolled out. Each department's hours should land between 97% and 103% of what RGS says.", "xRx": "Sales without pharmacy. Labor and sales plans in Empower are built off it.", "SD, ASD, AGM": "SD is the Store Director, who runs the store. ASD is an Assistant Store Director, who covers the SD's days off. AGM is the Assistant Grocery Manager, who runs center store, including orders, rotations, the back room and night crew.", "FEM": "Front End Manager. Runs the checkstands, self-checkout and courtesy clerks.", "CC": "Courtesy clerk. Bags groceries, brings in carts and keeps the front clean.", "ICC": "Inventory control clerk. Handles the back room, receiving and inventory counts.", "NC": "Night crew. Stocks the load overnight and faces the store so it's ready at open.", "SCO": "Self-checkout.", "T&A": "Time and attendance. The punches and timecards that payroll is built off.", "Empower": "The scheduling and labor system. Schedules, sales plans and labor goals live here.", "Hot sheet": "The morning report with yesterday's sales, labor and unapproved overtime.", "00 report": "Double negative. The item hasn't been ordered or received in a certain amount of time and has fallen off the system. Not ordered, not received. Kick it back on by ordering it manually on the handheld. Scrub 10 to 15 a day.", "Backstock": "Product that didn't fit on the shelf and goes back to the back room to be worked later.", "Rotation": "Checking dates and moving the oldest product to the front. Outdates get scanned out and the rotation form turned in by Thursday.", "POG": "Planogram. The map of where each item goes on the shelf and how many facings it gets.", "Prime Time": "The evening rush. The store needs to be full and faced before it hits, which is why the walk with the PIC is at 3 PM.", "Profit Hour": "The Tuesday department head meeting.", "510 and 846": "The 510 is the daily checker report: refunds, voids, deposit refunds, error corrections and coupons for each operator number. An asterisk (*) next to an operator means they're over the store average. The 846 is the same thing rolled up for the week. Use them to catch checker errors or theft.", "Expanded P&L": "The profit and loss report in EBI (Power BI). Pick period to date or quarter to date, store and department. The 40 Line P&L is the printable version, and the Product Analysis report shows sales, shrink and gross by department.", "Blocking and facing": "Pulling product to the front edge of the shelf and lining it up neat, so every spot looks full.", "Ones, Tons, Nones": "Walk the aisles in your departments and look for items showing 1 on hand, a ton on hand, or none. Check whether the count is true, and fix the PI if it isn't.", "SA": "Store add. Product we add to the order ourselves while the order is open in UROC, before it goes out at 2 PM. Same as an SAO.", "Viewing window": "The time you can still change an order in UROC before it goes out at 2 PM."}, "a": {"Gross": ["Gross", 0], "Shrink": ["Shrink", 0], "PI": ["PI", 1], "OOS": ["OOS", 1], "DUG": ["DUG", 1], "COS": ["COS", 1], "Ship vs Scan": ["Ship vs Scan", 0], "PIC": ["PIC", 1], "U-boat": ["U-boat", 0], "Shipper": ["Shipper", 0], "Picklist": ["Picklist", 0], "Fiscal week": ["Fiscal week", 0], "Promo week": ["Promo week", 0], "P.A.R.T.": ["P.A.R.T.", 1], "PPI": ["PPI", 1], "Spotlight": ["Spotlight", 0], "ASN": ["ASN", 1], "UROC": ["UROC", 1], "VisionPro": ["VisionPro", 0], "Market Guard": ["Market Guard", 0], "BOB": ["BOB", 1], "NPS": ["NPS", 1], "P+5": ["P+5", 1], "Set size": ["Set size", 0], "Distress": ["Distress", 0], "DSD": ["DSD", 1], "DSORD": ["DSORD", 1], "Afresh": ["Afresh", 0], "Commissary": ["Commissary", 0], "SAO": ["SAO", 1], "Retail Cockpit": ["Retail Cockpit", 0], "SNOW ticket": ["SNOW ticket", 0], "PP": ["PP", 1], "RGS": ["RGS", 1], "xRx": ["xRx", 0], "FEM": ["FEM", 1], "CC": ["CC", 1], "ICC": ["ICC", 1], "NC": ["NC", 1], "SCO": ["SCO", 1], "T&A": ["T&A", 1], "Empower": ["Empower", 0], "Hot sheet": ["Hot sheet", 0], "Backstock": ["Backstock", 0], "Rotation": ["Rotation", 0], "POG": ["POG", 1], "Prime Time": ["Prime Time", 0], "Profit Hour": ["Profit Hour", 0], "Expanded P&L": ["Expanded P&L", 0], "Blocking and facing": ["Blocking and facing", 0], "TCS": ["TCS and RTE", 1], "RTE": ["TCS and RTE", 1], "SD": ["SD, ASD, AGM", 1], "ASD": ["SD, ASD, AGM", 1], "AGM": ["SD, ASD, AGM", 1], "510": ["510 and 846", 0], "846": ["510 and 846", 0], "00 report": ["00 report", 0], "'00' Report": ["00 report", 0], "FAR": ["FaR", 1], "FaR": ["FaR", 1], "Exception/Neg PI": ["Exception/Neg PI", 0], "Negative PI": ["Exception/Neg PI", 0], "PART": ["P.A.R.T.", 1], "SNOW": ["SNOW ticket", 1], "pick list": ["Picklist", 0], "picklists": ["Picklist", 0], "shippers": ["Shipper", 0], "U-boats": ["U-boat", 0], "P&L": ["Expanded P&L", 1], "Ones, Tons, Nones": ["Ones, Tons, Nones", 0], "SA": ["SA", 1], "Viewing window": ["Viewing window", 0]}};
 const keys=Object.keys(G.a).sort((x,y)=>y.length-x.length);
 const re=new RegExp('(?<![\\w.])('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\w])','gi');
 const low={};keys.forEach(k=>{(low[k.toLowerCase()]=low[k.toLowerCase()]||[]).push(k)});
