@@ -75,8 +75,7 @@ li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
   <p class="date hol" id="hol" hidden></p>
   <div style="height:10px"></div>
   <ul id="list"></ul>
-  <div class="btns"><button type="button" class="main" id="handoff">Handoff</button><button type="button" id="clear">Reset</button></div>
-  <p class="hstat" id="hstat" aria-live="polite"></p>
+  <div class="btns"><button type="button" id="clear">Reset</button></div>
 </main>
 
 <script>
@@ -247,15 +246,6 @@ $('list').addEventListener('change',e=>{
 });
 $('list').addEventListener('click',e=>{if(e.target.tagName==='A')e.stopPropagation();});
 $('clear').addEventListener('click',()=>{save(cur,{});render();});
-// handoff: what's still open today, ready to text or copy for the closing PIC
-$('handoff').addEventListener('click',async()=>{
-  const done=load(cur),d=dateFor(cur);
-  const open=DAYS[cur].map((t,n)=>[t,n]).filter(([,n])=>!(n in done)).map(([[t,due,,who]])=>'- '+t+(due?' ('+due+')':''));
-  const txt='OPEN ITEMS '+d.toLocaleDateString('en-US',{weekday:'short'}).toUpperCase()+' '+(d.getMonth()+1)+'/'+d.getDate()+'\n'+(open.length?open.join('\n'):'All done.');
-  try{if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  try{await navigator.clipboard.writeText(txt);$('hstat').textContent='Copied '+open.length+' open items.';}
-  catch(e){$('hstat').textContent='Could not copy.';}
-});
 render();
 // new day: start fresh on today
 setInterval(()=>{if(new Date().toDateString()!==now.toDateString()){location.reload();return;}if(!document.activeElement||document.activeElement.tagName!=='INPUT')render();},60000);
