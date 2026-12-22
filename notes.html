@@ -54,6 +54,7 @@ button.main{background:#111;color:#fff}
 .sh span{font-size:14pt;font-weight:700}
 .list{margin-top:6px}
 .grp{margin-top:var(--gg,13pt)}
+.sh .sc{display:block;font-size:14pt;font-weight:700;line-height:1.2;margin-top:3pt;text-align:right}
 .fs{margin-top:14pt;border:2px solid #111;padding:8pt 12pt 12pt}
 .fs .fsh{font-size:11pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .fs .t:first-of-type{margin-top:6pt}
@@ -142,7 +143,7 @@ input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing
   #printArea .grid{grid-template-rows:repeat(2,3.3in)}
 }
 </style>
-<style>.sh span{text-align:right}.sh .ts{display:block;font:700 10pt "Space Mono","Courier New",monospace;margin-top:3pt}</style>
+<style>.sh span{text-align:right}.sh .ts{display:block;font-size:14pt;font-weight:700;line-height:1.2;margin-top:3pt}</style>
 <style id="center">@media screen{.topnav,.wrap{max-width:852px!important}.wrap{grid-template-columns:minmax(0,1fr)!important}.stage{position:absolute!important;left:-12000px;top:0;width:8.5in}}</style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -210,12 +211,14 @@ const has=d=>count(d)||d.photos.length;
 const nm=d=>d.name.trim()||'List';
 
 /* pages */
+// same bands as the Food Safety page
+const rating=sc=>[[97,'Best in class'],[93,'Very good'],[80,'Good'],[70,'Needs improvement'],[60,'Underperforming'],[0,'Poor']].find(([m])=>sc>=m)[1];
 function listSheet(d){
   const s=document.createElement('div');s.className='sheet';
   const g=parse(d.notes);
   const fs=(d.fs||[]);
   const now=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'<small class="ts">'+esc(now)+'</small></span></div><div class="list">'+
+  s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'<small class="ts">'+esc(now)+'</small>'+(d.score!=null?'<b class="sc">Food safety '+d.score+'/100</b><b class="sc">'+rating(d.score)+'</b>':'')+'</span></div><div class="list">'+
     (fs.length?'<div class="fs"><div class="fsh">Food safety</div>'+fs.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>':'')+
     (g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>').join(''):'')+'</div>';
   return s;

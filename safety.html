@@ -229,6 +229,9 @@ $('send').addEventListener('click',()=>{
   const d=N.depts[i],have=new Set((d.notes||'').split('\n').map(l=>l.trim().toLowerCase()).filter(Boolean));
   const add=list.filter(l=>!have.has(l.toLowerCase()));
   if(add.length)d.notes=((d.notes||'').replace(/\s+$/,'')+((d.notes||'').trim()?'\n':'')+add.join('\n'));
+  // this department's food safety score goes on the printed note (top right)
+  const sel=checks();let pts=0;DEPT.forEach(([,items])=>items.forEach(([x,ar])=>{if(ar.includes(cur)&&sel.has(cur+'|'+x))pts+=PTS[SEV[x]]||0;}));
+  d.score=Math.max(0,100-pts);
   d.fs=[];N.cur=i;
   try{localStorage.setItem('walkNotes.v2',JSON.stringify(N));location.href='notes.html';}
   catch(e){$('status').textContent='Could not save. Notes may be full of photos.';}
