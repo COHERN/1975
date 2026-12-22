@@ -42,6 +42,7 @@ h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 .hstat{font-size:13px;color:#666;margin-top:10px;min-height:1.2em;text-transform:uppercase;letter-spacing:.04em}
 .date.hol .hl1{display:block}
 .date.dq{margin-top:2px}
+.date.hol .hq[hidden]{display:none}
 .date.hol .hq{display:block;margin:6px 0 2px;color:#111;font:500 italic 14px/1.4 Futura,Jost,"Century Gothic",sans-serif;text-transform:none;letter-spacing:.01em}
 .fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 .fx-stripe{position:fixed;left:0;right:0;top:0;height:8px;z-index:50;pointer-events:none;background:linear-gradient(#c8102e 0 33%,#fff 33% 66%,#1f3a93 66%)}
@@ -161,7 +162,7 @@ const DAYS=[
     ["Department head meeting agenda. P&L on 2nd Tuesday","10 AM","","SD / ASD"],
     ["Profit Hour Department Head Meeting","11 AM","","SD / ASD"],
     ["Next week's xRx Sales and Labor in Empower to match projections","2 PM","","SD / ASD"],
-    ["All schedules done for next week. Use the Empower Checklist from email","EOD","","SD / ASD"],
+    ["All schedules done for next week. Use the Empower Checklist from email","5 PM","","SD / ASD"],
     ["All RGS departments approximately between 97%-103%","3 PM","","SD / ASD"],
     ["Front end service efficiency 97%+","3 PM","","FEM"],
     ["Ad set done: items full, signs up, displays built","3 PM","","AGM / ASD"]
@@ -180,13 +181,13 @@ const DAYS=[
   ]),
   EVERY.concat([
     ["Stores post schedules","9 AM","","SD / ASD"],
-    ["Division Vacancy Report submit","EOD","","SD / ASD"],
+    ["Division Vacancy Report submit","5 PM","","SD / ASD"],
     ["OOS Scan \"2PM\" Total Store Scan - input into form","2 PM","2pm OOS Recap","AGM / ASD"],
     ["COS Inventory Build Review with ICC/AGM","10 AM","","AGM / ASD"],
     ["Labor Discrepancy due in Teams (>$1000)","3 PM","","SD / ASD"],
     ["Safety Link due. Last chance","3 PM","Safety Walk","SD / ASD"],
     ["Starbucks Link due. Last chance","3 PM","Starbucks Deep Dive","SD / ASD"],
-    ["Pre-books complete","EOD","","SD / ASD"]
+    ["Pre-books complete","5 PM","","SD / ASD"]
   ]),
   EVERY.concat([
     ["Check pre-books","10 AM","","SD / ASD"]
@@ -292,11 +293,11 @@ if(up.length){
     const line=document.createElement('span');line.className='hl1';
     line.textContent=n.toUpperCase()+' IS '+(k===0?'TODAY':k===1?'TOMORROW':d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' '+(d.getMonth()+1)+'/'+d.getDate());
     el.appendChild(line);
-    if(QUOTE[n]){const q=document.createElement('span');q.className='hq';q.textContent='“'+QUOTE[n][0]+'” — '+QUOTE[n][1];el.appendChild(q);}
+    if(QUOTE[n]&&k===0){const q=document.createElement('span');q.className='hq hq-hol';q.textContent='“'+QUOTE[n][0]+'” — '+QUOTE[n][1];el.appendChild(q);}
   });
   el.hidden=false;
 }
-// daily quote: off unless turned on for this phone (tap the date header 5 times fast to turn on or off)
+// quotes: off unless turned on for this phone (tap the date header 5 times fast to turn on or off)
 let DAILY_QUOTES=false;try{DAILY_QUOTES=localStorage.getItem('dq.on')==='1';}catch(e){}
 const DQ=[
   ['Our life is frittered away by detail. Simplify, simplify.','Henry David Thoreau'],
@@ -322,13 +323,36 @@ const DQ=[
   ['What you do makes a difference.','Jane Goodall'],
   ['It is never too late to give up our prejudices.','Henry David Thoreau'],
   ['The most effective way to do it, is to do it.','Amelia Earhart'],
-  ['Rather than love, than money, than fame, give me truth.','Henry David Thoreau']
+  ['Rather than love, than money, than fame, give me truth.','Henry David Thoreau'],
+  ['Heaven is under our feet as well as over our heads.','Henry David Thoreau'],
+  ['Write it on your heart that every day is the best day in the year.','Ralph Waldo Emerson'],
+  ['Finish each day and be done with it.','Ralph Waldo Emerson'],
+  ['Adopt the pace of nature: her secret is patience.','Ralph Waldo Emerson'],
+  ['The world is big and I want to have a good look at it before it gets dark.','John Muir'],
+  ['Energy and persistence conquer all things.','Benjamin Franklin'],
+  ['Never leave that till tomorrow which you can do today.','Benjamin Franklin'],
+  ['Nothing in the world is worth having or worth doing unless it means effort, pain, difficulty.','Theodore Roosevelt'],
+  ['Life is either a daring adventure or nothing.','Helen Keller'],
+  ['Hope is the thing with feathers that perches in the soul.','Emily Dickinson'],
+  ['While we are postponing, life speeds by.','Seneca'],
+  ['Waste no more time arguing about what a good man should be. Be one.','Marcus Aurelius'],
+  ['Efforts and courage are not enough without purpose and direction.','John F. Kennedy'],
+  ['Only if we understand, will we care.','Jane Goodall'],
+  ['Nothing will work unless you do.','Maya Angelou'],
+  ['I now walk into the wild.','Alexander Supertramp'],
+  ['Adventure is worthwhile in itself.','Amelia Earhart'],
+  ['There is no substitute for hard work.','Thomas Edison'],
+  ['Make each day your masterpiece.','John Wooden']
 ];
 function showDQ(){
   const old=document.querySelector('.dq');if(old)old.remove();
-  if(!DAILY_QUOTES||el.querySelector('.hq'))return;
-  const day=Math.floor((d0-new Date(d0.getFullYear(),0,1))/864e5)+d0.getFullYear()*7;
-  const [q,w]=DQ[day%DQ.length];
+  el.querySelectorAll('.hq-hol').forEach(q=>q.hidden=!DAILY_QUOTES);
+  if(!DAILY_QUOTES||el.querySelector('.hq-hol'))return;
+  // a new one every time the page opens, never the same one twice in a row
+  let last=-1;try{last=+localStorage.getItem('dq.last');}catch(e){}
+  let i=Math.floor(Math.random()*DQ.length);if(i===last)i=(i+1)%DQ.length;
+  try{localStorage.setItem('dq.last',i);}catch(e){}
+  const [q,w]=DQ[i];
   const dq=document.createElement('p');dq.className='date hol dq';
   const sp=document.createElement('span');sp.className='hq';sp.textContent='“'+q+'” — '+w;dq.appendChild(sp);
   el.after(dq);
