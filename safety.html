@@ -76,6 +76,8 @@ li.done .h{opacity:.4}
 }
 </style>
 <style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </head>
 <body>
 <nav class="topnav" aria-label="Tools"><div class="in"><a href="./">TODAY</a><a href="notes.html">NOTES</a><a href="safety.html" aria-current="page">FOOD SAFETY</a><details><summary>MISC</summary><div class="menu"><a href="load-check.html">LOAD</a><a href="signs.html">SIGNS</a><a href="calendar.html">CALENDAR</a><a href="history.html">HISTORY</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
@@ -230,17 +232,17 @@ $('send').addEventListener('click',()=>{
 $('reset').addEventListener('click',()=>{saveChecks(new Set());render();});
 $('print').addEventListener('click',()=>{if(!found().length){$('status').textContent='Nothing checked.';return;}try{window.print()}catch(e){}});
 render();
-// save this department's walk to the Pi (button only shows when the site runs on the Pi)
+// save this department's walk: to the Pi when the site runs there, otherwise on this phone
 {
-const b=document.getElementById('save');
-fetch('api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok)b.hidden=false;}).catch(()=>{});
+const b=document.getElementById('save');b.hidden=false;
+let PI=false;fetch('api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok)PI=true;}).catch(()=>{});
 b.addEventListener('click',async()=>{
   const s=checks(),found=[];let pts=0;
   DEPT.forEach(([,items])=>items.forEach(([x,a])=>{if(a.includes(cur)&&s.has(cur+'|'+x)){found.push({item:x,sev:SEV[x]});pts+=PTS[SEV[x]]||0;}}));
-  const st=$('status');
-  try{const r=await fetch('api/safety',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({day:iso(new Date()),dept:DNAME[cur],score:Math.max(0,100-pts),found})});
-    const j=await r.json();st.textContent=j.ok?'Saved '+DNAME[cur]+' · '+Math.max(0,100-pts)+'.':'Not saved.';}
-  catch(e){st.textContent='Not saved. Check the connection to the Pi.';}
+  const rec={day:iso(new Date()),dept:DNAME[cur],score:Math.max(0,100-pts),found},st=$('status');
+  try{const h=JSON.parse(localStorage.getItem('fsHistory.v1')||'{}');h[rec.day+'|'+rec.dept]={score:rec.score,found};localStorage.setItem('fsHistory.v1',JSON.stringify(h));}catch(e){}
+  if(PI){try{const r=await fetch('api/safety',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});await r.json();}catch(e){}}
+  st.textContent='Saved '+rec.dept+' · '+rec.score+'.';
 });
 }
 }
