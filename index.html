@@ -100,6 +100,8 @@ li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
    A file name only shows on the page once its link is filled in.
 ---------------------------------------------------------------- */
 const LINKS={
+  "Food Safety Walk":"safety.html",
+  "PP Calculator":"pp.html",
   "PPI Confirmation":"https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&file=PPI-DUG%20PI%27s.xlsx&action=default&mobileredirect=true",
   "2pm OOS Recap":"https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze",
   "D66 Dairy Rack Cleaning":"",
@@ -124,16 +126,17 @@ const EVERY=[
   ["Morning Huddle using \"Daily Sales Huddle\" off email","8 AM","","SD / ASD"],
   ["Outside walk: back of building, parking lot, carts, baskets, ads, trash","7:30 AM","","SD / ASD"],
   ["Hot sheet review: sales, labor, unapproved overtime","8 AM","","SD / ASD"],
-  ["Store faced. Address immediately","8 AM","","AGM / ASD"],
+  ["Store faced and sales floor clean, ready for customers","6 AM","","AGM / ASD"],
   ["Picklist and Ones, Tons, Nones walk. No PI changes after 10 AM","10 AM","","AGM / ASD"],
   ["P.A.R.T. reviewed and SD approvals complete","1 PM","","SD / ASD"],
   ["PPI alerts worked and confirmed","2 PM",["Spotlight","PPI Confirmation"],"AGM / ASD"],
   ["Distress and donations scanned early","10 AM","","AGM / ASD"],
   ["Follow-up lap on walk notes after lunch","1 PM","","SD / ASD"],
   ["Sign 510/846 bookkeeping reports","10 AM","","SD / ASD"],
-  ["SD Food Safety Walk submit","1 PM","Food Safety Form","SD / ASD"],
+  ["Food safety walk 7-11 AM, uninterrupted. ASD, AGM or FEM handle anything not critical during that time","11 AM","Food Safety Walk","SD / ASD"],
+  ["Food safety walk submitted on the official form","1 PM","Food Safety Form","SD / ASD"],
   ["Sales and labor tracker if in orange","Noon","","SD / ASD"],
-  ["VisionPro calculator if under 85% PP","12:30 PM","","SD / ASD"],
+  ["VisionPro calculator if under 85% PP","12:30 PM","PP Calculator","SD / ASD"],
   ["Daily Payroll/T&A/Sweeps pulled","9 AM","","Bookkeeper / FEM"],
   ["Market Guard Temp Checks","9 AM","","Bookkeeper"],
   ["Market Guard Temp Checks","1 PM","","FEM"],
@@ -156,14 +159,15 @@ const DAYS=[
   EVERY.concat([ROT,
     ["Starbucks Deep Dive walk","11:30 AM","Starbucks Deep Dive","ASD"],
     ["Check pre-books","10 AM","","SD / ASD"],
-    ["Sales Message review for the coming week. Reminder to contact vendors","11 AM",["Grocery Sales Message","TAB Sales Message"],"ASD"]
+    ["Contact vendors for next week's ad. Plan displays and endcaps","11 AM",["Grocery Sales Message","TAB Sales Message"],"ASD"]
   ]),
   EVERY.concat([ROT,
     ["OOS Scan \"2PM\" Total Store Scan - input into form","2 PM","2pm OOS Recap","AGM / ASD"],
     ["Milk Rack Cleaning Confirmation Form","10 AM","D66 Dairy Rack Cleaning","AGM / ASD"],
     ["Weekly Compliance Self Audit QR plan for the week","Thursday","","SD / ASD"],
     ["Safety Link done once this week. Plan which day","11:30 AM","Safety Walk","SD / ASD"],
-    ["Labor adjustments if needed","8 AM","","SD / ASD"]
+    ["Labor adjustments if needed","8 AM","","SD / ASD"],
+    ["Ad set prep: ad product ordered, displays planned, signs printed","3 PM","","AGM / ASD"]
   ]),
   EVERY.concat([ROT,
     ["Department head meeting agenda. P&L on 2nd Tuesday","10 AM","","SD / ASD"],
@@ -194,7 +198,8 @@ const DAYS=[
     ["Labor Discrepancy due in Teams (>$1000)","3 PM","","SD / ASD"],
     ["Safety Link due. Last chance","3 PM","Safety Walk","SD / ASD"],
     ["Starbucks Link due. Last chance","3 PM","Starbucks Deep Dive","SD / ASD"],
-    ["Pre-books complete","5 PM","","SD / ASD"]
+    ["Pre-books complete","5 PM","","SD / ASD"],
+    ["Sales Message review for next week's ad. Start the merchandising plan","3 PM",["Grocery Sales Message","TAB Sales Message"],"ASD"]
   ]),
   EVERY.concat([
     ["Check pre-books","10 AM","","SD / ASD"]
@@ -249,7 +254,7 @@ function render(){
   const t0=new Date(),nowM=t0.getHours()*60+t0.getMinutes();
   {const dn=Object.keys(load(cur)).length;$('showDone').textContent=dn?'Done ('+dn+')':'Done';}
   $('list').innerHTML=DAYS[cur].map(([t,due,file,who],n)=>{
-    const id='t'+cur+'_'+n, links=[].concat(file||[]).filter(f=>LINKS[f]).map(f=>`<a href="${esc(LINKS[f])}" target="_blank" rel="noopener">${esc(f)}</a>`).join(' · '), isDone=n in done; who=cover(who,cur,t,due); if(/rotation/i.test(t)){const f=fiscal(dateFor(cur));if(f)t=t+' · WK '+f.wk;}
+    const id='t'+cur+'_'+n, links=[].concat(file||[]).filter(f=>LINKS[f]).map(f=>`<a href="${esc(LINKS[f])}"${/^https?:/.test(LINKS[f])?' target="_blank" rel="noopener"':''}>${esc(f)}</a>`).join(' · '), isDone=n in done; who=cover(who,cur,t,due); if(/rotation/i.test(t)){const f=fiscal(dateFor(cur));if(f)t=t+' · WK '+f.wk;}
     const m=mins(due), late=!isDone&&m!==null&&cur===todayIdx&&nowM>=m;
     const right=isDone?(done[n]?`<span class="due">${esc(done[n])}</span>`:''):(due?`<span class="due${late?' late':''}">${late?'LATE ':''}${esc(due)}</span>`:'');
     return `<li class="${isDone?'done':''}" data-n="${n}"><input type="checkbox" id="${id}" ${isDone?'checked':''}><label class="t" for="${id}">${esc(t)}${who?`<span class="who">${esc(who)}</span>`:''}${links?`<br>${links}`:''}</label>${right||'<span></span>'}</li>`;
