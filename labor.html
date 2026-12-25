@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labor</title>
+<meta name="claude:search" content="Labor calculator: sales and wages WTD without Rx, labor %, basis points over or under, hours to cut.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Space+Mono:wght@700&display=swap">
+<style>
+:root{--ink:#111;--bg:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
+.topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav a:hover{color:#111}
+.topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.topnav details{position:relative}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary::-webkit-details-marker{display:none}
+.topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
+.topnav summary:hover,.topnav details[open] summary{color:#111}
+.topnav summary.cur{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;min-width:150px;background:#fff;border:1.5px solid #111;border-radius:8px;padding:6px 0}
+.topnav .menu.r{left:auto;right:0;min-width:210px}
+.topnav .menu a{padding:10px 16px;box-shadow:none!important;color:#111}
+.topnav .menu a[aria-current="page"]{color:#111;text-decoration:underline;text-underline-offset:4px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+main>*{max-width:820px}
+h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
+dl{margin:0;background:#fff;border:1.5px solid #222;border-radius:8px}
+.term{padding:14px 16px;border-top:1px solid #e2e2e2}
+.term:first-child{border-top:0}
+dt{font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+dd{margin:4px 0 0}
+dd .ex{display:block;margin-top:4px;font-size:14px;color:#777}
+@media print{.topnav{display:none}body{background:#fff}dl{border:0}.term{break-inside:avoid;padding:8px 0}}
+main>*{max-width:none}
+.now{font:700 15px "Space Mono","Courier New",monospace;margin:4px 0 14px;text-transform:uppercase}
+.nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;max-width:520px;margin-bottom:12px}
+.nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Futura,Jost,sans-serif;cursor:pointer}
+.nav button:disabled{opacity:.25;cursor:default}
+.nav button:focus-visible,.tod:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.nav h2{margin:0;text-align:center;font-size:26px;letter-spacing:.06em;color:#c8102e;line-height:1.1}
+.nav h2 small{display:block;font:700 12px/1.4 "Space Mono",monospace;letter-spacing:.04em;color:#111}
+.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
+.mo{background:#fff;border:1.5px solid #111;border-radius:8px;overflow:hidden;max-width:520px}
+.mo h3{display:none;margin:0;padding:8px 10px;font-size:13px;letter-spacing:.08em;border-bottom:1.5px solid #111;text-align:center}
+.mo table{width:100%;border-collapse:collapse;table-layout:fixed}
+.mo th{font:700 10px/1 Futura,Jost,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
+.mo td{text-align:center;padding:4px 0;border:1px solid #ddd;vertical-align:top;height:58px}
+.mo td:empty,.mo td.blank{background:#fff}
+.mo td.we{background:#ececec}
+.mo td.sun .n{color:#c8102e}
+.mo td .hn{display:block;font:700 7.5px/1.1 Futura,Jost,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
+.mo tr td:first-child{border-left:0}
+.mo tr:last-child td{border-bottom:0}
+.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Futura,Jost,sans-serif}
+.mo td.hol .n{color:#c8102e}
+.mo td.pc .n{border:2px solid #c8102e;border-radius:50%}
+.mo td.qc .n{border:2px solid #c8102e;border-radius:4px}
+.mo td.today .n{background:#111;color:#fff;border-radius:50%}
+.mo td.today.qc .n{border-radius:4px}
+.mo td.wk{font:700 13px/1 "Space Mono",monospace;background:#111;color:#fff;vertical-align:middle;border-color:#111;width:13%}
+.mo th.wk{font-size:9px;width:13%}
+.mo tr.cur td:not(.wk){box-shadow:inset 0 3px 0 #111}
+.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hl b{font-family:"Space Mono",monospace;display:inline-block;min-width:34px;color:#c8102e}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Futura,Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:16px;height:16px;border:2px solid #c8102e}
+.key i.c{border-radius:50%}.key i.s{border-radius:3px}
+#all{display:none}
+.tod[hidden]{display:none}
+@media print{
+  @page{size:letter;margin:.4in}
+  .topnav,.nav,.tod,#one,#hl,.now{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  h1{font-size:18px;margin:0 0 8px}
+  #all{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #all .mo{max-width:none;break-inside:avoid;border-width:1px}
+  #all .mo h3{display:block}
+  #all .mo td{height:24px;padding:1px 0}
+  #all .mo td .hn{display:none}
+  .mo td.sun .n{color:#111}
+  .mo td.wk{background:#e6e6e6!important;color:#111;border-color:#ddd}
+  .mo td.we{background:#f0f0f0}
+  .mo tr.cur td{box-shadow:none!important}
+  #all .mo td .n{width:18px;height:18px;font-size:10px}
+  #all .mo th{padding:3px 0;font-size:7px}
+  #all .mo td.wk{font-size:9px}
+  .mo td.hol .n,.hl b{color:#111;text-decoration:underline}
+  .mo td.pc .n,.mo td.qc .n,.key i{border-color:#111}
+  .mo td.today .n{background:none;color:#111}
+  .mo tr.cur td{background:none!important}
+  .key{margin-top:8px;font-size:9px}
+}
+</style>
+<style>
+:root{--ink:#111;--bg:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
+.topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav a:hover{color:#111}
+.topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.topnav details{position:relative}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary::-webkit-details-marker{display:none}
+.topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
+.topnav summary:hover,.topnav details[open] summary{color:#111}
+.topnav summary.cur{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;min-width:150px;background:#fff;border:1.5px solid #111;border-radius:8px;padding:6px 0}
+.topnav .menu.r{left:auto;right:0;min-width:210px}
+.topnav .menu a{padding:10px 16px;box-shadow:none!important;color:#111}
+.topnav .menu a[aria-current="page"]{color:#111;text-decoration:underline;text-underline-offset:4px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+main>*{max-width:820px}
+h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
+dl{margin:0;background:#fff;border:1.5px solid #222;border-radius:8px}
+.term{padding:14px 16px;border-top:1px solid #e2e2e2}
+.term:first-child{border-top:0}
+dt{font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+dd{margin:4px 0 0}
+dd .ex{display:block;margin-top:4px;font-size:14px;color:#777}
+@media print{.topnav{display:none}body{background:#fff}dl{border:0}.term{break-inside:avoid;padding:8px 0}}
+main>*{max-width:none}
+.now{font:700 15px "Space Mono","Courier New",monospace;margin:4px 0 14px;text-transform:uppercase}
+.nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;max-width:520px;margin-bottom:12px}
+.nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Futura,Jost,sans-serif;cursor:pointer}
+.nav button:disabled{opacity:.25;cursor:default}
+.nav button:focus-visible,.tod:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.nav h2{margin:0;text-align:center;font-size:26px;letter-spacing:.06em;color:#c8102e;line-height:1.1}
+.nav h2 small{display:block;font:700 12px/1.4 "Space Mono",monospace;letter-spacing:.04em;color:#111}
+.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
+.mo{background:#fff;border:1.5px solid #111;border-radius:8px;overflow:hidden;max-width:520px}
+.mo h3{display:none;margin:0;padding:8px 10px;font-size:13px;letter-spacing:.08em;border-bottom:1.5px solid #111;text-align:center}
+.mo table{width:100%;border-collapse:collapse;table-layout:fixed}
+.mo th{font:700 10px/1 Futura,Jost,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
+.mo td{text-align:center;padding:4px 0;border:1px solid #ddd;vertical-align:top;height:58px}
+.mo td:empty,.mo td.blank{background:#fff}
+.mo td.we{background:#ececec}
+.mo td.sun .n{color:#c8102e}
+.mo td .hn{display:block;font:700 7.5px/1.1 Futura,Jost,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
+.mo tr td:first-child{border-left:0}
+.mo tr:last-child td{border-bottom:0}
+.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Futura,Jost,sans-serif}
+.mo td.hol .n{color:#c8102e}
+.mo td.pc .n{border:2px solid #c8102e;border-radius:50%}
+.mo td.qc .n{border:2px solid #c8102e;border-radius:4px}
+.mo td.today .n{background:#111;color:#fff;border-radius:50%}
+.mo td.today.qc .n{border-radius:4px}
+.mo td.wk{font:700 13px/1 "Space Mono",monospace;background:#111;color:#fff;vertical-align:middle;border-color:#111;width:13%}
+.mo th.wk{font-size:9px;width:13%}
+.mo tr.cur td:not(.wk){box-shadow:inset 0 3px 0 #111}
+.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hl b{font-family:"Space Mono",monospace;display:inline-block;min-width:34px;color:#c8102e}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Futura,Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:16px;height:16px;border:2px solid #c8102e}
+.key i.c{border-radius:50%}.key i.s{border-radius:3px}
+#all{display:none}
+.tod[hidden]{display:none}
+@media print{
+  @page{size:letter;margin:.4in}
+  .topnav,.nav,.tod,#one,#hl,.now{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  h1{font-size:18px;margin:0 0 8px}
+  #all{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #all .mo{max-width:none;break-inside:avoid;border-width:1px}
+  #all .mo h3{display:block}
+  #all .mo td{height:24px;padding:1px 0}
+  #all .mo td .hn{display:none}
+  .mo td.sun .n{color:#111}
+  .mo td.wk{background:#e6e6e6!important;color:#111;border-color:#ddd}
+  .mo td.we{background:#f0f0f0}
+  .mo tr.cur td{box-shadow:none!important}
+  #all .mo td .n{width:18px;height:18px;font-size:10px}
+  #all .mo th{padding:3px 0;font-size:7px}
+  #all .mo td.wk{font-size:9px}
+  .mo td.hol .n,.hl b{color:#111;text-decoration:underline}
+  .mo td.pc .n,.mo td.qc .n,.key i{border-color:#111}
+  .mo td.today .n{background:none;color:#111}
+  .mo tr.cur td{background:none!important}
+  .key{margin-top:8px;font-size:9px}
+}
+</style>
+<style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>
+<style>
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f input{width:100%;font:700 18px "Space Mono","Courier New",monospace;padding:14px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;text-align:center}
+.f input::placeholder{font-family:Futura,Jost,sans-serif;letter-spacing:.08em;color:#888}
+.f input:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.res{margin-top:16px;background:#111;color:#fff;border-radius:8px;padding:22px;text-align:center}
+.res[hidden]{display:none}
+.res.bad{background:#c8102e}
+.res .big{font:700 56px/1 "Space Mono","Courier New",monospace}
+.res .line{font:700 15px/1.3 Futura,Jost,sans-serif;letter-spacing:.08em;margin-top:10px;text-transform:uppercase}
+.btns{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.btns button{min-height:48px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 14px/1 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="./">TODAY</a><a href="notes.html">NOTES</a><a href="safety.html">FOOD SAFETY</a><details><summary class="cur">MISC</summary><div class="menu"><a href="load-check.html">LOAD</a><a href="pp.html">PROPER PRODUCTION</a><a href="labor.html" aria-current="page">LABOR</a><a href="signs.html">SIGNS</a><a href="calendar.html">CALENDAR</a><a href="history.html">HISTORY</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://apps.powerapps.com/play/27fde7ac-d081-4263-be06-d8076102b900?tenantId=b7f604a0-00a9-4188-9248-42f3a5aac2e9&amp;source=portal" target="_blank" rel="noopener">ROTATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
+<main>
+  <h1>LABOR</h1>
+  <p class="sub">WTD · WITHOUT RX · FROM EMPOWER</p>
+  <div class="f">
+    <label class="fl"><span>ACTUAL SALES</span><input id="sales" type="number" inputmode="decimal" min="0" aria-label="Actual sales WTD"></label>
+    <label class="fl"><span>CALC WAGES</span><input id="wages" type="number" inputmode="decimal" min="0" aria-label="Calculated wages WTD"></label>
+    <label class="fl"><span>TARGET %</span><input id="tgt" type="number" inputmode="decimal" min="0" step="0.01" aria-label="Target salary percent"></label>
+    <label class="fl"><span>AVG RATE</span><input id="rate" type="number" inputmode="decimal" min="0" step="0.01" aria-label="Average hourly rate"></label>
+    <label class="fl"><span>OT HOURS</span><input id="ot" type="number" inputmode="decimal" min="0" step="0.1" aria-label="OT hours WTD"></label>
+    <label class="fl"><span>DAYS LEFT</span><input id="days" type="number" inputmode="numeric" min="0" max="7" aria-label="Days left in the week"></label>
+  </div>
+  <div class="res" id="res" hidden><div class="big" id="pct"></div><div class="line" id="l1"></div><div class="line" id="l2"></div><div class="line" id="l3"></div><div class="line" id="l4"></div><div class="line" id="l5"></div></div>
+  <h2 class="h2">FORECAST</h2>
+  <div class="f">
+    <label class="fl"><span>WEEK 1</span><input id="w1" type="number" inputmode="decimal" min="0" aria-label="Same day sales, 1 week ago"></label>
+    <label class="fl"><span>WEEK 2</span><input id="w2" type="number" inputmode="decimal" min="0" aria-label="Same day sales, 2 weeks ago"></label>
+    <label class="fl"><span>WEEK 3</span><input id="w3" type="number" inputmode="decimal" min="0" aria-label="Same day sales, 3 weeks ago"></label>
+    <label class="fl"><span>WEEK 4</span><input id="w4" type="number" inputmode="decimal" min="0" aria-label="Same day sales, 4 weeks ago"></label>
+    <label class="fl"><span>EMPOWER FRC</span><input id="frc" type="number" inputmode="decimal" min="0" aria-label="Empower system forecast sales"></label>
+  </div>
+  <div class="res" id="fres" hidden><div class="big" id="favg"></div><div class="line" id="f1"></div><div class="line" id="f2"></div></div>
+  <details class="bp"><summary>WHAT'S A BP?</summary><p id="bpx">A basis point is 0.01% of sales. 100 BPs = 1%.</p></details>
+  <div class="btns two"><a class="main" href="https://myschedule.safeway.com/WFM/AuthN/SwyLogin.aspx?ReturnUrl=%2fWFM" target="_blank" rel="noopener">EMPOWER</a><button type="button" id="reset">RESET</button></div>
+</main>
+<style>
+.fl{display:block}.fl span{display:block;font:700 11px/1 Futura,Jost,sans-serif;letter-spacing:.1em;margin:0 0 5px 2px}
+.h2{font:700 18px/1.2 Futura,Jost,sans-serif;letter-spacing:.06em;margin:26px 0 10px;border-bottom:2px solid #111;padding-bottom:6px}
+.sub{font:700 12px/1.2 Futura,Jost,sans-serif;letter-spacing:.1em;margin:-6px 0 14px;color:#555}
+.btns.two{grid-template-columns:1fr 1fr}
+.btns a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 14px/1 Futura,Jost,sans-serif;letter-spacing:.08em;text-decoration:none}
+.btns a.main{background:#111;color:#fff}
+.res.good{background:#111}
+.bp{margin-top:12px;border:1.5px solid #111;border-radius:8px;background:#fff;padding:12px 14px}
+.bp summary{font:700 13px/1 Futura,Jost,sans-serif;letter-spacing:.08em;cursor:pointer}
+.bp p{margin:10px 0 0;font:700 14px/1.4 Futura,Jost,sans-serif}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id),K=['sales','wages','tgt','rate','ot','days','w1','w2','w3','w4','frc'];
+const n=k=>parseFloat($(k).value),money=v=>'$'+Math.round(v).toLocaleString(),hrs=v=>(Math.round(v*10)/10).toLocaleString();
+function calc(){
+  try{localStorage.setItem('labor.v1',JSON.stringify(K.map(k=>$(k).value)));}catch(e){}
+  const S=n('sales'),W=n('wages'),T=n('tgt'),R=n('rate'),OT=n('ot'),D=n('days');
+  if(!(S>0)||!(W>0)||!(T>0)){$('res').hidden=true;$('bpx').textContent='A basis point is 0.01% of sales. 100 BPs = 1%.';return;}
+  const pct=W/S*100,bps=Math.round((pct-T)*100),bp$=S/10000,over$=W-S*T/100;
+  $('pct').textContent=pct.toFixed(2)+'%';
+  $('l1').textContent=bps===0?'On target':(bps>0?bps+' BPs over':(-bps)+' BPs under')+' · '+money(Math.abs(over$));
+  $('l2').textContent='';$('l3').textContent='';$('l4').textContent='';$('l5').textContent='';
+  if(R>0){
+    const h=Math.abs(over$)/R,sh=Math.ceil(h/8);
+    $('l2').textContent=bps>0?'Cut '+hrs(h)+' hrs · '+sh+' shifts':bps<0?hrs(h)+' hrs to spare · '+Math.floor(h/8)+' shifts':'';
+    if(bps>0&&D>0)$('l3').textContent='Cut '+hrs(h/D)+' hrs a day · '+Math.ceil(h/D/8)+' shifts';
+    $('l4').textContent='1 BP = '+money(bp$)+' · '+hrs(bp$/R)+' hrs';
+    if(OT>0)$('l5').textContent='OT '+hrs(OT)+' hrs · '+money(OT*R*1.5);
+  }else $('l4').textContent='1 BP = '+money(bp$);
+  $('bpx').textContent='A basis point is 0.01% of sales. 100 BPs = 1%. At '+money(S)+' in sales, 1 BP = '+money(bp$)+(R>0?', about '+hrs(bp$/R)+' hours.':'.');
+  $('res').classList.toggle('bad',bps>0);$('res').hidden=false;
+}
+function fc(){
+  const T=n('tgt'),R=n('rate'),F=n('frc'),w=['w1','w2','w3','w4'].map(n).filter(v=>v>0);
+  if(!w.length){$('fres').hidden=true;return;}
+  const avg=w.reduce((a,b)=>a+b,0)/w.length;
+  $('favg').textContent=money(avg);
+  $('f1').textContent=F>0?(Math.abs(avg-F)<1?'Matches Empower':(avg>F?money(avg-F)+' above':money(F-avg)+' below')+' Empower · '+(Math.abs(avg-F)/F*100).toFixed(1)+'%'):'Avg of '+w.length+(w.length===1?' week':' weeks');
+  $('f2').textContent=T>0&&R>0?'Schedule '+hrs(avg*T/100/R)+' hrs':'';
+  $('fres').hidden=false;
+}
+try{const v=JSON.parse(localStorage.getItem('labor.v1')||'null');if(v)K.forEach((k,i)=>$(k).value=v[i]||'');}catch(e){}
+K.forEach(k=>$(k).addEventListener('input',()=>{calc();fc();}));
+$('reset').addEventListener('click',()=>{K.forEach(k=>$(k).value='');calc();fc();$('sales').focus();});
+calc();fc();
+}
+</script>
+<script>document.addEventListener("click",e=>{document.querySelectorAll(".topnav details[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});</script>
+</body>
+</html>
