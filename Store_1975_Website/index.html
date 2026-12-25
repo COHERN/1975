@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1975</title>
+<meta name="claude:search" content="Today: this week at a glance with the fiscal week, and the tasks due today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Space+Mono:wght@700&display=swap">
+<style>
+:root{--ink:#111;--mute:#888;--bg:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Futura,Jost,"Century Gothic",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav a:hover{color:#111}
+.topnav a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.topnav details{position:relative}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary::-webkit-details-marker{display:none}
+.topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
+.topnav summary:hover,.topnav details[open] summary{color:#111}
+.topnav summary.cur{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;min-width:150px;background:#fff;border:1.5px solid #111;border-radius:8px;padding:6px 0}
+.topnav .menu.r{left:auto;right:0;min-width:210px}
+.topnav .menu a{padding:10px 16px;box-shadow:none!important;color:#111}
+.topnav .menu a[aria-current="page"]{color:#111;text-decoration:underline;text-underline-offset:4px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+main>*{max-width:820px}
+h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days{margin:12px 0 16px}
+.days button{min-height:58px;padding:6px 0;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 10px/1 Futura,Jost,sans-serif;letter-spacing:.08em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.days button b{font-size:20px;letter-spacing:0}
+.days button.today{background:#111;color:#fff}
+.days button[aria-selected="true"]:not(.today){box-shadow:inset 0 0 0 2px #111;background:#e9e9e9}
+
+.date{font:700 15px "Space Mono","Courier New",monospace;margin:4px 0 4px;text-transform:uppercase}
+.hstat{font-size:13px;color:#666;margin-top:10px;min-height:1.2em;text-transform:uppercase;letter-spacing:.04em}
+.date.hol .hl1{display:block}
+.date.dq{margin-top:2px}
+.date.hol .hq[hidden]{display:none}
+.date.hol .hq{display:block;margin:6px 0 2px;color:#111;font:500 italic 14px/1.4 Futura,Jost,"Century Gothic",sans-serif;text-transform:none;letter-spacing:.01em}
+.fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+.fx-stripe{position:fixed;left:0;right:0;top:0;height:8px;z-index:50;pointer-events:none;background:linear-gradient(#c8102e 0 33%,#fff 33% 66%,#1f3a93 66%)}
+@media print{.fx,.fx-stripe{display:none!important}}
+.date.hol{color:#c8102e;font-size:13px;margin:0 0 6px}
+.date.hol[hidden]{display:none}
+.date.fiscal{margin:0 0 6px;font-size:13px}
+ul{list-style:none;margin:0;padding:0;background:#fff;border:1.5px solid #222;border-radius:8px}
+li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;border-top:1px solid #e2e2e2;cursor:pointer}
+li:first-child{border-top:0}
+li input{width:20px;height:20px;margin:1px 0 0;accent-color:#111;cursor:pointer}
+li .t{font-weight:500}
+li .t a{display:inline-block;margin-top:3px;font:700 12px/1.3 Futura,Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#111}
+li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
+li .due{font:700 13px "Space Mono","Courier New",monospace;white-space:nowrap;text-transform:uppercase}
+li.done .t{color:var(--mute);text-decoration:line-through}
+main:not(.showdone) #list li.done{display:none}
+#list li.going{opacity:0;transform:translateX(24px);transition:opacity .35s,transform .35s}
+main:not(.showdone) #list.alldone-list{display:none}
+.alldone[hidden]{display:none}
+.roles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0 12px}
+.roles button{min-height:40px;padding:0;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.06em;cursor:pointer}
+.roles button[aria-pressed="true"]{background:#111;color:#fff}
+.roles button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+#list li.role-off{display:none!important}
+@media print{.roles{display:none}#list li.role-off{display:none!important}}
+.btns button[aria-pressed="true"]{background:#111;color:#fff}
+.alldone{font:700 15px/1.3 Futura,Jost,sans-serif;letter-spacing:.08em;text-align:center;padding:26px 0 10px}
+@media print{main:not(.showdone) #list li.done{display:flex}}
+li.done .due{color:var(--mute)}
+li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;text-decoration:none;font:700 13px/1.2 Futura,Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.btns button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 16px/1 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.btns button.main{background:#111;color:#fff}
+@media(max-width:480px){.days{gap:4px}.days button{font-size:9px}.days button b{font-size:18px}li{gap:10px;padding:12px}}
+@media print{.topnav,.days,.btns,.links{display:none!important}body{background:#fff}ul{border:0}li{padding:7px 0}}
+</style>
+<style id="h1fit">h1#date{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-size:clamp(18px,5.4vw,26px);letter-spacing:.08em}</style>
+<style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<style id="week-css">#week{position:fixed;inset:0;z-index:50;background:#e9e9e9;overflow:auto;padding:16px 14px 40px}#week[hidden]{display:none}#week .wk-in{max-width:852px;margin:0 auto}#week .wk-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}#week button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 13px/1 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}#week button.main{background:#111;color:#fff}#week h2{font:700 18px/1.2 Futura,Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 6px;border-bottom:2px solid #111;padding-bottom:4px}#week table{width:100%;border-collapse:collapse;background:#fff;font:700 13px/1.3 Futura,Jost,sans-serif}#week td{border-bottom:1px solid #ccc;padding:6px 8px;vertical-align:top}#week td.tm{white-space:nowrap;font-family:"Space Mono",monospace;width:1%}#week td.wh{white-space:nowrap;text-transform:uppercase;font-size:11px;letter-spacing:.06em;width:1%}
+@media print{body.wk-print>*:not(#week){display:none!important}#week{position:static;background:#fff;padding:0}#week .wk-btns{display:none}#week h2{break-after:avoid}#week tr{break-inside:avoid}}</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="./" aria-current="page">TODAY</a><a href="notes.html">NOTES</a><a href="safety.html">FOOD SAFETY</a><details><summary>MISC</summary><div class="menu"><a href="load-check.html">LOAD</a><a href="pp.html">PROPER PRODUCTION</a><a href="labor.html">LABOR</a><a href="signs.html">SIGNS</a><a href="calendar.html">CALENDAR</a><a href="history.html">HISTORY</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://apps.powerapps.com/play/27fde7ac-d081-4263-be06-d8076102b900?tenantId=b7f604a0-00a9-4188-9248-42f3a5aac2e9&amp;source=portal" target="_blank" rel="noopener">ROTATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
+<main>
+  <h1 id="date">TODAY</h1>
+  <p class="date fiscal" id="fiscal"></p>
+  <p class="date hol" id="hol" hidden></p>
+  <div style="height:10px"></div>
+  <div class="roles" id="roles" role="group" aria-label="Show tasks for"></div>
+  <ul id="list"></ul>
+  <p class="alldone" id="alldone" hidden>ALL DONE</p>
+  <div class="btns"><button type="button" id="showDone" aria-pressed="false">Done</button><button type="button" id="clear">Reset</button></div>
+</main>
+<div id="week" hidden><div class="wk-in"><div class="wk-btns"><button type="button" class="main" id="wkClose">CLOSE</button><button type="button" id="wkPrint">PRINT</button></div><div id="wkBody"></div></div></div>
+
+<script>
+{
+/* ---------------------------------------------------------------
+   SharePoint links: paste each link between the quotes.
+   A file name only shows on the page once its link is filled in.
+---------------------------------------------------------------- */
+const LINKS={
+  "Food Safety Walk":"safety.html",
+  "Proper Production Calculator":"pp.html",
+  "PPI Confirmation":"https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&file=PPI-DUG%20PI%27s.xlsx&action=default&mobileredirect=true",
+  "2pm OOS Recap":"https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze",
+  "D66 Dairy Rack Cleaning":"https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7BBA95DC2E-5B15-401B-B20E-B8558D2A5810%7D&file=D66%20Dairy%20Rack%20Cleaning.xlsx&action=default&mobileredirect=true",
+  "Food Safety Form":"https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u",
+  "Starbucks Deep Dive":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u",
+  "Safety Walk":"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u",
+  "Grocery Sales Message":"https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&viewid=8057ae60-a87a-4166-8889-972373503ada&FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97",
+  "TAB Sales Message":"https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&web=1&e=Pg5Yye&CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&FolderCTID=0x0120006D237298B3139240849DE00523E0320D&id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS",
+  "Night Crew Form":"https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&file=NC_Form_2026-11-29_Sun.xlsx&action=default&mobileredirect=true",
+  "Spotlight":"https://spotlight.albertsons.com/dash?Id=dashboard-13",
+  "AccuView":"https://storeops.albertsons.com/home",
+  "Empower":"https://myschedule.safeway.com/WFM/AuthN/SwyLogin.aspx?ReturnUrl=%2fWFM",
+  "Labor Calculator":"labor.html",
+  "DUG Refunds":"https://svwp-refundescalation.albertsons.com/svwp-refundescalation-ui/refunds/pendings",
+  "Rotation Form":"https://apps.powerapps.com/play/27fde7ac-d081-4263-be06-d8076102b900?tenantId=b7f604a0-00a9-4188-9248-42f3a5aac2e9&source=portal",
+  "Scan Based Trading":"https://sbp-safeway.piiapps.com/event",
+  "Store Walk How To":"https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx",
+  "P&L Review":"https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&referrer=StreamWebApp.Web&referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&referrer=Outlook.Web&referrerScenario=email-linkwithembed"
+};
+
+/* every day, in the order sent */
+const EVERY=[
+  ["PIC Closing List left on SD desk from prior night","7:30 AM","","Closing PIC"],
+  ["Work the 00 report, 10-15 items","10 AM","","AGM"],
+  ["Opening CC List","7:30 AM","","SD / ASD"],
+  ["Morning Huddle using \"Daily Sales Huddle\" off email","8 AM","","SD / ASD"],
+  ["Outside walk: back of building, parking lot, carts, baskets, ads, trash","7:30 AM","","SD / ASD"],
+  ["Hot sheet review: sales and labor without Rx, unapproved overtime","8 AM",["Empower","Labor Calculator"],"SD / ASD"],
+  ["Store faced and sales floor clean, ready for customers","6 AM","","AGM"],
+  ["Picklist and Ones, Tons, Nones walk. No PI changes after 10 AM","10 AM","","AGM"],
+  ["P.A.R.T. reviewed and SD approvals complete","12:30 PM","Spotlight","SD / ASD"],
+  ["Spotlight confirmations: PPI alerts worked and confirmed","10 AM",["Spotlight","PPI Confirmation"],"AGM"],
+  ["ASN check: last load's PI added. No PI adjustments until ASNs are closed. ASN missing? Call the service desk","9 AM","","AGM"],
+  ["Distress, donations and transfers scanned early","9 AM","","AGM"],
+  ["SOLO check: FAR order and SAOs there. Missing near poll time? Call the service desk","11 AM","","AGM"],
+  ["Endcaps full. FAR doesn't fill them, store add","11 AM","","AGM"],
+  ["Follow-up lap on walk notes after lunch","2:30 PM","","SD / ASD"],
+  ["Sign 510/846 bookkeeping reports","10 AM","","SD / ASD"],
+  ["Food safety walk 7-11 AM, uninterrupted. ASD, AGM or FEM handle anything not critical during that time","11 AM","Food Safety Walk","SD / ASD"],
+  ["Food safety walk submitted on the official form","1 PM","Food Safety Form","SD / ASD"],
+  ["Sales and labor tracker without Rx if in orange","Noon",["Empower","Labor Calculator"],"SD / ASD"],
+  ["VisionPro calculator if under 85% proper production","12:30 PM","Proper Production Calculator","SD / ASD"],
+  ["Daily Payroll/T&A/Sweeps pulled","9 AM","","Bookkeeper"],
+  ["DUG refunds approved or denied","5 PM","DUG Refunds","SD / ASD"],
+  ["Bookkeeper to FEM handoff: open items passed on before 1:30","1 PM","","Bookkeeper"],
+  ["Market Guard Temp Checks","9 AM","","Bookkeeper"],
+  ["Market Guard Temp Checks","1 PM","","FEM"],
+  ["Market Guard Temp Checks","5 PM","","FEM"],
+  ["Prime Time walk with PIC. Ad items full","3 PM","","SD / ASD"],
+  ["NC Communication Board updated","4:30 PM","Night Crew Form","ASD"],
+  ["Front Page Ad Check AM","9 AM","","AGM"],
+  ["DUG check: Pre-Sub OOS%, OTT and OTH at goal","7 AM","AccuView","SD / ASD"],
+  ["DUG checkup: fix what's slipping","11 AM","AccuView","SD / ASD"],
+  ["DUG checkup: fix what's slipping","3 PM","AccuView","SD / ASD"],
+  ["DUG out of stocks","1 PM","Spotlight","DUG PIC"],
+  ["DUG out of stocks","5 PM","Spotlight","DUG PIC"]
+];
+const ins=(after,items)=>{const out=EVERY.slice();const i=out.findIndex(t=>t[0].startsWith(after))+1;out.splice(i,0,...items);return out;};
+
+/* weekly rotation date checks: Sunday through Thursday, due Thursday */
+const ROT=["Dairy","Frozen","Grocery","GM"].map(x=>["Rotation date checks: "+x+". Outdates pulled and scanned in Inventory Calculator","1 PM","Rotation Form","AGM"]);
+const ROT_DUE=["Rotation form turned in, all 4 sections done","1 PM","Rotation Form","AGM"];
+
+/* index 0 = Sunday */
+const DAYS=[
+  EVERY.concat([ROT[0],
+    ["Starbucks Deep Dive walk","11:30 AM","Starbucks Deep Dive","ASD"],
+    ["Check pre-books","10 AM","Scan Based Trading","SD / ASD"],
+    ["Contact vendors for next week's ad. Plan displays and endcaps","11 AM",["Grocery Sales Message","TAB Sales Message"],"ASD"]
+  ]),
+  EVERY.concat([ROT[1],
+    ["OOS Scan \"2PM\" Total Store Scan - input into form","2 PM","2pm OOS Recap","ASD"],
+    ["Milk Rack Cleaning Confirmation Form","11 AM","D66 Dairy Rack Cleaning","AGM"],
+    ["Weekly Compliance Self Audit QR plan for the week","Thursday","","SD / ASD"],
+    ["Safety Link done once this week. Plan which day","11:30 AM","Safety Walk","SD / ASD"],
+    ["Labor adjustments if needed. Sales without Rx","8 AM",["Empower","Labor Calculator"],"SD / ASD"],
+    ["Ad set prep: ad product ordered, displays planned, signs printed","3 PM","","ASD"]
+  ]),
+  EVERY.concat([ROT[2],
+    ["Department head meeting agenda. P&L on 2nd Tuesday","10 AM","","SD / ASD"],
+    ["Profit Hour Department Head Meeting","11 AM","","SD / ASD"],
+    ["Next week's xRx Sales and Labor in Empower to match projections","2 PM","Empower","SD / ASD"],
+    ["All schedules done for next week. Use the Empower Checklist from email","5 PM","Empower","SD / ASD"],
+    ["All RGS departments approximately between 97%-103%","3 PM","","SD / ASD"],
+    ["Front end service efficiency 97%+","3 PM","","FEM"],
+    ["Ad set done: items full, signs up, displays built","3 PM","","ASD"]
+  ]),
+  EVERY.concat([ROT[3],
+    ["Schedules posted for next week","9 AM","","Bookkeeper"],
+    ["Sales Message dive during Store Walk","10 AM",["Grocery Sales Message","TAB Sales Message"],"ASD"],
+    ["SD/ASD/PIC schedule for following week on the Excel sheet. Link in email","3 PM","","SD / ASD"],
+    ["Back Room Communication Board updated","11:30 AM","","AGM"],
+    ["Rotation Reminder","Thursday","","AGM"],
+    ["Pull carts from the corral for floor crew","8 PM","","Closing PIC"]
+  ]),
+  EVERY.concat([ROT_DUE,
+    ["Rotation Calendar confirmed on the Excel sheet, link submitted","11 AM","","AGM"],
+    ["Hazmat Link submitted with the ICC","11:30 AM","","ASD"],
+    ["Weekly Compliance Self Audit QR due","3 PM","","SD / ASD"]
+  ]),
+  EVERY.concat([
+    ["Stores post schedules","9 AM","","SD / ASD"],
+    ["Division Vacancy Report submit. Survey in email","5 PM","","SD / ASD"],
+    ["OOS Scan \"2PM\" Total Store Scan - input into form","2 PM","2pm OOS Recap","ASD"],
+    ["COS Inventory Build Review with ICC/AGM","10 AM","","ASD"],
+    ["Labor Discrepancy due in Teams (>$1000). Sales without Rx","3 PM","Empower","SD / ASD"],
+    ["Safety Link due","3 PM","Safety Walk","SD / ASD"],
+    ["Starbucks Link due","3 PM","Starbucks Deep Dive","SD / ASD"],
+    ["Pre-books complete","5 PM","Scan Based Trading","SD / ASD"],
+    ["Sales Message review for next week's ad. Start the merchandising plan","3 PM",["Grocery Sales Message","TAB Sales Message"],"ASD"]
+  ]),
+  EVERY.concat([
+    ["Check pre-books","10 AM","Scan Based Trading","SD / ASD"]
+  ])
+];
+// order days (Sun for Mon, Mon for Tue, Tue for Wed, Fri for Sat): ASD lunch at 11, order audit at noon, orders go out at 2 PM
+[0,1,2,4,6].forEach(d=>DAYS[d].push(["AGM check-in before 1:30: rotation, 00 report, order audit done","1:15 PM","","AGM"]));
+const ORDER_DAYS=[0,1,2,5];
+ORDER_DAYS.forEach(d=>{
+  DAYS[d]=DAYS[d].map(t=>(t[1]==='11 AM'||t[1]==='11:30 AM')?[t[0],'10:30 AM',t[2],t[3]]:t);
+  DAYS[d].push(["Order audit: Ones, Tons, Nones, ad items, store orders. Not ordering? SNOW ticket","Noon","","AGM"],
+               ["Cart review. Keep UROC open until it sends","1:30 PM","","ASD"]);
+});
+// sort each day by due time; items with only a day name go last
+// rotation reminders (due Thursday) sit just before the 1 PM tasks
+DAYS.forEach(list=>{const k=t=>{const m=mins(t[1]);return m!==null?m:/rotation/i.test(t[0])?779:9999;};list.sort((x,y)=>k(x)-k(y));});
+// days off: SD Sun & Thu, ASD Tue & Sat (AGM covers until 1:30, SD after), AGM Wed & Fri (ASD covers). SD in: shared SD/ASD tasks are the SD's. Rotations go to the PIC when the AGM is off.
+const OFF={0:['SD'],2:['ASD'],3:['AGM'],4:['SD'],5:['AGM'],6:['ASD']};
+function cover(who,day,t,due){if(!who)return who;if(/rotation/i.test(t))return (OFF[day]||[]).includes('AGM')&&who.split(' / ').includes('AGM')?'PIC':who;const sdIn=!(OFF[day]||[]).includes('SD');if(sdIn&&who==='SD / ASD')return 'SD';if(!OFF[day])return who;const off=OFF[day];const roles=who.split(' / ');if(!roles.some(r=>off.includes(r)))return who;const left=roles.filter(r=>!off.includes(r));const m=mins(due),late=m!==null&&m>=810;if(off.includes('ASD')&&(!left.length||(left.length===1&&left[0]==='AGM')))return late?'SD':'AGM';return left.length?left.join(' / '):'ASD';}
+// fiscal calendar: weeks run Sun-Sat, 4 weeks a period, 13 periods. Promo week = fiscal week + 8. Quarters close after P4, P7, P10, P13
+const FY_START=[[2028,'2028-02-27'],[2027,'2027-02-28'],[2026,'2026-03-01']];
+function fiscal(d){const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());for(const [y,s] of FY_START){const [a,b,c]=s.split('-').map(Number);const st=new Date(a,b-1,c);if(t>=st){const days=Math.round((t-st)/864e5);const wk=Math.floor(days/7)+1;if(wk>52)return null;const p=Math.ceil(wk/4),promo=((wk+7)%52)+1;let close='';if(wk%4===0)close=[4,7,10,13].includes(p)?' · QUARTER CLOSES SAT':' · PERIOD CLOSES SAT';return {wk,p,promo,label:'P'+p+' · WEEK '+wk+close};}}return null;}
+const NAMES=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const ORDER=[0,1,2,3,4,5,6];
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const now=new Date(),todayIdx=now.getDay();
+let cur=todayIdx;
+
+// the date each tab stands for, in the current Sun-Sat week
+function dateFor(idx){const d=new Date(now);d.setDate(d.getDate()+idx-todayIdx);return d;}
+const KEY=idx=>'daily.v1.'+iso(dateFor(idx));
+// checked items: {index: time checked}
+function load(idx){try{const v=JSON.parse(localStorage.getItem(KEY(idx))||'{}');if(Array.isArray(v)){const o={};v.forEach(n=>o[n]='');return o;}return v||{};}catch(e){return{}}}
+function save(idx,o){try{localStorage.setItem(KEY(idx),JSON.stringify(o))}catch(e){}}
+// '1 PM', '12:30 PM', 'Noon', 'EOD' -> minutes after midnight
+function mins(due){if(!due)return null;const u=due.toUpperCase();if(u==='NOON')return 720;if(u==='EOD')return 1020;const m=u.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/);if(!m)return null;let h=+m[1]%12;if(m[3]==='PM')h+=12;return h*60+(+m[2]||0);}
+const hm=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+// drop checks from past days so old ones don't pile up
+try{const keep=new Set(ORDER.map(i=>KEY(i)));Object.keys(localStorage).filter(k=>k.startsWith('daily.v1.')&&!keep.has(k)).forEach(k=>localStorage.removeItem(k));}catch(e){}
+
+function tabs(){return;
+  $('days').innerHTML=ORDER.map(i=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===cur}" class="${i===todayIdx?'today':''}" aria-label="${NAMES[i]} ${dateFor(i).getMonth()+1}/${dateFor(i).getDate()}">${NAMES[i]}<b>${dateFor(i).getDate()}</b></button>`).join('');
+}
+// show one role's tasks (remembered on this phone)
+const ROLES=['ALL','SD','ASD','AGM','FEM','PIC'];
+let ROLE='ALL';try{ROLE=localStorage.getItem('role')||'ALL';}catch(e){}if(!ROLES.includes(ROLE))ROLE='ALL';
+function roleBtns(){$('roles').innerHTML=ROLES.map(r=>`<button type="button" data-r="${r}" aria-pressed="${r===ROLE}">${r}</button>`).join('');}
+function render(){
+  tabs();roleBtns();
+  const d=dateFor(cur);
+  document.title=d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate();$('date').textContent='TODAY IS '+d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+', '+(d.getMonth()+1)+'/'+d.getDate();
+  const fy=fiscal(d);$('fiscal').textContent=fy?fy.label:'';
+  const done=load(cur);
+  const t0=new Date(),nowM=t0.getHours()*60+t0.getMinutes();
+  {const dn=Object.keys(load(cur)).length;$('showDone').textContent=dn?'Done ('+dn+')':'Done';}
+  $('list').innerHTML=DAYS[cur].map(([t,due,file,who],n)=>{
+    const id='t'+cur+'_'+n, links=[].concat(file||[]).filter(f=>LINKS[f]).map(f=>`<a href="${esc(LINKS[f])}"${/^https?:/.test(LINKS[f])?' target="_blank" rel="noopener"':''}>${esc(f)}</a>`).join(' · '), isDone=n in done; const own=who||'';who=cover(who,cur,t,due); if(/^rotation/i.test(t)){const f=fiscal(dateFor(cur));if(f)t=t+' · WK '+f.wk;}
+    const m=mins(due), late=!isDone&&m!==null&&cur===todayIdx&&nowM>=m;
+    const right=isDone?(done[n]?`<span class="due">${esc(done[n])}</span>`:''):(due?`<span class="due${late?' late':''}">${late?'LATE ':''}${esc(due)}</span>`:'');
+    const mine=ROLE==='ALL'||(who||'').split(' / ').some(r=>r===ROLE||(ROLE==='PIC'&&/PIC/.test(r)))||(ROLE==='ASD'&&!(OFF[cur]||[]).includes('ASD')&&((OFF[cur]||[]).includes('SD')||!own.split(' / ').includes('SD'))&&own.split(' / ').some(r=>r==='ASD'||r==='AGM'))||(ROLE==='SD'&&(OFF[cur]||[]).includes('ASD')&&own.split(' / ').some(r=>r==='ASD'||r==='AGM'));
+    return `<li class="${isDone?'done':''}${mine?'':' role-off'}" data-n="${n}"><input type="checkbox" id="${id}" ${isDone?'checked':''}><label class="t" for="${id}">${esc(t)}${who?`<span class="who">${esc(who)}</span>`:''}${links?`<br>${links}`:''}</label>${right||'<span></span>'}</li>`;
+  }).join('');
+  {const all=Object.keys(load(cur)).length>=DAYS[cur].length;$('list').classList.toggle('alldone-list',all);$('alldone').hidden=!all;}
+  {const m=document.querySelector('main'),vis=[...$('list').children].filter(li=>!li.classList.contains('role-off')&&(m.classList.contains('showdone')||!li.classList.contains('done'))).length;const all=Object.keys(load(cur)).length>=DAYS[cur].length;
+   if(!all){const none=!vis;$('list').classList.toggle('alldone-list',none);$('alldone').hidden=!none;$('alldone').textContent=[...$('list').children].some(li=>!li.classList.contains('role-off'))?'ALL DONE':'NOTHING FOR '+ROLE+' TODAY';}else $('alldone').textContent='ALL DONE';}
+}
+$('list').addEventListener('change',e=>{
+  const li=e.target.closest('li');if(!li)return;const n=+li.dataset.n;
+  const o=load(cur);if(e.target.checked)o[n]=hm();else delete o[n];save(cur,o);
+  const all=Object.keys(o).length>=DAYS[cur].length;
+  // checked items slide away, then the list closes up
+  if(e.target.checked&&!document.querySelector('main').classList.contains('showdone')){li.classList.add('going');setTimeout(()=>{render();if(all)celebrate();},350);}
+  else{render();if(all&&e.target.checked)celebrate();}
+});
+$('roles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ROLE=b.dataset.r;try{localStorage.setItem('role',ROLE);}catch(e){}render();});
+$('showDone').addEventListener('click',()=>{const m=document.querySelector('main'),on=!m.classList.contains('showdone');m.classList.toggle('showdone',on);$('showDone').setAttribute('aria-pressed',on);});
+// everything checked off: confetti and fireworks
+function celebrate(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('canvas');c.className='fx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  const g=c.getContext('2d'),r=devicePixelRatio||1,W=innerWidth,H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);
+  const R=(a,b)=>a+Math.random()*(b-a),COL=['#c8102e','#111','#f2b705','#1f6feb','#2da44e'];
+  const P=[];for(let i=0;i<140;i++)P.push({x:W/2+R(-40,40),y:H*.55,vx:R(-7,7),vy:R(-14,-6),w:R(5,9),h:R(3,6),a:R(0,6.28),va:R(-.2,.2),c:COL[i%5]});
+  let B=[];const burst=()=>{const x=R(W*.15,W*.85),y=R(H*.1,H*.35),col=COL[Math.floor(R(0,5))];for(let i=0;i<40;i++){const a=i/40*6.28,v=R(1.5,3.6);B.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col});}};
+  const t0=performance.now();let nb=0;
+  (function f(now){const t=now-t0,fade=t>3800?Math.max(0,(5000-t)/1200):1;g.clearRect(0,0,W,H);
+    if(now>nb&&t<3200){burst();nb=now+R(350,650);}
+    g.globalAlpha=fade;P.forEach(p=>{p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.a*2)));g.restore();});
+    B=B.filter(b=>b.l>0);B.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.04;b.vx*=.985;b.l-=.015;g.globalAlpha=fade*Math.max(0,b.l);g.fillStyle=b.c;g.fillRect(b.x-1.5,b.y-1.5,3,3);});
+    if(t<5000)requestAnimationFrame(f);else c.remove();})(t0);
+}
+$('list').addEventListener('click',e=>{if(e.target.tagName==='A')e.stopPropagation();});
+$('clear').addEventListener('click',()=>{save(cur,{});render();});
+render();
+// new day: start fresh on today
+setInterval(()=>{if(new Date().toDateString()!==now.toDateString()){location.reload();return;}if(!document.activeElement||document.activeElement.tagName!=='INPUT')render();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date().toDateString()!==now.toDateString())location.reload();});
+
+// secret week overview: tap the fiscal line 10 times fast
+(function(){const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let n=0,tm;const FULL=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+function build(){$('wkBody').innerHTML=[0,1,2,3,4,5,6].map(d=>'<h2>'+FULL[d]+'</h2><table>'+DAYS[d].map(([t,due,file,who])=>{const w=cover(who,d,t,due)||'';return '<tr><td class="tm">'+esc(due||'')+'</td><td>'+esc(t)+'</td><td class="wh">'+esc(w)+'</td></tr>';}).join('')+'</table>').join('');}
+$('fiscal').addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,3000);if(n>=10){n=0;build();$('week').hidden=false;document.body.style.overflow='hidden';}});
+$('wkClose').addEventListener('click',()=>{$('week').hidden=true;document.body.style.overflow='';});
+$('wkPrint').addEventListener('click',()=>{document.body.classList.add('wk-print');window.print();setTimeout(()=>document.body.classList.remove('wk-print'),500);});})();
+
+}
+
+</script>
+<script id="misc-close">document.addEventListener("click",e=>{document.querySelectorAll(".topnav details[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});</script>
+
+<script id="holiday">
+{
+const HOL={
+  2026:[['2026-05-25','Memorial Day'],['2026-06-19','Juneteenth Day'],['2026-07-03','Independence Day'],['2026-09-07','Labor Day'],['2026-11-26','Thanksgiving Day'],['2026-12-25','Christmas Day'],['2027-01-01','New Years Day'],['2027-01-18','Martin Luther King Jr Day']],
+  2027:[['2027-05-31','Memorial Day'],['2027-06-18','Juneteenth Day'],['2027-07-05','Independence Day'],['2027-09-06','Labor Day'],['2027-11-25','Thanksgiving Day'],['2027-12-24','Christmas Day'],['2027-12-31','New Years Day'],['2028-01-17','Martin Luther King Jr Day']]
+};
+// extra days that get a touch on Today but aren't store holidays
+const EXTRA=[['2027-02-15','Presidents Day'],['2028-02-21','Presidents Day'],['2027-10-31','Halloween'],['2028-10-31','Halloween']];
+const QUOTE={
+  'New Years Day':['What you do makes a difference.','Jane Goodall'],
+  'Martin Luther King Jr Day':['The time is always right to do what is right.','Martin Luther King Jr.'],
+  'Presidents Day':['Do what you can, with what you have, where you are.','Theodore Roosevelt'],
+  'Memorial Day':['A nation reveals itself not only by the men it produces but also by the men it honors, the men it remembers.','John F. Kennedy'],
+  'Juneteenth Day':['If there is no struggle, there is no progress.','Frederick Douglass'],
+  'Independence Day':['Ask not what your country can do for you, ask what you can do for your country.','John F. Kennedy'],
+  'Labor Day':['Far and away the best prize that life offers is the chance to work hard at work worth doing.','Theodore Roosevelt'],
+  'Halloween':['We are what we pretend to be.','Kurt Vonnegut'],
+  'Thanksgiving Day':['The highest appreciation is not to utter words, but to live by them.','John F. Kennedy'],
+  'Christmas Day':['I will honour Christmas in my heart, and try to keep it all the year.','Charles Dickens']
+};
+const FX=n=>/Christmas/.test(n)?'snow':/New Year/.test(n)?'confetti':/Thanksgiving/.test(n)?'leaves':/Independence/.test(n)?'fireworks':/Memorial|Labor/.test(n)?'stripe':/Halloween/.test(n)?'bats':'';
+const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+const pd=s=>{const [a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c);};
+const all=[...Object.values(HOL).flat(),...EXTRA].map(([d,n])=>[pd(d),n]);
+const up=all.filter(([d])=>{const k=Math.round((d-d0)/864e5);return k>=0&&k<=7;}).sort((a,b)=>a[0]-b[0]);
+const el=document.getElementById('hol');
+if(up.length){
+  el.innerHTML='';
+  const HI={'Christmas Day':'MERRY CHRISTMAS!','New Years Day':'HAPPY NEW YEAR!','Thanksgiving Day':'HAPPY THANKSGIVING!','Independence Day':'HAPPY 4TH OF JULY!','Halloween':'HAPPY HALLOWEEN!','Labor Day':'HAPPY LABOR DAY!','Juneteenth Day':'HAPPY JUNETEENTH!','Martin Luther King Jr Day':'HAPPY MLK DAY!','Presidents Day':'HAPPY PRESIDENTS DAY!','Memorial Day':'HAPPY MEMORIAL DAY!'};
+  up.slice(0,1).forEach(([d,n])=>{const k=Math.round((d-d0)/864e5);
+    const line=document.createElement('span');line.className='hl1';
+    line.textContent=k===0?(HI[n]||'HAPPY '+n.toUpperCase()+'!'):n.replace(/ Day$/,'').toUpperCase()+' IS '+(k===1?'TOMORROW!':d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' '+(d.getMonth()+1)+'/'+d.getDate());
+    el.appendChild(line);
+    if(QUOTE[n]&&k===0){const q=document.createElement('span');q.className='hq hq-hol';q.textContent='“'+QUOTE[n][0]+'” — '+QUOTE[n][1];el.appendChild(q);}
+  });
+  el.hidden=false;
+}
+// quotes: off unless turned on for this phone (tap the date header 5 times fast to turn on or off)
+let DAILY_QUOTES=false;try{DAILY_QUOTES=localStorage.getItem('dq.on')==='1';}catch(e){}
+const DQ=[
+  ['Our life is frittered away by detail. Simplify, simplify.','Henry David Thoreau'],
+  ['Happiness only real when shared.','Alexander Supertramp'],
+  ['Nothing great was ever achieved without enthusiasm.','Ralph Waldo Emerson'],
+  ['Well done is better than well said.','Benjamin Franklin'],
+  ['The mountains are calling and I must go.','John Muir'],
+  ['Change is the law of life.','John F. Kennedy'],
+  ['Things do not change; we change.','Henry David Thoreau'],
+  ['Keep your eyes on the stars, and your feet on the ground.','Theodore Roosevelt'],
+  ['Courage is resistance to fear, mastery of fear, not absence of fear.','Mark Twain'],
+  ['Alone we can do so little; together we can do so much.','Helen Keller'],
+  ['You must do the thing you think you cannot do.','Eleanor Roosevelt'],
+  ['A journey of a thousand miles begins with a single step.','Lao Tzu'],
+  ['You can\'t wait for inspiration. You have to go after it with a club.','Jack London'],
+  ['The only way to have a friend is to be one.','Ralph Waldo Emerson'],
+  ['Not until we are lost do we begin to understand ourselves.','Henry David Thoreau'],
+  ['We must accept finite disappointment, but never lose infinite hope.','Martin Luther King Jr.'],
+  ['Lost time is never found again.','Benjamin Franklin'],
+  ['In every walk with nature one receives far more than he seeks.','John Muir'],
+  ['Optimism is the faith that leads to achievement.','Helen Keller'],
+  ['I am large, I contain multitudes.','Walt Whitman'],
+  ['What you do makes a difference.','Jane Goodall'],
+  ['It is never too late to give up our prejudices.','Henry David Thoreau'],
+  ['The most effective way to do it, is to do it.','Amelia Earhart'],
+  ['Rather than love, than money, than fame, give me truth.','Henry David Thoreau'],
+  ['Heaven is under our feet as well as over our heads.','Henry David Thoreau'],
+  ['Write it on your heart that every day is the best day in the year.','Ralph Waldo Emerson'],
+  ['Finish each day and be done with it.','Ralph Waldo Emerson'],
+  ['Adopt the pace of nature: her secret is patience.','Ralph Waldo Emerson'],
+  ['The world is big and I want to have a good look at it before it gets dark.','John Muir'],
+  ['Energy and persistence conquer all things.','Benjamin Franklin'],
+  ['Never leave that till tomorrow which you can do today.','Benjamin Franklin'],
+  ['Nothing in the world is worth having or worth doing unless it means effort, pain, difficulty.','Theodore Roosevelt'],
+  ['Life is either a daring adventure or nothing.','Helen Keller'],
+  ['Hope is the thing with feathers that perches in the soul.','Emily Dickinson'],
+  ['While we are postponing, life speeds by.','Seneca'],
+  ['Waste no more time arguing about what a good man should be. Be one.','Marcus Aurelius'],
+  ['Efforts and courage are not enough without purpose and direction.','John F. Kennedy'],
+  ['Only if we understand, will we care.','Jane Goodall'],
+  ['Nothing will work unless you do.','Maya Angelou'],
+  ['I now walk into the wild.','Alexander Supertramp'],
+  ['Adventure is worthwhile in itself.','Amelia Earhart'],
+  ['There is no substitute for hard work.','Thomas Edison'],
+  ['Make each day your masterpiece.','John Wooden']
+];
+function showDQ(){
+  const old=document.querySelector('.dq');if(old)old.remove();
+  el.querySelectorAll('.hq-hol').forEach(q=>q.hidden=!DAILY_QUOTES);
+  if(!DAILY_QUOTES||el.querySelector('.hq-hol'))return;
+  // a new one every time the page opens, never the same one twice in a row
+  let last=-1;try{last=+localStorage.getItem('dq.last');}catch(e){}
+  let i=Math.floor(Math.random()*DQ.length);if(i===last)i=(i+1)%DQ.length;
+  try{localStorage.setItem('dq.last',i);}catch(e){}
+  const [q,w]=DQ[i];
+  const dq=document.createElement('p');dq.className='date hol dq';
+  const sp=document.createElement('span');sp.className='hq';sp.textContent='“'+q+'” — '+w;dq.appendChild(sp);
+  el.after(dq);
+}
+showDQ();
+{let n=0,tm=0;document.getElementById('date').addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,1500);
+  if(n>=5){n=0;DAILY_QUOTES=!DAILY_QUOTES;try{localStorage.setItem('dq.on',DAILY_QUOTES?'1':'0');}catch(e){}showDQ();}});}
+// festive touch, every time the page opens, the day before and the day of (preview any of them with ?fx=snow, confetti, leaves, fireworks, stripe or bats)
+const pv=new URLSearchParams(location.search).get('fx');
+const todayH=all.find(([d])=>+d===+d0)||all.find(([d])=>Math.round((d-d0)/864e5)===1);
+const fx=pv||(todayH?FX(todayH[1]):'');
+if(fx==='stripe'){const s=document.createElement('div');s.className='fx-stripe';document.body.prepend(s);}
+else if(fx){
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const c=document.createElement('canvas');c.className='fx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  const g=c.getContext('2d');let W,H;const rs=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);};rs();addEventListener('resize',rs);
+  const R=(a,b)=>a+Math.random()*(b-a);
+  const RUN={snow:20000,confetti:9000,leaves:16000,fireworks:7000,bats:9000}[fx]||10000;
+  let P=[];
+  const COL={confetti:['#c8102e','#111','#f2b705','#1f6feb','#2da44e'],leaves:['#b5541c','#d98e04','#8c2f0a','#c46a1b'],fireworks:['#c8102e','#1f6feb','#f2b705','#ffffff']};
+  function spawn(){
+    if(fx==='snow')return {x:R(0,W),y:R(-H,0),r:R(1.5,3.5),vy:R(.4,1.1),vx:R(-.3,.3),w:R(0,6.28)};
+    if(fx==='confetti')return {x:R(0,W),y:R(-H*.6,-10),w:R(5,9),h:R(3,6),vy:R(1.5,3),vx:R(-.6,.6),a:R(0,6.28),va:R(-.15,.15),c:COL.confetti[Math.floor(R(0,5))]};
+    if(fx==='leaves')return {x:R(0,W),y:R(-H,0),s:R(7,12),vy:R(.6,1.3),w:R(0,6.28),a:R(0,6.28),va:R(-.03,.03),c:COL.leaves[Math.floor(R(0,4))]};
+    if(fx==='bats')return {x:R(-W*.6,-20),y:R(40,H*.45),s:R(10,16),vx:R(1.8,3),w:R(0,6.28)};
+  }
+  const N={snow:70,confetti:90,leaves:22,bats:7}[fx]||0;for(let i=0;i<N;i++)P.push(spawn());
+  let bursts=[],nextB=0;
+  function burst(){const x=R(W*.15,W*.85),y=R(H*.12,H*.4),col=COL.fireworks[Math.floor(R(0,4))];for(let i=0;i<38;i++){const a=i/38*6.28,v=R(1.5,3.4);bursts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col});}}
+  const t0=performance.now();
+  function frame(now){
+    const el2=now-t0,fade=el2>RUN-1500?Math.max(0,(RUN-el2)/1500):1;
+    g.clearRect(0,0,W,H);g.globalAlpha=fade*(fx==='snow'?.85:1);
+    if(fx==='snow'){g.fillStyle='#b9c7d6';P.forEach(p=>{p.w+=.02;p.x+=p.vx+Math.sin(p.w)*.3;p.y+=p.vy;if(p.y>H+5){p.y=-5;p.x=R(0,W);}g.beginPath();g.arc(p.x,p.y,p.r,0,6.28);g.fill();});}
+    if(fx==='confetti'){P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.a*2)));g.restore();});}
+    if(fx==='leaves'){P.forEach(p=>{p.w+=.02;p.a+=p.va;p.x+=Math.sin(p.w)*.8;p.y+=p.vy;if(p.y>H+15){p.y=-15;p.x=R(0,W);}g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.beginPath();g.ellipse(0,0,p.s,p.s*.5,0,0,6.28);g.fill();g.restore();});}
+    if(fx==='bats'){g.fillStyle='#111';P.forEach(p=>{p.w+=.35;p.x+=p.vx;p.y+=Math.sin(p.w*.3)*.6;const f=Math.sin(p.w)*p.s*.45;g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo(p.x-p.s*.5,p.y-f-p.s*.3,p.x-p.s,p.y-f*.2);g.quadraticCurveTo(p.x-p.s*.5,p.y+p.s*.1,p.x,p.y+p.s*.25);g.quadraticCurveTo(p.x+p.s*.5,p.y+p.s*.1,p.x+p.s,p.y-f*.2);g.quadraticCurveTo(p.x+p.s*.5,p.y-f-p.s*.3,p.x,p.y);g.fill();});}
+    if(fx==='fireworks'){if(now>nextB&&el2<RUN-1800){burst();nextB=now+R(600,1100);}bursts=bursts.filter(b=>b.l>0);bursts.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.04;b.vx*=.985;b.l-=.016;g.globalAlpha=fade*Math.max(0,b.l);g.fillStyle=b.c;g.fillRect(b.x-1.5,b.y-1.5,3,3);});}
+    if(el2<RUN&&!still)requestAnimationFrame(frame);else if(!still)c.remove();
+  }
+  if(still){if(fx==='fireworks')burst();frame(t0+RUN/2);}else requestAnimationFrame(frame);
+}
+}
+</script>
+<style id="gloss-css">
+.gl{border-bottom:1.5px dotted currentColor;cursor:help;-webkit-tap-highlight-color:transparent}
+.gl:focus-visible{outline:2px solid #9bb7ff;outline-offset:2px}
+#gltip{position:fixed;z-index:100;max-width:300px;background:#111;color:#fff;font:500 13px/1.45 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.01em;text-transform:none;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
+#gltip.on{opacity:1}
+#gltip b{display:block;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-bottom:3px}
+@media print{.gl{border:0}#gltip{display:none}}
+</style>
+<script id="gloss">
+(()=>{
+const G={"d": {"Gross": "The money the store keeps after paying for the product. Sales minus what the product cost us. Shrink, markdowns and giving product away all lower it.", "Shrink": "Product we paid for but never sold. Out-of-dates, damages, theft, waste and count errors are all shrink.", "PI": "Perpetual inventory. The number of an item the system thinks we have in the store. Orders and picklists run off it, so it has to be right.", "OOS": "Out of stock. An item with an empty spot on the shelf.", "DUG": "Drive Up & Go. Online orders that our team picks and brings out to the customer.", "COS": "Center of store. The grocery aisles in the middle of the store, like canned goods, cereal, snacks and paper.", "Ship vs Scan": "Comparing what the warehouse shipped us to what scanned at the register. A big gap means product is missing, stolen or counted wrong.", "PIC": "Person in charge. The leader running the store or a department when the managers aren't there.", "U-boat": "A tall, narrow cart used to work freight out to the aisles.", "Shipper": "A cardboard display that comes packed with product, ready to stand on the floor.", "Picklist": "Made on the Ones, Tons, Nones walk. One per dept per day. Holes and lows to stock, PI to check.", "Fiscal week": "The company's accounting week. Week 1 starts in late February or early March, and the year runs 52 weeks in 13 periods of 4 weeks. Sales, labor, shrink, the P&L and period closes are tracked by it.", "Promo week": "The week number marketing uses for the weekly ad. It runs 8 weeks ahead of the fiscal week, and the ad runs Wednesday to Tuesday.", "FaR": "The system that forecasts sales and writes the store's grocery orders automatically. Holes it should be ordering show up on the FaR Central OOS report.", "P.A.R.T.": "PI Adjustment Request Tool. Scan an item with the iPad and Bluetooth scanner and request a PI change. The system approves most requests on its own and flags the rest for the SD or ASD to approve or deny. Finish approvals by 1 PM. Unreviewed requests count as rejected.", "PPI": "Alerts in Spotlight that flag items whose PI looks wrong. Working them keeps product on the shelf and the inventory right.", "Spotlight": "The app with daily PPI alerts and negative PI batches to work.", "ASN": "Advance ship notice. The warehouse's list of what's on the truck. No PI adjustments until ASNs are closed.", "UROC": "The iPad ordering app. Review and adjust FAR and Data Science orders, DSD milk, eggs and deli commissary, and create store added orders. Adjust as close to order time as you can, and keep the app open after the last item so the cart sends.", "VisionPro": "The production planning tool for fresh departments. It says how much to make and shows overs and unders.", "Market Guard": "The app we use to check temperatures and track that the checks get done.", "BOB": "Bottom of basket. Items left in the bottom of a cart that don't get rung up.", "NPS": "Net Promoter Score. The customer survey score on whether shoppers would recommend the store.", "TCS and RTE": "TCS is food that needs time and temperature control to stay safe. RTE is ready-to-eat food that won't be cooked again.", "P+5": "The pull rule for roses. Pull them 5 days after the date on the Julian date code.", "Set size": "How much of an item is set on the shelf or case before more is ordered.", "Distress": "Product marked down or thrown out because it didn't sell in time. Overproduction shows up there a few days later.", "DSD": "Direct store delivery. Vendors bring product straight to the store instead of through the warehouse. Invoices have to be received the same day the load arrives or PI and the next order come out wrong.", "DSORD": "Data Science orders. Rapid Response and planned orders built on top of FAR. They show up in UROC 2 hours before order time and can be adjusted up or down. FAR orders can only be adjusted up.", "Afresh": "The ordering system for fresh departments. Afresh items can't be ordered in UROC.", "Commissary": "An outside kitchen that makes food for the store, like the deli's ready meals. Commissary items are zero inventory and made to order.", "SAO": "Store added orders. Orders the store adds on top of what FAR wrote. Lots of SAOs can mean the PI is too high.", "Exception/Neg PI": "Items where the PI is wrong or below zero. A lot of them means the counts are off. Blank counts on bread and milk can mean PI is too high.", "Retail Cockpit": "The reports that show how the store is doing on PI adjustments, P.A.R.T. approvals, picklists and PPI alerts.", "SNOW ticket": "An IT help ticket in ServiceNow. For FAR, use one when an item is on the planogram, isn't Afresh and FAR isn't ordering it. Pick the issue \"Item is in schematic/POG, but FAR is not ordering\".", "PP": "Proper production. What you made divided by what VisionPro asked you to make. Asked for 100 and made 85 is 85%. Over 100% means you overproduced. Use the Proper Production calculator under MISC.", "RGS": "Run Great Stores. How the schedule gets built and rolled out. Each department's hours should land between 97% and 103% of what RGS says.", "xRx": "Sales without pharmacy. Labor and sales plans in Empower are built off it.", "SD, ASD, AGM": "SD is the Store Director, who runs the store. ASD is an Assistant Store Director, who covers the SD's days off. AGM is the Assistant Grocery Manager, who runs center store, including orders, rotations, the back room and night crew.", "FEM": "Front End Manager. Runs the checkstands, self-checkout and courtesy clerks.", "CC": "Courtesy clerk. Bags groceries, brings in carts and keeps the front clean.", "ICC": "Inventory control clerk. Handles the back room, receiving and inventory counts.", "NC": "Night crew. Stocks the load overnight and faces the store so it's ready at open.", "SCO": "Self-checkout.", "T&A": "Time and attendance. The punches and timecards that payroll is built off.", "Empower": "The scheduling and labor system. Schedules, sales plans and labor goals live here.", "Hot sheet": "The morning report with yesterday's sales, labor and unapproved overtime.", "00 report": "Double negative. The item hasn't been ordered or received in a certain amount of time and has fallen off the system. Not ordered, not received. Work it line by line: check each item and kick it back on by ordering it manually on the handheld.", "Backstock": "Product that didn't fit on the shelf and goes back to the back room to be worked later.", "Rotation": "Checking dates and moving the oldest product to the front. Outdates get scanned out and the rotation form turned in by Thursday.", "POG": "Planogram. The map of where each item goes on the shelf and how many facings it gets.", "Prime Time": "The evening rush. The store needs to be full and faced before it hits, which is why the walk with the PIC is at 3 PM.", "Profit Hour": "The Tuesday department head meeting.", "510 and 846": "The 510 is the daily checker report: refunds, voids, deposit refunds, error corrections and coupons for each operator number. An asterisk (*) next to an operator means they're over the store average. The 846 is the same thing rolled up for the week. Use them to catch checker errors or theft.", "Expanded P&L": "The profit and loss report in EBI (Power BI). Pick period to date or quarter to date, store and department. The 40 Line P&L is the printable version, and the Product Analysis report shows sales, shrink and gross by department.", "Blocking and facing": "Pulling product to the front edge of the shelf and lining it up neat, so every spot looks full.", "Ones, Tons, Nones": "Hole or low on the shelf? Scan it. Shows a PI? Picklist it, find it, stock it, fix the PI. Can't find it? Fix the PI. Once per dept per day.", "SA": "Store add. Product we add to the order ourselves while the order is open in UROC, before it goes out at 2 PM. Same as an SAO.", "Viewing window": "The time you can still change an order in UROC before it goes out at 2 PM.", "OTT": "Order done by its scheduled time. Goal 95%+.", "OTH": "Order handed off on time. Goal 92%+.", "Inventory Calculator": "Scan outdates here. Gives the dollar amount and item count for the rotation report.", "AccuView": "Tracks DUG metrics.", "PS": "Presentation stock. The least that should be on the shelf until the next load.", "five star": "Hitting the goal on every DUG metric: Pre-Sub OOS%, OTT, OTH. The goal every day.", "SOLO": "Store online ordering. Shows the FAR order and SAOs on the handheld and store PC.", "Pre-Sub OOS%": "Items substituted. Goal under 3%.", "BP": "Basis point. 0.01% of sales. 100 BPs = 1%."}, "a": {"Gross": ["Gross", 0], "Shrink": ["Shrink", 0], "PI": ["PI", 1], "OOS": ["OOS", 1], "DUG": ["DUG", 1], "COS": ["COS", 1], "Ship vs Scan": ["Ship vs Scan", 0], "PIC": ["PIC", 1], "U-boat": ["U-boat", 0], "Shipper": ["Shipper", 0], "Picklist": ["Picklist", 0], "Fiscal week": ["Fiscal week", 0], "Promo week": ["Promo week", 0], "P.A.R.T.": ["P.A.R.T.", 1], "PPI": ["PPI", 1], "Spotlight": ["Spotlight", 0], "ASN": ["ASN", 1], "UROC": ["UROC", 1], "VisionPro": ["VisionPro", 0], "Market Guard": ["Market Guard", 0], "BOB": ["BOB", 1], "NPS": ["NPS", 1], "P+5": ["P+5", 1], "Set size": ["Set size", 0], "Distress": ["Distress", 0], "DSD": ["DSD", 1], "DSORD": ["DSORD", 1], "Afresh": ["Afresh", 0], "Commissary": ["Commissary", 0], "SAO": ["SAO", 1], "Retail Cockpit": ["Retail Cockpit", 0], "SNOW ticket": ["SNOW ticket", 0], "PP": ["PP", 1], "RGS": ["RGS", 1], "xRx": ["xRx", 0], "FEM": ["FEM", 1], "CC": ["CC", 1], "ICC": ["ICC", 1], "NC": ["NC", 1], "SCO": ["SCO", 1], "T&A": ["T&A", 1], "Empower": ["Empower", 0], "Hot sheet": ["Hot sheet", 0], "Backstock": ["Backstock", 0], "Rotation": ["Rotation", 0], "POG": ["POG", 1], "Prime Time": ["Prime Time", 0], "Profit Hour": ["Profit Hour", 0], "Expanded P&L": ["Expanded P&L", 0], "Blocking and facing": ["Blocking and facing", 0], "TCS": ["TCS and RTE", 1], "RTE": ["TCS and RTE", 1], "SD": ["SD, ASD, AGM", 1], "ASD": ["SD, ASD, AGM", 1], "AGM": ["SD, ASD, AGM", 1], "510": ["510 and 846", 0], "846": ["510 and 846", 0], "00 report": ["00 report", 0], "'00' Report": ["00 report", 0], "FAR": ["FaR", 1], "FaR": ["FaR", 1], "Exception/Neg PI": ["Exception/Neg PI", 0], "Negative PI": ["Exception/Neg PI", 0], "PART": ["P.A.R.T.", 1], "SNOW": ["SNOW ticket", 1], "pick list": ["Picklist", 0], "picklists": ["Picklist", 0], "shippers": ["Shipper", 0], "U-boats": ["U-boat", 0], "P&L": ["Expanded P&L", 1], "Ones, Tons, Nones": ["Ones, Tons, Nones", 0], "SA": ["SA", 1], "Viewing window": ["Viewing window", 0], "510/846": ["510 and 846", 0], "proper production": ["PP", 0], "OTT": ["OTT", 1], "OTH": ["OTH", 1], "AccuView": ["AccuView", 0], "PS": ["PS", 1], "five star": ["five star", 0], "SOLO": ["SOLO", 1], "pre-sub oos%": ["Pre-Sub OOS%", 0], "BPs": ["BP", 1], "BP": ["BP", 1]}};
+const keys=Object.keys(G.a).sort((x,y)=>y.length-x.length);
+const re=new RegExp('(?<![\\w.])('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\w])','gi');
+const low={};keys.forEach(k=>{(low[k.toLowerCase()]=low[k.toLowerCase()]||[]).push(k)});
+const SKIP='A,BUTTON,INPUT,TEXTAREA,SELECT,NAV,SCRIPT,STYLE,H1,SVG,.gl,.who,.due,.topnav,.btns,.sev,#gltip,.nav,.tools,.cats';
+const root=()=>document.querySelector('main')||document.body;
+function hit(m){const c=low[m.toLowerCase()];if(!c)return null;for(const k of c){const [t,cs]=G.a[k];if(!cs||k===m)return t;}return null;}
+let busy=false;
+function scan(){
+  if(busy)return;busy=true;
+  const seen=new Set([...root().querySelectorAll('.gl')].map(e=>e.dataset.t));
+  const w=document.createTreeWalker(root(),NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return 2;return n.nodeValue.trim()?1:2;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){
+    const s=n.nodeValue;re.lastIndex=0;let m,last=0,frag=null;
+    while((m=re.exec(s))){const t=hit(m[1]);if(!t||seen.has(t))continue;seen.add(t);
+      frag=frag||document.createDocumentFragment();frag.append(s.slice(last,m.index));
+      const sp=document.createElement('span');sp.className='gl';sp.tabIndex=0;sp.dataset.t=t;sp.textContent=m[1];frag.append(sp);last=m.index+m[1].length;}
+    if(frag){frag.append(s.slice(last));n.replaceWith(frag);}
+  }
+  busy=false;
+}
+const tip=document.createElement('div');tip.id='gltip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+let cur=null;
+function show(el){cur=el;tip.innerHTML='';const b=document.createElement('b');b.textContent=el.dataset.t;tip.append(b,G.d[el.dataset.t]||'');tip.classList.add('on');
+  const r=el.getBoundingClientRect(),tw=Math.min(300,innerWidth-24);tip.style.maxWidth=tw+'px';
+  const h=tip.offsetHeight,wd=tip.offsetWidth;let x=Math.max(12,Math.min(r.left,innerWidth-wd-12));let y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+  tip.style.left=x+'px';tip.style.top=y+'px';}
+function hide(){cur=null;tip.classList.remove('on');}
+document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.gl');if(g)show(g);});
+document.addEventListener('mouseout',e=>{const g=e.target.closest&&e.target.closest('.gl');if(g&&!g.contains(e.relatedTarget))hide();});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('gl'))show(e.target);});
+document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('gl'))hide();});
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.gl');if(g){e.preventDefault();e.stopPropagation();show(g);}else hide();},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+addEventListener('scroll',hide,{passive:true});
+scan();
+new MutationObserver(()=>{if(!busy){hide();scan();}}).observe(root(),{childList:true,subtree:true});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes</title>
+<meta name="claude:search" content="Department walk notes maker. Pick a department, type walk notes one per line with blank lines between areas, mark finished items, add photos from the phone, and print a checklist page per department plus a photo page. Futura-style bold type, black on white, letter paper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&display=swap">
+<style>
+:root{--ink:#111;--mute:#666;--line:#d4d4d4;--bg:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px 16px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.ctl h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
+.hint{margin:0 0 6px;color:var(--mute);font-size:14px}
+label,.lab{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+input,textarea{width:100%;font:500 16px/1.4 inherit;font-family:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:300px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bb7ff;outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:700 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer}
+button.main{background:#111;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 12px;font-size:14px;border-radius:20px}
+.chip[aria-pressed="true"]{background:#111;color:#fff}
+.chip b{display:inline-block;margin-left:6px;font-size:12px;background:#ddd;color:#111;border-radius:10px;padding:2px 7px}
+.chip[aria-pressed="true"] b{background:#fff}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
+.chk input{width:20px;height:20px}
+.key{font-size:13px;color:var(--mute);margin:6px 0 0;padding-left:18px}
+.key li{margin:2px 0}
+.key code{font:700 13px Futura,Jost,sans-serif;background:#e4e4e4;padding:1px 5px;border-radius:4px;color:#111}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.th{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#ddd}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th button{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border-radius:15px;font-size:16px;line-height:1;background:rgba(255,255,255,.92)}
+.pick{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.status{font-size:13px;color:var(--mute);margin-top:10px;min-height:1.2em}
+.danger{border-color:#a00;color:#a00}
+.danger.armed{background:#a00;color:#fff}
+
+/* sheets */
+.stage{overflow:hidden}
+.pv{display:flex;flex-direction:column;gap:18px;width:8.5in;transform-origin:top left}
+.sheet{width:8.5in;height:11in;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.15);padding:.62in .7in;position:relative;overflow:hidden;color:#111}
+.sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111;padding-bottom:8px}
+.sh h2{margin:0;font-size:28pt;font-weight:700;letter-spacing:.12em;line-height:1}
+.sh span{font-size:14pt;font-weight:700}
+.list{margin-top:6px}
+.grp{margin-top:var(--gg,13pt)}
+.sh .sc{display:block;font-size:14pt;font-weight:700;line-height:1.2;margin-top:3pt;text-align:right}
+.fs{margin-top:14pt;border:2px solid #111;padding:8pt 12pt 12pt}
+.fs .fsh{font-size:11pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.fs .t:first-of-type{margin-top:6pt}
+.t{display:flex;gap:12pt;align-items:flex-start;font-size:var(--fs,15pt);line-height:1.25;font-weight:700;margin-top:var(--tg,9pt)}
+.t i{flex:none;width:.78em;height:.78em;border:1.3px solid #111;margin-top:.2em;position:relative}
+.t.done{color:#9a9a9a}
+.t.done i{border-color:#9a9a9a}
+.t.done i::after{content:"";position:absolute;left:.22em;top:.02em;width:.22em;height:.45em;border:solid #9a9a9a;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.t.note{color:#8a8a8a}
+.t.note i{visibility:hidden}
+.empty{color:#999;font-size:14pt;margin-top:24px}
+.ph h2{font-size:20pt;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,3.55in);gap:10pt;margin-top:14pt}
+.grid div{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.grid img{max-width:100%;max-height:100%;display:block}
+#printArea{position:absolute;left:-12000px;top:0}
+@media print{
+  @page{size:letter;margin:0}
+  body{background:#fff}
+  .ctl,.stage{display:none!important}
+  .wrap{display:block;padding:0;max-width:none}
+  #printArea{position:static}
+  .sheet{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+<style>
+.topnav{display:flex;flex-wrap:wrap;gap:6px 26px;max-width:1240px;margin:0 auto;padding:18px 16px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav a:hover{color:#111}
+.topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.topnav details{position:relative}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary::-webkit-details-marker{display:none}
+.topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
+.topnav summary:hover,.topnav details[open] summary{color:#111}
+.topnav summary.cur{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;min-width:150px;background:#fff;border:1.5px solid #111;border-radius:8px;padding:6px 0}
+.topnav .menu.r{left:auto;right:0;min-width:210px}
+.topnav .menu a{padding:10px 16px;box-shadow:none!important;color:#111}
+.topnav .menu a[aria-current="page"]{color:#111;text-decoration:underline;text-underline-offset:4px}
+@media print{.topnav{display:none!important}}
+</style>
+<style>
+button,label,.lab,.chip,.res,.status,.thumbs button{text-transform:uppercase;letter-spacing:.04em}
+input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing:.04em}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap">
+<style>
+#day,.f input,.res .big{font-family:"Space Mono","Courier New",monospace!important;font-weight:700!important}
+</style>
+<style>
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btns>button,.btns>.pick,.btns>.pick>button{width:100%;margin:0}
+.btns .pick{display:flex}
+</style>
+<style>.thumbs:empty{display:none}</style>
+<style>#day{display:block;width:100%;margin-top:0;cursor:pointer;text-transform:uppercase}#day::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}</style>
+<style>
+/* keep every box the same width and height on iPad/iPhone */
+.ctl input,.ctl textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin-left:0;margin-right:0}
+.ctl input{min-height:46px;font-size:16px;padding:10px 12px}
+#day{-webkit-appearance:none;appearance:none;line-height:1.4;text-align:left;background:#fff}
+#day::-webkit-date-and-time-value{text-align:left;margin:0}
+#day::-webkit-datetime-edit{padding:0}
+#dept{margin-top:12px!important}
+#notes{margin-top:12px!important}
+</style>
+<style>
+/* print: let the printer's own margins win so nothing shrinks or spills onto a blank page */
+@media print{
+  @page{size:letter;margin:0}
+  html,body{width:auto!important;margin:0!important;padding:0!important}
+  #printArea .sheet{width:auto!important;height:auto!important;min-height:0!important;padding:.5in!important;box-sizing:border-box!important;overflow:visible!important;box-shadow:none!important}
+}
+</style>
+<style>
+/* photo pages: images always fit their box, no spill onto a blank page */
+.grid div{height:100%;min-height:0}
+.grid img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+@media print{
+  #printArea .sheet{break-after:auto!important;page-break-after:auto!important;break-inside:avoid;page-break-inside:avoid}
+  #printArea .sheet+.sheet{break-before:page;page-break-before:always}
+  #printArea .grid{grid-template-rows:repeat(2,3.3in)}
+}
+</style>
+<style>.sh span{text-align:right}.sh .ts{display:block;font-size:14pt;font-weight:700;line-height:1.2;margin-top:3pt}</style>
+<style id="center">@media screen{.topnav,.wrap{max-width:852px!important}.wrap{grid-template-columns:minmax(0,1fr)!important}.stage{position:absolute!important;left:-12000px;top:0;width:8.5in}}</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="./">TODAY</a><a href="notes.html" aria-current="page">NOTES</a><a href="safety.html">FOOD SAFETY</a><details><summary>MISC</summary><div class="menu"><a href="load-check.html">LOAD</a><a href="pp.html">PROPER PRODUCTION</a><a href="labor.html">LABOR</a><a href="signs.html">SIGNS</a><a href="calendar.html">CALENDAR</a><a href="history.html">HISTORY</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://apps.powerapps.com/play/27fde7ac-d081-4263-be06-d8076102b900?tenantId=b7f604a0-00a9-4188-9248-42f3a5aac2e9&amp;source=portal" target="_blank" rel="noopener">ROTATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
+<div class="wrap">
+<section class="ctl" aria-label="Walk notes">
+  <h1>NOTES</h1>
+
+  <input id="day" type="date" aria-label="Date">
+
+  <input id="dept" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Name" style="margin-top:12px">
+  <div class="chips" id="chips" role="group" aria-label="Your departments" style="margin-top:10px"></div>
+
+  <textarea id="notes" aria-label="Notes" style="margin-top:12px" autocapitalize="sentences"></textarea>
+
+  <div class="thumbs" id="thumbs"></div>
+
+  <div class="btns">
+    <button class="main" id="emailOne" type="button">Share</button>
+    <button id="addDept" type="button">New note</button>
+    <span class="pick"><button type="button" tabindex="-1" aria-hidden="true">Add photos</button><input type="file" id="photos" accept="image/*" multiple aria-label="Add photos"></span>
+    <button id="clearDept" type="button">Delete</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+</section>
+
+<section class="stage" id="stage" aria-label="Printable page preview">
+  <div class="pv" id="pv"></div>
+</section>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='walkNotes.v2';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={day:'',cur:0,depts:[{name:'',notes:'',photos:[]}]};
+const C=()=>S.depts[S.cur];
+
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function labelFor(v){const p=(v||iso(new Date())).split('-').map(Number);const d=new Date(p[0],p[1]-1,p[2]);return d.toLocaleDateString('en-US',{weekday:'long'}).toUpperCase()+' '+(d.getMonth()+1)+'/'+d.getDate();}
+function todayLabel(){return labelFor(S.date);}
+// capital first letter and a period at the end; the words stay exactly as typed
+function punct(t){
+  t=t.trim();
+  t=t.charAt(0).toUpperCase()+t.slice(1);
+  if(!/[.!?:)]$/.test(t))t+='.';
+  return t;
+}
+function parse(txt){
+  const out=[];let cur=[];
+  for(const raw of txt.split('\n')){
+    const line=raw.trim();
+    if(!line){if(cur.length){out.push(cur);cur=[];}continue;}
+    cur.push(punct(line));
+  }
+  if(cur.length)out.push(cur);
+  return out;
+}
+const count=d=>parse(d.notes).reduce((a,g)=>a+g.length,0)+((d.fs||[]).length);
+const has=d=>count(d)||d.photos.length;
+const nm=d=>d.name.trim()||'List';
+
+/* pages */
+// same bands as the Food Safety page
+const rating=sc=>[[97,'Best in class'],[93,'Very good'],[80,'Good'],[70,'Needs improvement'],[60,'Underperforming'],[0,'Poor']].find(([m])=>sc>=m)[1];
+function listSheet(d){
+  const s=document.createElement('div');s.className='sheet';
+  const g=parse(d.notes);
+  const fs=(d.fs||[]);
+  const now=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'<small class="ts">'+esc(now)+'</small>'+(d.score!=null?'<b class="sc">Food safety '+d.score+'/100</b><b class="sc">'+rating(d.score)+'</b>':'')+'</span></div><div class="list">'+
+    (fs.length?'<div class="fs"><div class="fsh">Food safety</div>'+fs.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>':'')+
+    (g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>').join(''):'')+'</div>';
+  return s;
+}
+function photoSheets(d){
+  const p=d.photos,out=[];
+  for(let i=0;i<p.length;i+=6){
+    const s=document.createElement('div');s.className='sheet ph';
+    s.innerHTML='<div class="sh"><h2>'+esc(nm(d).toUpperCase())+' PHOTOS</h2><span>'+(p.length>6?(i/6+1)+' of '+Math.ceil(p.length/6):'')+'</span></div><div class="grid">'+
+      p.slice(i,i+6).map(src=>'<div><img src="'+src+'" alt=""></div>').join('')+'</div>';
+    out.push(s);
+  }
+  return out;
+}
+function fit(sheet){
+  const list=sheet.querySelector('.list');
+  const avail=sheet.clientHeight-parseFloat(getComputedStyle(sheet).paddingBottom)-list.offsetTop;
+  for(let fs=15;fs>=10;fs-=.5){
+    sheet.style.setProperty('--fs',fs+'pt');sheet.style.setProperty('--tg',(fs*.62)+'pt');sheet.style.setProperty('--gg',(fs*.9)+'pt');
+    if(list.scrollHeight<=avail)return true;
+  }
+  sheet.style.height='auto';sheet.style.minHeight='11in';
+  return false;
+}
+function pagesFor(d,into){
+  const l=listSheet(d);into.appendChild(l);const ok=fit(l);
+  photoSheets(d).forEach(s=>into.appendChild(s));
+  return ok;
+}
+
+/* ui */
+function chips(){
+  const show=S.depts.length>1;
+  $('chips').style.display=show?'flex':'none';
+  $('chips').innerHTML=S.depts.map((d,i)=>{const c=count(d),ph=d.photos.length;
+    return '<button type="button" class="chip" aria-pressed="'+(i===S.cur)+'" data-i="'+i+'">'+esc(nm(d))+(c||ph?'<b>'+(c?c:'')+(c&&ph?' · ':'')+(ph?ph+' 📷':'')+'</b>':'')+'</button>';}).join('');
+}
+function thumbs(){
+  $('thumbs').innerHTML=C().photos.map((src,i)=>'<div class="th"><img src="'+src+'" alt="Photo '+(i+1)+'"><button type="button" data-i="'+i+'" aria-label="Remove photo '+(i+1)+'">×</button></div>').join('');
+}
+function fill(){$('dept').value=C().name;$('notes').value=C().notes;thumbs();}
+function render(){
+  const pv=$('pv');pv.innerHTML='';pv.style.transform='none';
+  const ok=pagesFor(C(),pv);
+  const c=count(C()),ph=C().photos.length;
+  $('status').textContent=c&&!ok?'Too long for one page. It will run onto a second.':'';
+  chips();scale();save();
+}
+function scale(){
+  const pv=$('pv'),st=$('stage');
+  const k=Math.min(1,st.clientWidth/pv.offsetWidth);
+  pv.style.transform='scale('+k+')';st.style.height=(pv.offsetHeight*k)+'px';
+}
+// on the Pi, notes also go to the history (text only, no photos)
+let PI=false,piT=0;
+fetch('api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok){PI=true;sync();}}).catch(()=>{});
+function sync(){clearTimeout(piT);piT=setTimeout(()=>{
+  const body={day:S.date||iso(new Date()),depts:S.depts.map(d=>({name:nm(d),lines:parse(d.notes||'').flat()}))};
+  try{const h=JSON.parse(localStorage.getItem('notesHistory.v1')||'{}');h[body.day]=body.depts.filter(d=>d.lines.length);if(!h[body.day].length)delete h[body.day];localStorage.setItem('notesHistory.v1',JSON.stringify(h));}catch(e){}
+  if(!PI)return;
+  fetch('api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{});
+},1500);}
+function save(){
+  sync();
+  try{localStorage.setItem(KEY,JSON.stringify(S));}
+  catch(e){
+    try{const lite=JSON.parse(JSON.stringify(S));lite.depts.forEach(d=>d.photos=[]);localStorage.setItem(KEY,JSON.stringify(lite));}catch(e2){}
+    $('status').textContent+=' Photos are too big to keep after closing the page. Print before you leave it.';
+  }
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.depts)&&s.depts.length){S=s;if(!S.depts[S.cur])S.cur=0;return true}}catch(e){}return false}
+
+function shrink(file){
+  return new Promise(res=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{const m=1100,k=Math.min(1,m/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.7));};
+    img.onerror=()=>{URL.revokeObjectURL(url);res(null);};
+    img.src=url;
+  });
+}
+function doPrint(list){
+  const pa=$('printArea');pa.innerHTML='';
+  list.forEach(d=>pagesFor(d,pa));
+  if(!pa.children.length){$('status').textContent='Nothing to print yet.';return;}
+  try{window.print();}catch(e){$('status').textContent='Printing is blocked here. Open the page in Safari or Chrome to print.';}
+}
+
+load();
+if(!S.date||S.dateSet!==iso(new Date()))S.date=iso(new Date());
+$('day').value=S.date;fill();
+$('day').addEventListener('change',e=>{S.date=e.target.value||iso(new Date());S.dateSet=iso(new Date());$('day').value=S.date;render();});
+$('day').addEventListener('click',e=>{try{e.target.showPicker()}catch(_){}});
+$('dept').addEventListener('input',e=>{C().name=e.target.value;render();});
+$('notes').addEventListener('input',e=>{C().notes=e.target.value;render();});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.cur=+b.dataset.i;fill();render();});
+$('addDept').addEventListener('click',()=>{
+  const blank=S.depts.findIndex(d=>!d.name.trim()&&!has(d));
+  if(blank>=0)S.cur=blank;else{S.depts.push({name:'',notes:'',photos:[]});S.cur=S.depts.length-1;}
+  fill();render();$('dept').focus();
+});
+$('photos').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';
+  $('status').textContent='Adding '+files.length+' photo'+(files.length===1?'':'s')+'…';
+  for(const f of files){const d=await shrink(f);if(d)C().photos.push(d);}
+  thumbs();render();
+});
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C().photos.splice(+b.dataset.i,1);thumbs();render();});
+// ---- PDF of a department note, built on the phone (same layout as the printout) ----
+function notePDF(d){
+  const W=612,H=792,M=36,CW=W-2*M;
+  const ctx=document.createElement('canvas').getContext('2d');
+  const tw=(t,sz)=>{ctx.font='bold '+sz+'px Helvetica, Arial, sans-serif';return ctx.measureText(t).width;};
+  const MAP={'\u2019':'\x92','\u2018':'\x91','\u201C':'\x93','\u201D':'\x94','\u2013':'\x96','\u2014':'\x97','\u00B7':'\xB7','\u2022':'\x95','\u00B0':'\xB0','\u00BD':'\xBD'};
+  const enc=t=>[...String(t)].map(c=>MAP[c]||(c.charCodeAt(0)<256?c:'?')).join('').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  const pages=[];let ops=null,imgs=[];
+  const text=(t,x,y,sz,cs=0)=>ops.push(`BT /F1 ${sz} Tf ${cs?cs+' Tc ':''}${x.toFixed(2)} ${(H-y).toFixed(2)} Td (${enc(t)}) Tj ${cs?'0 Tc ':''}ET`);
+  const right=(t,y,sz)=>text(t,W-M-tw(t,sz),y,sz);
+  const rule=(y,w)=>ops.push(`${w} w ${M} ${H-y} m ${W-M} ${H-y} l S`);
+  const box=(x,y,s)=>ops.push(`0.8 w ${x} ${H-y-s} ${s} ${s} re S`);
+  const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const R=[nm(d),t];if(d.score!=null){R.push('Food safety '+d.score+'/100');R.push(rating(d.score));}
+  function page(title){
+    ops=[];pages.push({ops,imgs:[]});
+    const day=todayLabel()+(title?' \u00B7 '+title:'');
+    text(day,M,M+20,22,2.2);
+    let y=M+12;R.forEach(r=>{right(r,y,12);y+=15;});
+    const top=Math.max(M+30,y-4);rule(top,1.2);return top+20;
+  }
+  // notes
+  let y=page('');
+  const wrap=(s,sz,w)=>{const out=[];let line='';for(const word of s.split(' ')){const tryL=line?line+' '+word:word;if(tw(tryL,sz)>w&&line){out.push(line);line=word;}else line=tryL;}if(line)out.push(line);return out;};
+  const groups=parse(d.notes||'');
+  groups.forEach((g,gi)=>{
+    if(gi)y+=8;
+    g.forEach(item=>{
+      const ls=wrap(item,12,CW-20);
+      if(y+ls.length*16>H-M){y=page('');}
+      box(M,y-9,9);ls.forEach((l,i)=>{text(l,M+18,y,12);y+=16;});y+=3;
+    });
+  });
+  // photos: 2 across, 3 down per page
+  const ph=d.photos.slice();
+  if(ph.length){
+    const gap=12,cw=(CW-gap)/2,ch=228;
+    let i=0;
+    while(i<ph.length){
+      let top=page('PHOTOS');const pg=pages[pages.length-1];
+      for(let k=0;k<6&&i<ph.length;k++,i++){
+        const c=k%2,r=Math.floor(k/2),x=M+c*(cw+gap),yy=top+r*(ch+gap);
+        pg.imgs.push({i,x,y:yy,w:cw,h:ch});
+      }
+    }
+  }
+  return {pages,ph,W,H};
+}
+async function jpeg(src){
+  const im=new Image();im.src=src;await im.decode();
+  const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
+  const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+  const b=atob(c.toDataURL('image/jpeg',.82).split(',')[1]);const u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);
+  return {u,w:c.width,h:c.height};
+}
+async function buildPDF(d){
+  const {pages,ph,W,H}=notePDF(d);
+  const J=[];for(const src of ph)J.push(await jpeg(src));
+  const objs=[];const add=s=>{objs.push(s);return objs.length;};
+  const te=new TextEncoder(),bin=s=>{const u=new Uint8Array(s.length);for(let k=0;k<s.length;k++)u[k]=s.charCodeAt(k)&255;return u;};
+  const catalog=add(null),pagesId=add(null),font=add(bin('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'));
+  const imIds=J.map(j=>{const head=bin(`<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.u.length} >>\nstream\n`);const tail=bin('\nendstream');const all=new Uint8Array(head.length+j.u.length+tail.length);all.set(head);all.set(j.u,head.length);all.set(tail,head.length+j.u.length);return add(all);});
+  const kids=[];
+  pages.forEach(p=>{
+    let s=p.ops.join('\n');const xo=[];
+    p.imgs.forEach(im=>{const j=J[im.i],sc=Math.min(im.w/j.w,im.h/j.h),w=j.w*sc,h=j.h*sc,x=im.x+(im.w-w)/2,y=im.y+(im.h-h)/2;s+=`\nq ${w.toFixed(2)} 0 0 ${h.toFixed(2)} ${x.toFixed(2)} ${(H-y-h).toFixed(2)} cm /Im${im.i} Do Q`;xo.push(`/Im${im.i} ${imIds[im.i]} 0 R`);});
+    const sb=bin(s);const head=bin(`<< /Length ${sb.length} >>\nstream\n`),tail=bin('\nendstream');const all=new Uint8Array(head.length+sb.length+tail.length);all.set(head);all.set(sb,head.length);all.set(tail,head.length+sb.length);
+    const cid=add(all);
+    kids.push(add(bin(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${font} 0 R >>${xo.length?' /XObject << '+xo.join(' ')+' >>':''} >> /Contents ${cid} 0 R >>`)));
+  });
+  objs[catalog-1]=bin(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
+  objs[pagesId-1]=bin(`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`);
+  const parts=[bin('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n')];let off=parts[0].length;const xref=[];
+  objs.forEach((o,i)=>{xref.push(off);const h=bin(`${i+1} 0 obj\n`),f=bin('\nendobj\n');parts.push(h,o,f);off+=h.length+o.length+f.length;});
+  const x=['xref',`0 ${objs.length+1}`,'0000000000 65535 f '].concat(xref.map(n=>String(n).padStart(10,'0')+' 00000 n ')).join('\n');
+  parts.push(bin(x+`\ntrailer\n<< /Size ${objs.length+1} /Root ${catalog} 0 R >>\nstartxref\n${off}\n%%EOF`));
+  return new Blob(parts,{type:'application/pdf'});
+}
+// share this department's note as a PDF (Mail, Teams, Messages, Files)
+$('emailOne').addEventListener('click',async()=>{
+  const d=C(),btn=$('emailOne');
+  const dd=labelFor(S.date).split(' '),dayName=dd[0].charAt(0)+dd[0].slice(1).toLowerCase();
+  const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  const subject=nm(d)+' · '+dayName+' '+dd[1]+' · '+t;
+  btn.disabled=true;
+  try{
+    const blob=await buildPDF(d);
+    const file=new File([blob],nm(d).replace(/[^a-z0-9]+/gi,'-')+'-'+dd[1].replace('/','-')+'.pdf',{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:subject,text:subject});}catch(e){}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+  }finally{btn.disabled=false;}
+});
+$('clearDept').addEventListener('click',()=>{
+  if(S.depts.length>1){S.depts.splice(S.cur,1);S.cur=Math.max(0,S.cur-1);}
+  else S.depts[0]={name:'',notes:'',photos:[]};
+  fill();render();
+});
+window.addEventListener('resize',scale);
+if(document.fonts)document.fonts.ready.then(render);
+render();
+}
+</script>
+<script id="misc-close">document.addEventListener("click",e=>{document.querySelectorAll(".topnav details[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});</script>
+</body>
+</html>

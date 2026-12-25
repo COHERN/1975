@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendar</title>
+<meta name="claude:search" content="Store fiscal calendar: periods, fiscal weeks, period and quarter closes, holidays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Space+Mono:wght@700&display=swap">
+<style>
+:root{--ink:#111;--bg:#f2f2f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
+.topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
+.topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
+.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav a:hover{color:#111}
+.topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.topnav details{position:relative}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary::-webkit-details-marker{display:none}
+.topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
+.topnav summary:hover,.topnav details[open] summary{color:#111}
+.topnav summary.cur{color:#111;box-shadow:inset 0 -3px 0 #111}
+.topnav .menu{position:absolute;left:0;top:calc(100% + 8px);z-index:20;display:flex;flex-direction:column;min-width:150px;background:#fff;border:1.5px solid #111;border-radius:8px;padding:6px 0}
+.topnav .menu.r{left:auto;right:0;min-width:210px}
+.topnav .menu a{padding:10px 16px;box-shadow:none!important;color:#111}
+.topnav .menu a[aria-current="page"]{color:#111;text-decoration:underline;text-underline-offset:4px}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
+main>*{max-width:820px}
+h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
+dl{margin:0;background:#fff;border:1.5px solid #222;border-radius:8px}
+.term{padding:14px 16px;border-top:1px solid #e2e2e2}
+.term:first-child{border-top:0}
+dt{font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+dd{margin:4px 0 0}
+dd .ex{display:block;margin-top:4px;font-size:14px;color:#777}
+@media print{.topnav{display:none}body{background:#fff}dl{border:0}.term{break-inside:avoid;padding:8px 0}}
+main>*{max-width:none}
+.now{font:700 15px "Space Mono","Courier New",monospace;margin:4px 0 14px;text-transform:uppercase}
+.nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;max-width:520px;margin-bottom:12px}
+.nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Futura,Jost,sans-serif;cursor:pointer}
+.nav button:disabled{opacity:.25;cursor:default}
+.nav button:focus-visible,.tod:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.nav h2{margin:0;text-align:center;font-size:26px;letter-spacing:.06em;color:#c8102e;line-height:1.1}
+.nav h2 small{display:block;font:700 12px/1.4 "Space Mono",monospace;letter-spacing:.04em;color:#111}
+.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
+.mo{background:#fff;border:1.5px solid #111;border-radius:8px;overflow:hidden;max-width:520px}
+.mo h3{display:none;margin:0;padding:8px 10px;font-size:13px;letter-spacing:.08em;border-bottom:1.5px solid #111;text-align:center}
+.mo table{width:100%;border-collapse:collapse;table-layout:fixed}
+.mo th{font:700 10px/1 Futura,Jost,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
+.mo td{text-align:center;padding:4px 0;border:1px solid #ddd;vertical-align:top;height:58px}
+.mo td:empty,.mo td.blank{background:#fff}
+.mo td.we{background:#ececec}
+.mo td.sun .n{color:#c8102e}
+.mo td .hn{display:block;font:700 7.5px/1.1 Futura,Jost,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
+.mo tr td:first-child{border-left:0}
+.mo tr:last-child td{border-bottom:0}
+.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Futura,Jost,sans-serif}
+.mo td.hol .n{color:#c8102e}
+.mo td.pc .n{border:2px solid #c8102e;border-radius:50%}
+.mo td.qc .n{border:2px solid #c8102e;border-radius:4px}
+.mo td.today .n{background:#111;color:#fff;border-radius:50%}
+.mo td.today.qc .n{border-radius:4px}
+.mo td.wk{font:700 13px/1 "Space Mono",monospace;background:#111;color:#fff;vertical-align:middle;border-color:#111;width:13%}
+.mo th.wk{font-size:9px;width:13%}
+.mo tr.cur td:not(.wk){box-shadow:inset 0 3px 0 #111}
+.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hl b{font-family:"Space Mono",monospace;display:inline-block;min-width:34px;color:#c8102e}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Futura,Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{display:inline-block;width:16px;height:16px;border:2px solid #c8102e}
+.key i.c{border-radius:50%}.key i.s{border-radius:3px}
+#all{display:none}
+.tod[hidden]{display:none}
+</style>
+<style id="center">@media screen{.topnav,main{max-width:552px!important}}</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<style id="print-month">
+.cbtn{max-width:520px;margin-top:18px}
+.cbtn button{width:100%;min-height:48px;border:1.5px solid #111;border-radius:8px;background:#111;color:#fff;font:700 14px/1 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.cbtn button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+@media print{
+  @page{size:letter landscape;margin:.4in}
+  html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topnav,h1,.now,.tod,.cbtn,#all,.nav button,.gl-x{display:none!important}
+  main{max-width:none!important;padding:0!important}
+  .nav{display:block!important;max-width:none!important;margin:0 0 10px!important}
+  .nav h2{font-size:34px!important}
+  .nav h2 small{font-size:14px!important}
+  #one{display:block!important}
+  #one .mo{max-width:none!important;border-width:2px}
+  #one .mo th{font-size:12px!important;padding:8px 0!important}
+  #one .mo td{height:88px!important}
+  #one .mo td .n{width:44px!important;height:44px!important;font-size:28px!important}
+  #one .mo td .hn{display:block!important;font-size:10px!important}
+  #one .mo td.wk{font-size:18px!important}
+  .key{font-size:11px!important;margin-top:10px!important}
+}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Tools"><div class="in"><a href="./">TODAY</a><a href="notes.html">NOTES</a><a href="safety.html">FOOD SAFETY</a><details><summary class="cur">MISC</summary><div class="menu"><a href="load-check.html">LOAD</a><a href="pp.html">PROPER PRODUCTION</a><a href="labor.html">LABOR</a><a href="signs.html">SIGNS</a><a href="calendar.html" aria-current="page">CALENDAR</a><a href="history.html">HISTORY</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://apps.powerapps.com/play/27fde7ac-d081-4263-be06-d8076102b900?tenantId=b7f604a0-00a9-4188-9248-42f3a5aac2e9&amp;source=portal" target="_blank" rel="noopener">ROTATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a></div></details></div></nav>
+<main>
+  <h1>CALENDAR</h1>
+  <p class="now" id="now"></p>
+  <div class="nav"><button type="button" id="prev" aria-label="Previous month">‹</button><h2 id="title"></h2><button type="button" id="next" aria-label="Next month">›</button></div>
+  <button type="button" class="tod" id="tod">TODAY</button>
+  <div id="one"></div>
+  <div id="all"></div>
+  <div class="key"><span><i class="c"></i>Period close</span><span><i class="s"></i>Quarter close</span></div>
+  <div class="cbtn"><button type="button" id="print">Print</button></div>
+</main>
+<script>
+{
+/* fiscal years start on a Sunday; 52 weeks, 4 weeks a period, 13 periods. Promo week = fiscal week + 8.
+   FY2027 matches the company calendar; FY2026 is counted back 52 weeks from it. */
+const FY={2026:'2026-03-01',2027:'2027-02-28',2028:'2028-02-27'};
+const HOL={
+  2026:[['2026-05-25','Memorial Day'],['2026-06-19','Juneteenth Day'],['2026-07-03','Independence Day'],['2026-09-07','Labor Day'],['2026-11-26','Thanksgiving Day'],['2026-12-25','Christmas Day'],['2027-01-01','New Years Day'],['2027-01-18','Martin Luther King Jr Day']],
+  2027:[['2027-05-31','Memorial Day'],['2027-06-18','Juneteenth Day'],['2027-07-05','Independence Day'],['2027-09-06','Labor Day'],['2027-11-25','Thanksgiving Day'],['2027-12-24','Christmas Day'],['2027-12-31','New Years Day'],['2028-01-17','Martin Luther King Jr Day']]
+};
+const $=id=>document.getElementById(id);
+const pd=s=>{const [a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c);};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MON=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const t0=new Date(),today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+function infoY(y,d){const st=pd(FY[y]);const days=Math.round((d-st)/864e5);if(days<0||days>=364)return null;const wk=Math.floor(days/7)+1,p=Math.ceil(wk/4);return {y,wk,p,promo:((wk+7)%52)+1,pc:d.getDay()===6&&wk%4===0,qc:d.getDay()===6&&wk%4===0&&[4,7,10,13].includes(p)};}
+const info=d=>{for(const y in FY){const i=infoY(+y,d);if(i)return i;}return null;};
+const HOLS={};Object.values(HOL).flat().forEach(([d,n])=>HOLS[d]=n);
+const first=pd(FY[2026]),lastDay=new Date(pd(FY[2027]));lastDay.setDate(lastDay.getDate()+363);
+const minM=new Date(first.getFullYear(),first.getMonth(),1),maxM=new Date(lastDay.getFullYear(),lastDay.getMonth(),1);
+const nowM=new Date(today.getFullYear(),today.getMonth(),1);
+let view=nowM<minM?minM:nowM>maxM?maxM:nowM;
+function periods(m){const last=new Date(m.getFullYear(),m.getMonth()+1,0),ps=[];for(let d=new Date(m);d<=last;d.setDate(d.getDate()+1)){const i=info(d);if(i&&!ps.includes(i.p))ps.push(i.p);}return ps;}
+function month(m){
+  const last=new Date(m.getFullYear(),m.getMonth()+1,0);let rows='';
+  for(let w=new Date(m.getFullYear(),m.getMonth(),1-m.getDay());w<=last;w.setDate(w.getDate()+7)){
+    let cells='',wi=null,isCur=false;
+    for(let k=0;k<7;k++){const d=new Date(w.getFullYear(),w.getMonth(),w.getDate()+k);const i=info(d);if(i&&!wi)wi=i;if(+d===+today)isCur=true;
+      if(d.getMonth()!==m.getMonth()){cells+='<td></td>';continue;}
+      const h=HOLS[key(d)];const dw=d.getDay();const c=[dw===0||dw===6?'we':'',dw===0?'sun':'',h?'hol':'',i&&i.qc?'qc':i&&i.pc?'pc':'',+d===+today?'today':''].filter(Boolean).join(' ');
+      cells+=`<td class="${c}"><span class="n">${d.getDate()}</span>${h?`<span class="hn">${h.replace(/ Day$/,'')}</span>`:''}</td>`;}
+    rows+=`<tr${isCur?' class="cur"':''}>${cells}<td class="wk">${wi?wi.wk:''}</td></tr>`;
+  }
+  const ps=periods(m);
+  return `<section class="mo"><h3>${MON[m.getMonth()]} ${m.getFullYear()} · ${ps.map(p=>'P'+p).join('/')}</h3><table><thead><tr><th>SUN</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th><th class="wk">WK</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+}
+function render(){
+  const ps=periods(view);
+  $('title').innerHTML=`${MON[view.getMonth()]}<small>${view.getFullYear()} · ${ps.map(p=>'P'+p).join(' · ')}</small>`;
+  $('one').innerHTML=month(view);
+  $('prev').disabled=+view<=+minM;$('next').disabled=+view>=+maxM;
+  $('tod').hidden=+view===+nowM;
+  // print: the fiscal year of the month on screen
+  const fy=(info(new Date(view.getFullYear(),view.getMonth(),15))||{y:2027}).y,st=pd(FY[fy]),en=new Date(st);en.setDate(en.getDate()+363);
+  let all='';for(let m=new Date(st.getFullYear(),st.getMonth()+(st.getDate()>1?1:0),1);m<=en;m=new Date(m.getFullYear(),m.getMonth()+1,1))all+=month(m);
+  $('all').innerHTML=all;
+}
+$('prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render();});
+$('next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render();});
+$('tod').addEventListener('click',()=>{view=nowM;render();});
+$('print').addEventListener('click',()=>{try{window.print();}catch(e){}});
+const ti=info(today);
+$('now').textContent=ti?('Today · P'+ti.p+' · WK '+ti.wk+(ti.wk%4===0?([4,7,10,13].includes(ti.p)?' · QUARTER CLOSES SAT':' · PERIOD CLOSES SAT'):'')):'';
+render();
+document.addEventListener("click",e=>{document.querySelectorAll(".topnav details[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});
+}
+</script>
+<style id="gloss-css">
+.gl{border-bottom:1.5px dotted currentColor;cursor:help;-webkit-tap-highlight-color:transparent}
+.gl:focus-visible{outline:2px solid #9bb7ff;outline-offset:2px}
+#gltip{position:fixed;z-index:100;max-width:300px;background:#111;color:#fff;font:500 13px/1.45 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.01em;text-transform:none;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
+#gltip.on{opacity:1}
+#gltip b{display:block;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-bottom:3px}
+@media print{.gl{border:0}#gltip{display:none}}
+</style>
+<script id="gloss">
+(()=>{
+const G={"d": {"Gross": "The money the store keeps after paying for the product. Sales minus what the product cost us. Shrink, markdowns and giving product away all lower it.", "Shrink": "Product we paid for but never sold. Out-of-dates, damages, theft, waste and count errors are all shrink.", "PI": "Perpetual inventory. The number of an item the system thinks we have in the store. Orders and picklists run off it, so it has to be right.", "OOS": "Out of stock. An item with an empty spot on the shelf.", "DUG": "Drive Up & Go. Online orders that our team picks and brings out to the customer.", "COS": "Center of store. The grocery aisles in the middle of the store, like canned goods, cereal, snacks and paper.", "Ship vs Scan": "Comparing what the warehouse shipped us to what scanned at the register. A big gap means product is missing, stolen or counted wrong.", "PIC": "Person in charge. The leader running the store or a department when the managers aren't there.", "U-boat": "A tall, narrow cart used to work freight out to the aisles.", "Shipper": "A cardboard display that comes packed with product, ready to stand on the floor.", "Picklist": "Made on the Ones, Tons, Nones walk. One per dept per day. Holes and lows to stock, PI to check.", "Fiscal week": "The company's accounting week. Week 1 starts in late February or early March, and the year runs 52 weeks in 13 periods of 4 weeks. Sales, labor, shrink, the P&L and period closes are tracked by it.", "Promo week": "The week number marketing uses for the weekly ad. It runs 8 weeks ahead of the fiscal week, and the ad runs Wednesday to Tuesday.", "FaR": "The system that forecasts sales and writes the store's grocery orders automatically. Holes it should be ordering show up on the FaR Central OOS report.", "P.A.R.T.": "PI Adjustment Request Tool. Scan an item with the iPad and Bluetooth scanner and request a PI change. The system approves most requests on its own and flags the rest for the SD or ASD to approve or deny. Finish approvals by 1 PM. Unreviewed requests count as rejected.", "PPI": "Alerts in Spotlight that flag items whose PI looks wrong. Working them keeps product on the shelf and the inventory right.", "Spotlight": "The app with daily PPI alerts and negative PI batches to work.", "ASN": "Advance ship notice. The warehouse's list of what's on the truck. No PI adjustments until ASNs are closed.", "UROC": "The iPad ordering app. Review and adjust FAR and Data Science orders, DSD milk, eggs and deli commissary, and create store added orders. Adjust as close to order time as you can, and keep the app open after the last item so the cart sends.", "VisionPro": "The production planning tool for fresh departments. It says how much to make and shows overs and unders.", "Market Guard": "The app we use to check temperatures and track that the checks get done.", "BOB": "Bottom of basket. Items left in the bottom of a cart that don't get rung up.", "NPS": "Net Promoter Score. The customer survey score on whether shoppers would recommend the store.", "TCS and RTE": "TCS is food that needs time and temperature control to stay safe. RTE is ready-to-eat food that won't be cooked again.", "P+5": "The pull rule for roses. Pull them 5 days after the date on the Julian date code.", "Set size": "How much of an item is set on the shelf or case before more is ordered.", "Distress": "Product marked down or thrown out because it didn't sell in time. Overproduction shows up there a few days later.", "DSD": "Direct store delivery. Vendors bring product straight to the store instead of through the warehouse. Invoices have to be received the same day the load arrives or PI and the next order come out wrong.", "DSORD": "Data Science orders. Rapid Response and planned orders built on top of FAR. They show up in UROC 2 hours before order time and can be adjusted up or down. FAR orders can only be adjusted up.", "Afresh": "The ordering system for fresh departments. Afresh items can't be ordered in UROC.", "Commissary": "An outside kitchen that makes food for the store, like the deli's ready meals. Commissary items are zero inventory and made to order.", "SAO": "Store added orders. Orders the store adds on top of what FAR wrote. Lots of SAOs can mean the PI is too high.", "Exception/Neg PI": "Items where the PI is wrong or below zero. A lot of them means the counts are off. Blank counts on bread and milk can mean PI is too high.", "Retail Cockpit": "The reports that show how the store is doing on PI adjustments, P.A.R.T. approvals, picklists and PPI alerts.", "SNOW ticket": "An IT help ticket in ServiceNow. For FAR, use one when an item is on the planogram, isn't Afresh and FAR isn't ordering it. Pick the issue \"Item is in schematic/POG, but FAR is not ordering\".", "PP": "Proper production. What you made divided by what VisionPro asked you to make. Asked for 100 and made 85 is 85%. Over 100% means you overproduced. Use the PP calculator under MISC.", "RGS": "Run Great Stores. How the schedule gets built and rolled out. Each department's hours should land between 97% and 103% of what RGS says.", "xRx": "Sales without pharmacy. Labor and sales plans in Empower are built off it.", "SD, ASD, AGM": "SD is the Store Director, who runs the store. ASD is an Assistant Store Director, who covers the SD's days off. AGM is the Assistant Grocery Manager, who runs center store, including orders, rotations, the back room and night crew.", "FEM": "Front End Manager. Runs the checkstands, self-checkout and courtesy clerks.", "CC": "Courtesy clerk. Bags groceries, brings in carts and keeps the front clean.", "ICC": "Inventory control clerk. Handles the back room, receiving and inventory counts.", "NC": "Night crew. Stocks the load overnight and faces the store so it's ready at open.", "SCO": "Self-checkout.", "T&A": "Time and attendance. The punches and timecards that payroll is built off.", "Empower": "The scheduling and labor system. Schedules, sales plans and labor goals live here.", "Hot sheet": "The morning report with yesterday's sales, labor and unapproved overtime.", "00 report": "Double negative. The item hasn't been ordered or received in a certain amount of time and has fallen off the system. Not ordered, not received. Work it line by line: check each item and kick it back on by ordering it manually on the handheld.", "Backstock": "Product that didn't fit on the shelf and goes back to the back room to be worked later.", "Rotation": "Checking dates and moving the oldest product to the front. Outdates get scanned out and the rotation form turned in by Thursday.", "POG": "Planogram. The map of where each item goes on the shelf and how many facings it gets.", "Prime Time": "The evening rush. The store needs to be full and faced before it hits, which is why the walk with the PIC is at 3 PM.", "Profit Hour": "The Tuesday department head meeting.", "510 and 846": "The 510 is the daily checker report: refunds, voids, deposit refunds, error corrections and coupons for each operator number. An asterisk (*) next to an operator means they're over the store average. The 846 is the same thing rolled up for the week. Use them to catch checker errors or theft.", "Expanded P&L": "The profit and loss report in EBI (Power BI). Pick period to date or quarter to date, store and department. The 40 Line P&L is the printable version, and the Product Analysis report shows sales, shrink and gross by department.", "Blocking and facing": "Pulling product to the front edge of the shelf and lining it up neat, so every spot looks full.", "Ones, Tons, Nones": "Hole or low on the shelf? Scan it. Shows a PI? Picklist it, find it, stock it, fix the PI. Can't find it? Fix the PI. Once per dept per day.", "SA": "Store add. Product we add to the order ourselves while the order is open in UROC, before it goes out at 2 PM. Same as an SAO.", "Viewing window": "The time you can still change an order in UROC before it goes out at 2 PM.", "OTT": "Order done by its scheduled time. Goal 95%+.", "OTH": "Order handed off on time. Goal 92%+.", "Inventory Calculator": "Scan outdates here. Gives the dollar amount and item count for the rotation report.", "AccuView": "Tracks DUG metrics.", "PS": "Presentation stock. The least that should be on the shelf until the next load.", "five star": "Hitting the goal on every DUG metric: Pre-Sub OOS%, OTT, OTH. The goal every day.", "SOLO": "Store online ordering. Shows the FAR order and SAOs on the handheld and store PC.", "Pre-Sub OOS%": "Items substituted. Goal under 3%.", "BP": "Basis point. 0.01% of sales. 100 BPs = 1%."}, "a": {"Gross": ["Gross", 0], "Shrink": ["Shrink", 0], "PI": ["PI", 1], "OOS": ["OOS", 1], "DUG": ["DUG", 1], "COS": ["COS", 1], "Ship vs Scan": ["Ship vs Scan", 0], "PIC": ["PIC", 1], "U-boat": ["U-boat", 0], "Shipper": ["Shipper", 0], "Picklist": ["Picklist", 0], "Fiscal week": ["Fiscal week", 0], "Promo week": ["Promo week", 0], "P.A.R.T.": ["P.A.R.T.", 1], "PPI": ["PPI", 1], "Spotlight": ["Spotlight", 0], "ASN": ["ASN", 1], "UROC": ["UROC", 1], "VisionPro": ["VisionPro", 0], "Market Guard": ["Market Guard", 0], "BOB": ["BOB", 1], "NPS": ["NPS", 1], "P+5": ["P+5", 1], "Set size": ["Set size", 0], "Distress": ["Distress", 0], "DSD": ["DSD", 1], "DSORD": ["DSORD", 1], "Afresh": ["Afresh", 0], "Commissary": ["Commissary", 0], "SAO": ["SAO", 1], "Retail Cockpit": ["Retail Cockpit", 0], "SNOW ticket": ["SNOW ticket", 0], "PP": ["PP", 1], "RGS": ["RGS", 1], "xRx": ["xRx", 0], "FEM": ["FEM", 1], "CC": ["CC", 1], "ICC": ["ICC", 1], "NC": ["NC", 1], "SCO": ["SCO", 1], "T&A": ["T&A", 1], "Empower": ["Empower", 0], "Hot sheet": ["Hot sheet", 0], "Backstock": ["Backstock", 0], "Rotation": ["Rotation", 0], "POG": ["POG", 1], "Prime Time": ["Prime Time", 0], "Profit Hour": ["Profit Hour", 0], "Expanded P&L": ["Expanded P&L", 0], "Blocking and facing": ["Blocking and facing", 0], "TCS": ["TCS and RTE", 1], "RTE": ["TCS and RTE", 1], "SD": ["SD, ASD, AGM", 1], "ASD": ["SD, ASD, AGM", 1], "AGM": ["SD, ASD, AGM", 1], "510": ["510 and 846", 0], "846": ["510 and 846", 0], "00 report": ["00 report", 0], "'00' Report": ["00 report", 0], "FAR": ["FaR", 1], "FaR": ["FaR", 1], "Exception/Neg PI": ["Exception/Neg PI", 0], "Negative PI": ["Exception/Neg PI", 0], "PART": ["P.A.R.T.", 1], "SNOW": ["SNOW ticket", 1], "pick list": ["Picklist", 0], "picklists": ["Picklist", 0], "shippers": ["Shipper", 0], "U-boats": ["U-boat", 0], "P&L": ["Expanded P&L", 1], "Ones, Tons, Nones": ["Ones, Tons, Nones", 0], "SA": ["SA", 1], "Viewing window": ["Viewing window", 0], "510/846": ["510 and 846", 0], "proper production": ["PP", 0], "OTT": ["OTT", 1], "OTH": ["OTH", 1], "AccuView": ["AccuView", 0], "PS": ["PS", 1], "five star": ["five star", 0], "SOLO": ["SOLO", 1], "pre-sub oos%": ["Pre-Sub OOS%", 0], "BPs": ["BP", 1], "BP": ["BP", 1]}};
+const keys=Object.keys(G.a).sort((x,y)=>y.length-x.length);
+const re=new RegExp('(?<![\\w.])('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\w])','gi');
+const low={};keys.forEach(k=>{(low[k.toLowerCase()]=low[k.toLowerCase()]||[]).push(k)});
+const SKIP='A,BUTTON,INPUT,TEXTAREA,SELECT,NAV,SCRIPT,STYLE,H1,SVG,.gl,.who,.due,.topnav,.btns,.sev,#gltip,.nav,.tools,.cats';
+const root=()=>document.querySelector('main')||document.body;
+function hit(m){const c=low[m.toLowerCase()];if(!c)return null;for(const k of c){const [t,cs]=G.a[k];if(!cs||k===m)return t;}return null;}
+let busy=false;
+function scan(){
+  if(busy)return;busy=true;
+  const seen=new Set([...root().querySelectorAll('.gl')].map(e=>e.dataset.t));
+  const w=document.createTreeWalker(root(),NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return 2;return n.nodeValue.trim()?1:2;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){
+    const s=n.nodeValue;re.lastIndex=0;let m,last=0,frag=null;
+    while((m=re.exec(s))){const t=hit(m[1]);if(!t||seen.has(t))continue;seen.add(t);
+      frag=frag||document.createDocumentFragment();frag.append(s.slice(last,m.index));
+      const sp=document.createElement('span');sp.className='gl';sp.tabIndex=0;sp.dataset.t=t;sp.textContent=m[1];frag.append(sp);last=m.index+m[1].length;}
+    if(frag){frag.append(s.slice(last));n.replaceWith(frag);}
+  }
+  busy=false;
+}
+const tip=document.createElement('div');tip.id='gltip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+let cur=null;
+function show(el){cur=el;tip.innerHTML='';const b=document.createElement('b');b.textContent=el.dataset.t;tip.append(b,G.d[el.dataset.t]||'');tip.classList.add('on');
+  const r=el.getBoundingClientRect(),tw=Math.min(300,innerWidth-24);tip.style.maxWidth=tw+'px';
+  const h=tip.offsetHeight,wd=tip.offsetWidth;let x=Math.max(12,Math.min(r.left,innerWidth-wd-12));let y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);
+  tip.style.left=x+'px';tip.style.top=y+'px';}
+function hide(){cur=null;tip.classList.remove('on');}
+document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.gl');if(g)show(g);});
+document.addEventListener('mouseout',e=>{const g=e.target.closest&&e.target.closest('.gl');if(g&&!g.contains(e.relatedTarget))hide();});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('gl'))show(e.target);});
+document.addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('gl'))hide();});
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.gl');if(g){e.preventDefault();e.stopPropagation();show(g);}else hide();},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+addEventListener('scroll',hide,{passive:true});
+scan();
+new MutationObserver(()=>{if(!busy){hide();scan();}}).observe(root(),{childList:true,subtree:true});
+})();
+</script>
+</body>
+</html>
