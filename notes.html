@@ -54,6 +54,7 @@ button.main{background:#111;color:#fff}
 .sh span{font-size:14pt;font-weight:700}
 .list{margin-top:6px}
 .grp{margin-top:var(--gg,13pt)}
+.t .fx{display:block;font-size:.8em;font-weight:500;margin-top:2pt}
 .sh .sc{display:block;font-size:14pt;font-weight:700;line-height:1.2;margin-top:3pt;text-align:right}
 .fs{margin-top:14pt;border:2px solid #111;padding:8pt 12pt 12pt}
 .fs .fsh{font-size:11pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -206,6 +207,8 @@ function parse(txt){
   if(cur.length)out.push(cur);
   return out;
 }
+// a finding sent from Food Safety: 'Item (M). Fix: ...' prints the fix on its own line under the item
+const splitFix=t=>{const i=t.indexOf('. Fix: ');return i<0?[t,'']:[t.slice(0,i+1),t.slice(i+2)];};
 const count=d=>parse(d.notes).reduce((a,g)=>a+g.length,0)+((d.fs||[]).length);
 const has=d=>count(d)||d.photos.length;
 const nm=d=>d.name.trim()||'List';
@@ -220,7 +223,7 @@ function listSheet(d){
   const now=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'<small class="ts">'+esc(now)+'</small>'+(d.score!=null?'<b class="sc">Food safety '+d.score+'/100</b><b class="sc">'+rating(d.score)+'</b>':'')+'</span></div><div class="list">'+
     (fs.length?'<div class="fs"><div class="fsh">Food safety</div>'+fs.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>':'')+
-    (g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>').join(''):'')+'</div>';
+    (g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>{const [m,f]=splitFix(t);return '<div class="t"><i></i><span>'+esc(m)+(f?'<small class="fx">'+esc(f)+'</small>':'')+'</span></div>';}).join('')+'</div>').join(''):'')+'</div>';
   return s;
 }
 function photoSheets(d){
@@ -356,9 +359,9 @@ function notePDF(d){
   groups.forEach((g,gi)=>{
     if(gi)y+=8;
     g.forEach(item=>{
-      const ls=wrap(item,12,CW-20);
-      if(y+ls.length*16>H-M){y=page('');}
-      box(M,y-9,9);ls.forEach((l,i)=>{text(l,M+18,y,12);y+=16;});y+=3;
+      const [main,fx]=splitFix(item);const ls=wrap(main,12,CW-20),fl=fx?wrap(fx,10,CW-20):[];
+      if(y+ls.length*16+fl.length*13>H-M){y=page('');}
+      box(M,y-9,9);ls.forEach(l=>{text(l,M+18,y,12);y+=16;});fl.forEach(l=>{text(l,M+18,y-2,10);y+=13;});y+=3;
     });
   });
   // photos: 2 across, 3 down per page
