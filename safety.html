@@ -47,6 +47,8 @@ li .sev.maj{background:#eb0000;color:#fff}
 li .sev.min{background:#ffc000;color:#111}
 li .sev.low{background:#d9d9d9;color:#111}
 @media print{.btns a.sub{display:none}li .sev{-webkit-print-color-adjust:exact;print-color-adjust:exact}li .sev.maj{background:#000;color:#fff}li .sev.min{background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000}li .sev.low{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #000;border-radius:10px}}
+li .fix{display:none;margin-top:6px;font-weight:700;font-size:14px;color:#c8102e}
+li.done .fix{display:block}
 li .ex{display:block;margin-top:3px;font-weight:500;font-size:14px;color:#777}
 li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
 li .h{font:700 12px Roboto,"Helvetica Neue",Arial,sans-serif;border:1.5px solid #111;border-radius:4px;padding:1px 5px;align-self:start}
@@ -78,6 +80,14 @@ li.done .h{opacity:.4}
 <style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<style id="chk-css">
+.chk{display:grid;grid-template-columns:1fr 110px;gap:10px;margin:0 0 18px}
+.chk select,.chk input{min-height:48px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 14px/1 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:0 12px;-webkit-appearance:none;appearance:none}
+.chk input{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;text-align:center}
+.chk .cr{grid-column:1/-1;border-radius:8px;padding:14px 16px;background:#111;color:#fff;font:700 15px/1.35 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.04em}
+.chk .cr.bad{background:#c8102e}.chk .cr b{display:block;font-size:22px;letter-spacing:.08em;margin-bottom:4px}
+@media print{.chk{display:none}}
+</style>
 </head>
 <body>
 <nav class="topnav" aria-label="Tools"><div class="in"><a href="./">TODAY</a><a href="notes.html">NOTES</a><a href="safety.html" aria-current="page">FOOD SAFETY</a><details><summary>MISC</summary><div class="menu"><a href="calendar.html">CALENDAR</a><a href="history.html">HISTORY</a><a href="labor.html">LABOR</a><a href="load-check.html">LOAD</a><a href="pp.html">PROPER PRODUCTION</a><a href="signs.html">SIGNS</a></div></details><details><summary>LINKS</summary><div class="menu r"><a href="https://storeops.albertsons.com/home" target="_blank" rel="noopener">ACCUVIEW</a><a href="https://svwp-refundescalation.albertsons.com/svwp-refundescalation-ui/refunds/pendings" target="_blank" rel="noopener">DUG REFUNDS</a><a href="https://myschedule.safeway.com/WFM/AuthN/SwyLogin.aspx?ReturnUrl=%2fWFM" target="_blank" rel="noopener">EMPOWER</a><a href="https://forms.office.com/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Wjii8gEPx9IoV4wrLdemBhUMTk4UzlSRUdEMEZHR1o5RTI4NVIxMVhEWi4u" target="_blank" rel="noopener">FOOD SAFETY FORM</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Grocery/Forms/AllItems.aspx?id=%2Fsites%2FMountainWestHome%2FGrocery%2FWeekly%20Planner%2FMarket%20South&amp;viewid=8057ae60-a87a-4166-8889-972373503ada&amp;FolderCTID=0x012000D9FB0611D16D7140B2414E4CE3484B97" target="_blank" rel="noopener">GROCERY SALES MESSAGE</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/s1975c92_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B30B612D5-DBA4-4624-A211-BAC7238C122E%7D&amp;file=NC_Form_2026-11-29_Sun.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">NIGHT CREW FORM</a><a href="https://rxsafeway-my.sharepoint.com/:x:/g/personal/kand117_safeway_com/IQCZzHnP4_o5Q6oKyIZVjFFAAR9UH0GPoJzEHtHi_mU7vDo?e=85m2Ze" target="_blank" rel="noopener">OOS COUNT</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/_layouts/15/stream.aspx?id=%2Fsites%2FMountainWestHome%2FVideo%2FRetail+P%26L.mp4&amp;referrer=StreamWebApp.Web&amp;referrerScenario=AddressBarCopied.view.b112c8c4-b5a6-4cc9-ae7c-596057d60b97&amp;referrer=Outlook.Web&amp;referrerScenario=email-linkwithembed" target="_blank" rel="noopener">P&amp;L REVIEW</a><a href="https://rxsafeway-my.sharepoint.com/:x:/r/personal/kand117_safeway_com/_layouts/15/Doc.aspx?sourcedoc=%7B6A8E574A-267A-4C2A-95DD-1D19829A5F86%7D&amp;file=PPI-DUG%20PI%27s.xlsx&amp;action=default&amp;mobileredirect=true" target="_blank" rel="noopener">PPI CONFIRMATION</a><a href="https://apps.powerapps.com/play/27fde7ac-d081-4263-be06-d8076102b900?tenantId=b7f604a0-00a9-4188-9248-42f3a5aac2e9&amp;source=portal" target="_blank" rel="noopener">ROTATION</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6bpiDH5XE6tCptv-a1H4OmVUMEtCNFRYS0JXN0hQWFA2NFdaVEhLMFpRQS4u" target="_blank" rel="noopener">SAFETY WALK</a><a href="https://sbp-safeway.piiapps.com/event" target="_blank" rel="noopener">SCAN BASED TRADING</a><a href="https://spotlight.albertsons.com/dash?Id=dashboard-13" target="_blank" rel="noopener">SPOTLIGHT</a><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=oAT2t6kAiEGSSELzparC6Rf2HuqqAT1FqUztXQxv-8NUMkxCTzExVU0xSUtKS0lBRFVCRUMxUjBERS4u" target="_blank" rel="noopener">STARBUCKS DEEP DIVE</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/Video/Forms/AllItems.aspx" target="_blank" rel="noopener">STORE WALK HOW TO</a><a href="https://rxsafeway.sharepoint.com/sites/MountainWestHome/TAB%20LIQUOR/Forms/AllItems.aspx?csf=1&amp;web=1&amp;e=Pg5Yye&amp;CID=3f52c88e%2D8115%2D41db%2Dbb6f%2D1a17b3e4737a&amp;FolderCTID=0x0120006D237298B3139240849DE00523E0320D&amp;id=%2Fsites%2FMountainWestHome%2FTAB%20LIQUOR%2FTAB%20MONTHLY%20PLANNERS" target="_blank" rel="noopener">TAB SALES MESSAGE</a></div></details></div></nav>
@@ -86,6 +96,7 @@ li.done .h{opacity:.4}
   <div class="tabs" id="tabs" role="tablist" aria-label="Area"></div>
   <p class="date" id="date"></p>
   <p class="score" id="score"></p>
+  <div class="chk"><select id="ck" aria-label="What are you checking"></select><input id="cv" type="text" inputmode="decimal" autocomplete="off" aria-label="Reading"><div class="cr" id="cr" hidden></div></div>
   <div id="out"></div>
   <div class="btns"><button type="button" class="main" id="print">Print</button><button type="button" id="send">Send to notes</button><button type="button" id="reset">Reset</button><button type="button" id="save" hidden>Save</button></div>
   <p class="status" id="status" aria-live="polite"></p>
@@ -98,6 +109,8 @@ li.done .h{opacity:.4}
    Each line: [what to look for, departments, example] */
 const ALL="DBPM";
 const DEPT=[
+  ["Personal items",[
+    ["Personal food or drink in a work area",ALL+"GE",{"D": "e.g. employee drink on the prep table", "B": "e.g. employee drink on the prep table", "P": "e.g. employee drink at the cut fruit station", "M": "e.g. dozen donuts found behind the seafood counter", "G": "e.g. employee drink on a shelf in the back room", "E": "e.g. employee food in the DUG cooler"}]]],
   ["Handwashing",[
     ["Associate did not wash hands when required",ALL,{"D": "e.g. took out the trash, then started slicing ham without washing", "B": "e.g. handled a dirty cart, then went straight to icing cakes", "P": "e.g. broke down boxes, then started cutting fruit without washing", "M": "e.g. handled raw chicken, then wrapped cooked shrimp without washing"}],
     ["Improper handwashing procedure",ALL,{"D": "e.g. rinsed hands for 5 seconds with no soap before going back on the slicer", "B": "e.g. wiped hands on an apron instead of using paper towels", "P": "e.g. water only, no soap, before cutting melon", "M": "e.g. dried hands on a towel hanging from the apron"}]]],
@@ -122,7 +135,8 @@ const DEPT=[
     ["Raw animal foods stored above other foods","DME",{"D": "e.g. raw chicken stored above sliced deli meat in the walk-in", "M": "e.g. hierarchy off: raw chicken stored above beef or cooked seafood in the cooler", "E": "e.g. hierarchy off: raw meat stored above ready-to-eat food in the DUG cooler, or eggs not bagged"}],
     ["Raw and ready-to-eat foods or equipment not separated","M","e.g. one cutting board used for raw and cooked product"],
     ["Potential nut cross-contact","B","e.g. nut topping scoop used on a nut-free item"],
-    ["Produce Maxx not between 30 and 60 ppm","P","e.g. test strip reads below 30"]]],
+    ["Produce Maxx not between 30 and 60 ppm","P","e.g. test strip reads below 30"],
+    ["DUG: raw meat, seafood or eggs not bagged on their own, or chemicals bagged with food","E","e.g. raw chicken in the same bag as bread"]]],
   ["Food contact surfaces not clean",[
     ["Utensils, knives, scoops, tongs or thermometers",ALL,{"D": "e.g. tongs in the hot case with old breading stuck on", "B": "e.g. icing spatula with dried icing", "P": "e.g. knife put away with fruit residue", "M": "e.g. thermometer probe with meat residue"}],
     ["Cutting boards",ALL,{"D": "e.g. sandwich board with residue after cleaning", "B": "e.g. bread board with dried crumbs and residue", "P": "e.g. fruit board stained after cleaning", "M": "e.g. meat board with residue in the cuts"}],
@@ -148,7 +162,8 @@ const DEPT=[
     ["Hand sink not supplied",ALL,{"D": "e.g. deli hand sink out of soap", "B": "e.g. bakery hand sink out of paper towels", "P": "e.g. produce hand sink out of soap", "M": "e.g. meat room hand sink out of paper towels"}],
     ["Hand sink used for other purposes",ALL,{"D": "e.g. tongs rinsed in the hand sink", "B": "e.g. icing tips soaking in the hand sink", "P": "e.g. produce rinsed in the hand sink", "M": "e.g. knives rinsed in the hand sink"}],
     ["Hand sink not accessible",ALL,{"D": "e.g. hand sink blocked by a shopping cart", "B": "e.g. hand sink blocked by a cart of trays", "P": "e.g. hand sink blocked by boxes", "M": "e.g. hand sink blocked by a pallet jack"}],
-    ["Hand sink water below 85°F or unavailable",ALL,{"D": "e.g. no hot water at the deli hand sink", "B": "e.g. bakery hand sink water reads 70°F", "P": "e.g. no hot water at the produce hand sink", "M": "e.g. meat room hand sink water reads 75°F"}]]],
+    ["Hand sink water below 85°F or unavailable",ALL,{"D": "e.g. no hot water at the deli hand sink", "B": "e.g. bakery hand sink water reads 70°F", "P": "e.g. no hot water at the produce hand sink", "M": "e.g. meat room hand sink water reads 75°F"}],
+    ["Food Allergy Notice or hand wash sign missing",ALL,"e.g. no Employees Must Wash Hands sign at the hand sink"]]],
   ["Cooling",[
     ["Chill log missing or not verified to product","DP",{"D": "e.g. rotisserie chicken salad on the sales floor not on the chill log", "P": "e.g. cut fruit on the sales floor not on the chill log"}],
     ["Food cooling in a deep pan or bowl","P","e.g. product should be cooled in shallow pans"],
@@ -163,7 +178,8 @@ const DEPT=[
   ["Floors and drains",[
     ["Floors soiled",ALL+"GE",{"D": "e.g. grease buildup under the fryer", "B": "e.g. icing and crumb buildup under the prep table", "P": "e.g. produce scraps under the racks", "M": "e.g. meat scraps under the band saw", "G": "e.g. spills and debris in the back room", "E": "e.g. debris under the DUG racks"}],
     ["Drains soiled",ALL+"GE",{"D": "e.g. food buildup in the deli floor drain", "B": "e.g. drain basket missing by the dish sink", "P": "e.g. produce scraps in the drain", "M": "e.g. meat scraps in the drain, or no cover", "G": "e.g. drain in the back room clogged with debris", "E": "e.g. drain near the DUG cooler with buildup"}],
-    ["Standing water observed",ALL+"GE",{"D": "e.g. water pooled under the deli case", "B": "e.g. water pooled under the dish sink", "P": "e.g. water pooled in the cooler", "M": "e.g. water pooled under the meat case", "G": "e.g. water pooled under the dairy case", "E": "e.g. water pooled in the DUG cooler"}]]],
+    ["Standing water observed",ALL+"GE",{"D": "e.g. water pooled under the deli case", "B": "e.g. water pooled under the dish sink", "P": "e.g. water pooled in the cooler", "M": "e.g. water pooled under the meat case", "G": "e.g. water pooled under the dairy case", "E": "e.g. water pooled in the DUG cooler"}],
+    ["Floor tools missing, dirty or stored on the floor",ALL,"e.g. no drain brush, or the squeegee left on the floor"]]],
   ["Storage and equipment",[
     ["Clean items stored wet or in an unsanitary manner",ALL,{"D": "e.g. hot case pans stacked while still wet", "B": "e.g. sheet pans stacked wet", "P": "e.g. fruit tubs stacked wet", "M": "e.g. seafood case pans stacked wet"}],
     ["In-use utensils stored improperly",ALL,{"D": "e.g. scoop handle buried in potato salad", "B": "e.g. icing spatula left sitting in the icing tub", "P": "e.g. knife left in the cut fruit tub", "M": "e.g. scoop handle laying in the seafood salad"}],
@@ -175,18 +191,67 @@ const DEPT=[
     ["Non-food contact surfaces soiled",ALL+"GE",{"D": "e.g. buildup on the hot case handles", "B": "e.g. buildup on the display case doors", "P": "e.g. dirty wet rack shelving", "M": "e.g. buildup on the meat case glass", "G": "e.g. dirty shelving or case handles", "E": "e.g. dirty DUG cooler door handles"}],
     ["Walls, ceilings or fixtures in disrepair",ALL+"GE",{"D": "e.g. peeling paint above the prep table", "B": "e.g. water damage above the ovens", "P": "e.g. hole in the wall behind the wet rack", "M": "e.g. peeling paint in the meat room", "G": "e.g. ceiling tile water damage in the back room", "E": "e.g. hole in the wall by the DUG staging area"}],
     ["Non-food contact equipment damaged or iced over",ALL+"GE",{"D": "e.g. broken shelf in the deli walk-in", "B": "e.g. ice buildup in the bakery freezer", "P": "e.g. broken shelving in the produce cooler", "M": "e.g. ice buildup in the meat freezer", "G": "e.g. ice buildup in a frozen case", "E": "e.g. ice buildup in the DUG freezer"}],
-    ["Packaging or supplies not 6 inches off the floor or not protected",ALL+"GE",{"D": "e.g. deli containers stored on the floor", "B": "e.g. cake boxes on a low shelf", "P": "e.g. ready meals containers on the floor", "M": "e.g. meat trays not stored inverted", "G": "e.g. bags stored on the floor in the back room", "E": "e.g. DUG bags on the floor"}],
-    ["Personal food or drink in a work area",ALL+"GE",{"D": "e.g. employee drink on the prep table", "B": "e.g. employee drink on the prep table", "P": "e.g. employee drink at the cut fruit station", "M": "e.g. dozen donuts found behind the seafood counter", "G": "e.g. employee drink on a shelf in the back room", "E": "e.g. employee food in the DUG cooler"}]]],
+    ["Packaging or supplies not 6 inches off the floor or not protected",ALL+"GE",{"D": "e.g. deli containers stored on the floor", "B": "e.g. cake boxes on a low shelf", "P": "e.g. ready meals containers on the floor", "M": "e.g. meat trays not stored inverted", "G": "e.g. bags stored on the floor in the back room", "E": "e.g. DUG bags on the floor"}]]],
   ["Shellfish tags",[
     ["Shellstock tags not kept 90 days or not with product","M","e.g. no tag for oysters in the case"],
-    ["No last-sold date recorded on the tag","M","e.g. tag filed without a date"]]]
+    ["No last-sold date recorded on the tag","M","e.g. tag filed without a date"]]],
+  ["Wiping cloths",[
+    ["Wiping cloths not in sanitizer, or soiled towels not in the bin",ALL,"e.g. wet towel sitting on the prep table"]]],
+  ["Full-service cases",[
+    ["Full-service case soiled","DBM",{"D":"e.g. dried food under the pans in the deli case","B":"e.g. crumbs and icing in the bakery case tracks","M":"e.g. buildup under the pans in the seafood case"}]]],
+  ["Exterior and doors",[
+    ["Exterior door open, or dumpster area dirty or cluttered","G","e.g. back door propped open, or trash around the compactor"]]],
+  ["Tools and test strips",[
+    ["No probe thermometer, or test strips missing or expired",ALL+"GE","e.g. no quat test strips at the sink"],
+    ["No valid Food Manager certificate",ALL+"G","e.g. certificate expired for the department, or for the store PIC"]]],
+  ["Consumer advisory",[
+    ["No consumer advisory posted","M","e.g. no raw seafood advisory at the seafood case"]]],
+  ["Auto-fail",[
+    ["Sewage backup or no water while prepping or cleaning",ALL+"GE","e.g. floor drain backing up while the department is open. Close it and call division food safety"]]]
 ];
-/* H and M codes from the D65 department check; L items from Ecolab audits. Ecolab deducts H 7, M 4, L 1 from 100 */
-const MINOR_SEC=new Set(["Hand sinks","Cooling","Thawing","Chemicals","Floors and drains","Storage and equipment","Shellfish tags"]);
-const MINOR_ITEM=new Set(["Food held over 24 hours without a date mark","Sales floor: product out of date or missing a date"]);
-const LOW_SEC=new Set(["Non-food contact surfaces and facility"]);
-const SEV={};DEPT.forEach(([sec,items])=>items.forEach(([x])=>{SEV[x]=LOW_SEC.has(sec)?'L':(MINOR_SEC.has(sec)||MINOR_ITEM.has(x))?'M':'H';}));
-const PTS={H:7,M:4,L:1};
+const Q={"Associate did not wash hands when required": [101, "H"], "Improper handwashing procedure": [101, "H"], "Bare-hand contact with ready-to-eat food": [102, "H"], "Gloves not changed when required": [102, "H"], "Gloves reused": [102, "H"], "Prep area: hot food below 135°F": [200, "H"], "Sales floor: hot case below 135°F": [200, "H"], "Time as a public health control not marked": [200, "H"], "Prep area: cold food above 41°F": [201, "H"], "Sales floor: cold case above 41°F": [201, "H"], "Prep area: expired ready-to-eat food": [300, "H"], "Sales floor: expired ready-to-eat food": [300, "H"], "Food held over 24 hours without a date mark": [301, "M"], "Sales floor: product out of date or missing a date": [301, "M"], "Food uncovered with overhead contamination risk": [400, "H"], "Raw animal foods stored above other foods": [400, "H"], "Raw and ready-to-eat foods or equipment not separated": [400, "H"], "Potential nut cross-contact": [400, "H"], "Produce Maxx not between 30 and 60 ppm": [401, "L"], "Utensils, knives, scoops, tongs or thermometers": [402, "H"], "Cutting boards": [402, "H"], "Containers, pans and bowls": [402, "H"], "Prep sink": [402, "H"], "Scale pad": [402, "H"], "Slicer": [402, "H"], "Knife holders": [402, "H"], "Ice machine interior": [402, "H"], "Mixer and attachments": [402, "H"], "Icing tips and cake stands": [402, "H"], "Wrapper machine, under the belts": [402, "H"], "Grinder, cuber or band saw": [402, "H"], "Food processor, chopper or dicer": [402, "H"], "3-compartment sink: improper sanitizer concentration": [403, "H"], "Buckets or spray bottles: improper sanitizer concentration": [403, "H"], "Improper wash, rinse, sanitize procedure": [403, "H"], "Dish machine final rinse below 180°F": [403, "H"], "Evidence of pests observed": [500, "H"], "Hand sink not supplied": [103, "M"], "Hand sink used for other purposes": [103, "M"], "Hand sink not accessible": [103, "M"], "Hand sink water below 85°F or unavailable": [103, "M"], "Chill log missing or not verified to product": [202, "M"], "Food cooling in a deep pan or bowl": [202, "M"], "Fruit held at room temperature waiting for packaging": [202, "M"], "Food thawing by an unapproved method": [203, "M"], "Vacuum-packed raw fish thawing while sealed": [203, "M"], "Chemicals improperly stored": [404, "M"], "Chemicals not labeled": [404, "M"], "Chemicals improperly used or dispensed": [404, "M"], "Floors soiled": [503, "M"], "Drains soiled": [503, "M"], "Standing water observed": [503, "M"], "Clean items stored wet or in an unsanitary manner": [601, "L"], "In-use utensils stored improperly": [601, "L"], "Cutting board with deep grooves": [601, "L"], "Knives or utensils damaged or rusted": [601, "L"], "Unapproved utensils or surfaces": [601, "L"], "Food contact surface damaged": [601, "L"], "Non-food contact surfaces soiled": [505, "L"], "Walls, ceilings or fixtures in disrepair": [507, "L"], "Non-food contact equipment damaged or iced over": [602, "L"], "Packaging or supplies not 6 inches off the floor or not protected": [600, "L"], "Personal food or drink in a work area": [100, "L"], "Shellstock tags not kept 90 days or not with product": [800, "M"], "No last-sold date recorded on the tag": [800, "M"], "Wiping cloths not in sanitizer, or soiled towels not in the bin": [405, "M"], "Full-service case soiled": [504, "M"], "Exterior door open, or dumpster area dirty or cluttered": [506, "L"], "No probe thermometer, or test strips missing or expired": [700, "L"], "No consumer advisory posted": [801, "L"], "Sewage backup or no water while prepping or cleaning": [501, "A"], "DUG: raw meat, seafood or eggs not bagged on their own, or chemicals bagged with food": [400, "N"], "Food Allergy Notice or hand wash sign missing": [103, "N"], "Floor tools missing, dirty or stored on the floor": [503, "N"], "No valid Food Manager certificate": [700, "N"]};
+const SEV={};Object.keys(Q).forEach(x=>SEV[x]=Q[x][1]);
+
+const SAN={G:1,E:1};
+function FIX(q,d,x){
+  if(SEV[x]==='N')q=9000;
+  const dB=d==='D'||d==='B',mP=d==='M'||d==='P',dmp=d==='D'||d==='M'||d==='P';
+  const qs=d in SAN?'Sanitizer at 150–400 ppm':'KayQuat II in the sink at 150–400 ppm, Sanisave in spray bottles';
+  switch(q){
+  case 100:return 'Personal items and drinks away from food. Aprons off in the breakroom and restroom.';
+  case 101:return 'Soap and paper towels at the hand sink before gloves, and after raw, trash or dirty tasks.';
+  case 102:return 'Gloves or deli paper on ready-to-eat food. New gloves when you switch tasks or touch raw.';
+  case 103:return /85/.test(x)?'Put in a work order today. Under 30 days old won\u2019t count.':'Stock soap and towels, clear the sink, hand washing only.';
+  case 200:return 'Reheat to 165°F or toss it. Check the hot case is working.';
+  case 201:return 'Move it to a working cooler or toss it. Keep product below the load line.';
+  case 202:return 'Cool in shallow pans, loosely covered, in the cooler.';
+  case 203:return 'Thaw in the cooler or under cold running water. Open fish packaging first.';
+  case 300:return 'Pull it and toss it now, then check the rest of the case.';
+  case 301:return 'Label it with the open or use-by date.';
+  case 400:return 'Cover it. Raw below ready-to-eat, and store raw by cook temp.';
+  case 401:return 'Remake ProduceMaxx at 30–60 ppm and soak 3–5 minutes. Keep test strips on hand.';
+  case 402:return 'Wash in Yellow Pot n Pan, rinse, sanitize in KayQuat II. Every 4 hours, 10 in a cold room.'+(/Cutting/.test(x)&&dmp?' Block Whitener for stains.':'')+(/Containers/.test(x)&&dB?' SuperSoak for baked-on food.':'');
+  case 403:return /Dish/.test(x)?'Call Ecolab if the final rinse stays under 180°F.':'Remake it: '+qs+'. Wash, rinse, sanitize, air dry.';
+  case 404:return 'Chemicals below and away from food, every bottle labeled.'+(mP?' No LmENTARY or Triple Play here.':' No Triple Play.');
+  case 405:return 'In-use towels stay in sanitizer at 150–400 ppm. Dirty towels go in the bin.';
+  case 500:return 'Clean the area and call pest control now.';
+  case 501:return 'Stop prep, close the department, call division food safety.';
+  case 503:return /Standing/.test(x)?'Squeegee it and find the source. Put in a work order if it\u2019s a leak.':(dB?'LmENTARY floor and drain cleaner.':mP?'Kay Chlorinated Cleaner. No LmENTARY here.':'Scrub with floor cleaner.')+' Daily, under and behind equipment.';
+  case 504:return 'Pull the pans, clean and sanitize the tracks, fans and under the pans.'+(d==='P'?'':' Freezer/Cooler Cleaner.');
+  case 505:return 'Sanisave No Rinse or Multi-Surface & Glass Cleaner. Dazzle on stainless.'+(dB?' Oven Cleaner or Grease Strip Plus on ovens and fryers.':'');
+  case 506:return 'Close the door. Clean up around the compactor.';
+  case 507:return 'Put in a work order today. Under 30 days old won\u2019t count.';
+  case 600:return 'Get it 6 inches off the floor. Cover or flip packaging.';
+  case 601:return 'Air dry before stacking. Toss damaged or rusted tools. Handles out of the food.';
+  case 602:return 'Put in a work order. Defrost ice buildup. No cardboard lining shelves.';
+  case 700:return 'Get a probe thermometer and fresh test strips.';
+  case 800:return 'Keep tags 90 days in order, and write the last sold date.';
+  case 801:return 'Post the consumer advisory at the case.';
+  case 9000:return /DUG/.test(x)?'Bag raw proteins on their own, and chemicals on their own.':/sign/.test(x)?'Post the Food Allergy Notice and a hand wash sign at every hand sink.':/tools/.test(x)?'Broom, deck brush, drain brush and squeegee in every department, hung off the floor.':'Get the certificate renewed and keep a copy in the department.';
+  }return '';}
+const PTS={H:7,M:4,L:1,A:100,N:0};
+// sort sections by audit question number
+DEPT.sort((a,b)=>Math.min(...a[1].map(([x])=>Q[x][0]))-Math.min(...b[1].map(([x])=>Q[x][0])));
 const RATE=[[97,'Best in class'],[93,'Very good'],[80,'Good'],[70,'Needs improvement'],[60,'Underperforming'],[0,'Poor']];
 function score(){const s=checks();let all=0,dep=0;s.forEach(k=>{const i=k.indexOf('|'),a=k.slice(0,i),x=k.slice(i+1);const p=PTS[SEV[x]]||0;all+=p;if(a===cur)dep+=p;});const sc=Math.max(0,100-all);const r=RATE.find(([m])=>sc>=m)[1];$('score').textContent=(dep?'−'+dep+' · ':'')+'Store '+sc+' · '+r;}
 const AREAS=[["DELI","D"],["BAKERY","B"],["PRODUCE","P"],["MEAT","M"],["GROCERY","G"],["DUG","E"]];
@@ -199,7 +264,7 @@ try{const v=localStorage.getItem('safety.area');if(v&&AREAS.some(a=>a[1]===v))cu
 function checks(){try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){return new Set()}}
 function saveChecks(s){try{localStorage.setItem(KEY,JSON.stringify([...s]))}catch(e){}}
 try{Object.keys(localStorage).filter(k=>k.startsWith('safety.v2.')&&k!==KEY).forEach(k=>localStorage.removeItem(k))}catch(e){}
-function row(id,x,ex,on){return `<li class="${on?'done':''}"><input type="checkbox" id="${esc(id)}" ${on?'checked':''}><label for="${esc(id)}"><span class="sev ${SEV[x]==='H'?'maj':SEV[x]==='M'?'min':'low'}">${SEV[x]}</span>${esc(x)}<span class="ex">${esc(ex)}</span></label></li>`;}
+function row(id,x,ex,on){const sv=SEV[x];return `<li class="${on?'done':''}"><input type="checkbox" id="${esc(id)}" ${on?'checked':''}><label for="${esc(id)}">${sv==='N'?'':`<span class="sev ${sv==='H'||sv==='A'?'maj':sv==='M'?'min':'low'}">${sv==='A'?'AUTO-FAIL':sv}</span>`}${esc(x)}<span class="ex">${esc(ex)}</span><span class="fix">FIX: ${esc(FIX(Q[x][0],cur,x))}</span></label></li>`;}
 function render(){
   $('tabs').innerHTML=AREAS.map(([n,k])=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===cur}">${n}</button>`).join('');
   const d=new Date();
@@ -212,7 +277,20 @@ function render(){
   }).join('');
   score();
 }
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('safety.area',cur)}catch(_){}render();});
+
+// pass/fail check, using the audit's numbers
+const CK=[["Hot food °F","D",v=>v>=135?0:v>=133?1:2,"135°F or above","Reheat to 165°F or toss it. Check the hot case."],
+["Cold food °F",ALL+"GE",v=>v<=41?0:v<=43?1:2,"41°F or below","Move it to a working cooler or toss it."],
+["Quat sanitizer ppm",ALL+"GE",v=>v>=150&&v<=400?0:2,"150–400 ppm","Remake it with KayQuat II and test again."],
+["Bleach sanitizer ppm",ALL+"GE",v=>v>=50&&v<=100?0:2,"50–100 ppm","Remake it and test again."],
+["ProduceMaxx ppm","P",v=>v>=30&&v<=60?0:2,"30–60 ppm","Remake it and test again."],
+["Hand sink water °F",ALL,v=>v>=85?0:2,"85°F within 60 seconds","Put in a work order today."],
+["Dish machine rinse °F","BD",v=>v>=180?0:2,"180°F or above","Call Ecolab if it stays low."]];
+function ckFill(){const keep=$('ck').value;$('ck').innerHTML=CK.filter(c=>c[1].includes(cur)).map(c=>`<option>${c[0]}</option>`).join('');if([...$('ck').options].some(o=>o.value===keep))$('ck').value=keep;ckRun();}
+function ckRun(){const c=CK.find(c=>c[0]===$('ck').value),v=parseFloat($('cv').value),r=$('cr');if(!c||isNaN(v)){r.hidden=true;return;}
+  const k=c[2](v);r.className='cr'+(k===2?' bad':'');r.innerHTML='<b>'+(k===0?'PASS':k===1?'PASS, AT THE LIMIT':'FAIL')+'</b>Needs '+c[3]+'.'+(k===1?' The auditor allows 2°F, so fix it now.':k?' '+c[4]:'');r.hidden=false;}
+$('ck').addEventListener('change',ckRun);$('cv').addEventListener('input',ckRun);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('safety.area',cur)}catch(_){}render();ckFill();});
 $('out').addEventListener('change',e=>{const s=checks();e.target.checked?s.add(e.target.id):s.delete(e.target.id);saveChecks(s);e.target.closest('li').classList.toggle('done',e.target.checked);const sec=e.target.closest('.sec');if(sec)sec.classList.toggle('none',!sec.querySelector('li.done'));$('status').textContent='';score();});
 const found=()=>{const s=checks();const out=[];DEPT.forEach(([,items])=>items.forEach(([x,a])=>{if(a.includes(cur)&&s.has(cur+'|'+x))out.push(x+' ('+SEV[x]+')')}));return out;};
 const DNAME={D:'Deli',B:'Bakery',P:'Produce',M:'Meat & Seafood',G:'Grocery',E:'DUG'};
@@ -238,7 +316,7 @@ $('send').addEventListener('click',()=>{
 });
 $('reset').addEventListener('click',()=>{saveChecks(new Set());render();});
 $('print').addEventListener('click',()=>{if(!found().length){$('status').textContent='Nothing checked.';return;}try{window.print()}catch(e){}});
-render();
+render();ckFill();
 // save this department's walk: to the Pi when the site runs there, otherwise on this phone
 {
 const b=document.getElementById('save');b.hidden=false;
