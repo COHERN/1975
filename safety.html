@@ -6,19 +6,19 @@
 <title>Food Safety</title>
 <meta name="claude:search" content="Food safety walk checklist for the whole store and the deli, bakery, produce and meat and seafood departments, built from the Ecolab-aligned daily department checks. Items overlapping departments are merged; filter by department, check items off, print.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Roboto:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
 <style>
 :root{--ink:#111;--mute:#888;--bg:#f2f2f2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Futura,Jost,"Century Gothic",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif}
 .topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
 .topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
-.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a{font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
 .topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
 .topnav a:hover{color:#111}
 .topnav a:focus-visible,button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .topnav details{position:relative}
-.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
 .topnav summary::-webkit-details-marker{display:none}
 .topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
 .topnav summary:hover,.topnav details[open] summary{color:#111}
@@ -31,7 +31,7 @@ main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
 main>*{max-width:820px}
 h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.tabs button{min-height:44px;padding:0 2px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.04em;cursor:pointer}
+.tabs button{min-height:44px;padding:0 2px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 12px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
 .tabs button[aria-selected="true"]{background:#111;color:#fff}
 .date{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;margin:18px 0 6px;text-transform:uppercase}
 .score{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;margin:0 0 6px;text-transform:uppercase}
@@ -50,13 +50,13 @@ li .sev.low{background:#d9d9d9;color:#111}
 li .fix{display:none;margin-top:6px;font-weight:700;font-size:14px;color:#c8102e}
 li.done .fix{display:block}
 li .ex{display:block;margin-top:3px;font-weight:500;font-size:14px;color:#777}
-li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
+li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
 li .h{font:700 12px Roboto,"Helvetica Neue",Arial,sans-serif;border:1.5px solid #111;border-radius:4px;padding:1px 5px;align-self:start}
 li.done{background:#f4f4f4;box-shadow:inset 4px 0 0 #111}
 li.done .h{opacity:.4}
-.btns a.sub{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;text-decoration:none;font:700 16px/1 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.btns a.sub{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;text-decoration:none;font:700 16px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.btns button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 16px/1 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.btns button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 16px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .btns button.main{background:#111;color:#fff}
 .btns [hidden]{display:none!important}
 .status{font-size:13px;color:#666;margin-top:10px;min-height:1.2em;text-transform:uppercase;letter-spacing:.04em}
@@ -314,7 +314,7 @@ b.addEventListener('click',async()=>{
 <style id="gloss-css">
 .gl{border-bottom:1.5px dotted currentColor;cursor:help;-webkit-tap-highlight-color:transparent}
 .gl:focus-visible{outline:2px solid #9bb7ff;outline-offset:2px}
-#gltip{position:fixed;z-index:100;max-width:300px;background:#111;color:#fff;font:500 13px/1.45 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.01em;text-transform:none;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
+#gltip{position:fixed;z-index:100;max-width:300px;background:#111;color:#fff;font:500 13px/1.45 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;text-transform:none;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
 #gltip.on{opacity:1}
 #gltip b{display:block;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-bottom:3px}
 @media print{.gl{border:0}#gltip{display:none}}

@@ -6,20 +6,20 @@
 <title>1975</title>
 <meta name="claude:search" content="Today: this week at a glance with the fiscal week, and the tasks due today.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Roboto:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
 <style>
 :root{--ink:#111;--mute:#888;--bg:#f2f2f2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Futura,Jost,"Century Gothic",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 .topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
 .topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
-.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a{font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
 .topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
 .topnav a:hover{color:#111}
 .topnav a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .topnav details{position:relative}
-.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
 .topnav summary::-webkit-details-marker{display:none}
 .topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
 .topnav summary:hover,.topnav details[open] summary{color:#111}
@@ -33,7 +33,7 @@ main>*{max-width:820px}
 h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .days{margin:12px 0 16px}
-.days button{min-height:58px;padding:6px 0;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 10px/1 Futura,Jost,sans-serif;letter-spacing:.08em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.days button{min-height:58px;padding:6px 0;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 10px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .days button b{font-size:20px;letter-spacing:0}
 .days button.today{background:#111;color:#fff}
 .days button[aria-selected="true"]:not(.today){box-shadow:inset 0 0 0 2px #111;background:#e9e9e9}
@@ -43,7 +43,7 @@ h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 .date.hol .hl1{display:block}
 .date.dq{margin-top:2px}
 .date.hol .hq[hidden]{display:none}
-.date.hol .hq{display:block;margin:6px 0 2px;color:#111;font:500 italic 14px/1.4 Futura,Jost,"Century Gothic",sans-serif;text-transform:none;letter-spacing:.01em}
+.date.hol .hq{display:block;margin:6px 0 2px;color:#111;font:500 italic 14px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:none;letter-spacing:.01em}
 .fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 .fx-stripe{position:fixed;left:0;right:0;top:0;height:8px;z-index:50;pointer-events:none;background:linear-gradient(#c8102e 0 33%,#fff 33% 66%,#1f3a93 66%)}
 @media print{.fx,.fx-stripe{display:none!important}}
@@ -55,8 +55,8 @@ li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-ite
 li:first-child{border-top:0}
 li input{width:20px;height:20px;margin:1px 0 0;accent-color:#111;cursor:pointer}
 li .t{font-weight:500}
-li .t a{display:inline-block;margin-top:3px;font:700 12px/1.3 Futura,Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#111}
-li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
+li .t a{display:inline-block;margin-top:3px;font:700 12px/1.3 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#111}
+li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
 li .due{font:700 13px Roboto,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;text-transform:uppercase}
 li.done .t{color:var(--mute);text-decoration:line-through}
 main:not(.showdone) #list li.done{display:none}
@@ -64,20 +64,20 @@ main:not(.showdone) #list li.done{display:none}
 main:not(.showdone) #list.alldone-list{display:none}
 .alldone[hidden]{display:none}
 .roles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0 12px}
-.roles button{min-height:40px;padding:0;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.06em;cursor:pointer}
+.roles button{min-height:40px;padding:0;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 12px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
 .roles button[aria-pressed="true"]{background:#111;color:#fff}
 .roles button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 #list li.role-off{display:none!important}
 @media print{.roles{display:none}#list li.role-off{display:none!important}}
 .btns button[aria-pressed="true"]{background:#111;color:#fff}
-.alldone{font:700 15px/1.3 Futura,Jost,sans-serif;letter-spacing:.08em;text-align:center;padding:26px 0 10px}
+.alldone{font:700 15px/1.3 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-align:center;padding:26px 0 10px}
 @media print{main:not(.showdone) #list li.done{display:flex}}
 li.done .due{color:var(--mute)}
 li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
-.links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;text-decoration:none;font:700 13px/1.2 Futura,Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
-.btns button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 16px/1 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 10px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;text-decoration:none;font:700 13px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.btns button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 16px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .btns button.main{background:#111;color:#fff}
 @media(max-width:480px){.days{gap:4px}.days button{font-size:9px}.days button b{font-size:18px}li{gap:10px;padding:12px}}
 @media print{.topnav,.days,.btns,.links{display:none!important}body{background:#fff}ul{border:0}li{padding:7px 0}}
@@ -86,7 +86,7 @@ li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
 <style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
-<style id="week-css">#week{position:fixed;inset:0;z-index:50;background:#e9e9e9;overflow:auto;padding:16px 14px 40px}#week[hidden]{display:none}#week .wk-in{max-width:852px;margin:0 auto}#week .wk-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}#week button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 13px/1 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}#week button.main{background:#111;color:#fff}#week h2{font:700 18px/1.2 Futura,Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 6px;border-bottom:2px solid #111;padding-bottom:4px}#week table{width:100%;border-collapse:collapse;background:#fff;font:700 13px/1.3 Futura,Jost,sans-serif}#week td{border-bottom:1px solid #ccc;padding:6px 8px;vertical-align:top}#week td.tm{white-space:nowrap;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;width:1%}#week td.wh{white-space:nowrap;text-transform:uppercase;font-size:11px;letter-spacing:.06em;width:1%}
+<style id="week-css">#week{position:fixed;inset:0;z-index:50;background:#e9e9e9;overflow:auto;padding:16px 14px 40px}#week[hidden]{display:none}#week .wk-in{max-width:852px;margin:0 auto}#week .wk-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}#week button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 13px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}#week button.main{background:#111;color:#fff}#week h2{font:700 18px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 6px;border-bottom:2px solid #111;padding-bottom:4px}#week table{width:100%;border-collapse:collapse;background:#fff;font:700 13px/1.3 Roboto,"Helvetica Neue",Arial,sans-serif}#week td{border-bottom:1px solid #ccc;padding:6px 8px;vertical-align:top}#week td.tm{white-space:nowrap;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;width:1%}#week td.wh{white-space:nowrap;text-transform:uppercase;font-size:11px;letter-spacing:.06em;width:1%}
 @media print{body.wk-print>*:not(#week){display:none!important}#week{position:static;background:#fff;padding:0}#week .wk-btns{display:none}#week h2{break-after:avoid}#week tr{break-inside:avoid}}</style>
 </head>
 <body>
@@ -473,7 +473,7 @@ else if(fx){
 <style id="gloss-css">
 .gl{border-bottom:1.5px dotted currentColor;cursor:help;-webkit-tap-highlight-color:transparent}
 .gl:focus-visible{outline:2px solid #9bb7ff;outline-offset:2px}
-#gltip{position:fixed;z-index:100;max-width:300px;background:#111;color:#fff;font:500 13px/1.45 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.01em;text-transform:none;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
+#gltip{position:fixed;z-index:100;max-width:300px;background:#111;color:#fff;font:500 13px/1.45 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;text-transform:none;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
 #gltip.on{opacity:1}
 #gltip b{display:block;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-bottom:3px}
 @media print{.gl{border:0}#gltip{display:none}}

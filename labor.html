@@ -6,19 +6,19 @@
 <title>Labor</title>
 <meta name="claude:search" content="Labor calculator: sales and wages WTD without Rx, labor %, basis points over or under, hours to cut.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Roboto:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
 <style>
 :root{--ink:#111;--bg:#f2f2f2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Roboto,"Helvetica Neue",Arial,sans-serif}
 .topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
 .topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
-.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a{font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
 .topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
 .topnav a:hover{color:#111}
 .topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .topnav details{position:relative}
-.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
 .topnav summary::-webkit-details-marker{display:none}
 .topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
 .topnav summary:hover,.topnav details[open] summary{color:#111}
@@ -40,24 +40,24 @@ dd .ex{display:block;margin-top:4px;font-size:14px;color:#777}
 main>*{max-width:none}
 .now{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;margin:4px 0 14px;text-transform:uppercase}
 .nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;max-width:520px;margin-bottom:12px}
-.nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Futura,Jost,sans-serif;cursor:pointer}
+.nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer}
 .nav button:disabled{opacity:.25;cursor:default}
 .nav button:focus-visible,.tod:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .nav h2{margin:0;text-align:center;font-size:26px;letter-spacing:.06em;color:#c8102e;line-height:1.1}
 .nav h2 small{display:block;font:700 12px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;color:#111}
-.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
+.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
 .mo{background:#fff;border:1.5px solid #111;border-radius:8px;overflow:hidden;max-width:520px}
 .mo h3{display:none;margin:0;padding:8px 10px;font-size:13px;letter-spacing:.08em;border-bottom:1.5px solid #111;text-align:center}
 .mo table{width:100%;border-collapse:collapse;table-layout:fixed}
-.mo th{font:700 10px/1 Futura,Jost,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
+.mo th{font:700 10px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
 .mo td{text-align:center;padding:4px 0;border:1px solid #ddd;vertical-align:top;height:58px}
 .mo td:empty,.mo td.blank{background:#fff}
 .mo td.we{background:#ececec}
 .mo td.sun .n{color:#c8102e}
-.mo td .hn{display:block;font:700 7.5px/1.1 Futura,Jost,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
+.mo td .hn{display:block;font:700 7.5px/1.1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
 .mo tr td:first-child{border-left:0}
 .mo tr:last-child td{border-bottom:0}
-.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Futura,Jost,sans-serif}
+.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
 .mo td.hol .n{color:#c8102e}
 .mo td.pc .n{border:2px solid #c8102e;border-radius:50%}
 .mo td.qc .n{border:2px solid #c8102e;border-radius:4px}
@@ -66,9 +66,9 @@ main>*{max-width:none}
 .mo td.wk{font:700 13px/1 Roboto,"Helvetica Neue",Arial,sans-serif;background:#111;color:#fff;vertical-align:middle;border-color:#111;width:13%}
 .mo th.wk{font-size:9px;width:13%}
 .mo tr.cur td:not(.wk){box-shadow:inset 0 3px 0 #111}
-.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .hl b{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;display:inline-block;min-width:34px;color:#c8102e}
-.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Futura,Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 .key span{display:inline-flex;align-items:center;gap:8px}
 .key i{display:inline-block;width:16px;height:16px;border:2px solid #c8102e}
 .key i.c{border-radius:50%}.key i.s{border-radius:3px}
@@ -102,15 +102,15 @@ main>*{max-width:none}
 <style>
 :root{--ink:#111;--bg:#f2f2f2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Futura,Jost,"Century Gothic",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Roboto,"Helvetica Neue",Arial,sans-serif}
 .topnav{display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:18px 16px 0}
 .topnav .in{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;border-bottom:2px solid #111;padding-bottom:10px}
-.topnav a{font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
+.topnav a{font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;color:#999;text-decoration:none;padding:6px 0}
 .topnav a[aria-current="page"]{color:#111;box-shadow:inset 0 -3px 0 #111}
 .topnav a:hover{color:#111}
 .topnav a:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .topnav details{position:relative}
-.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Futura,Jost,"Century Gothic",sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
+.topnav summary{list-style:none;cursor:pointer;font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;color:#999;padding:6px 0}
 .topnav summary::-webkit-details-marker{display:none}
 .topnav summary::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
 .topnav summary:hover,.topnav details[open] summary{color:#111}
@@ -132,24 +132,24 @@ dd .ex{display:block;margin-top:4px;font-size:14px;color:#777}
 main>*{max-width:none}
 .now{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;margin:4px 0 14px;text-transform:uppercase}
 .nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;max-width:520px;margin-bottom:12px}
-.nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Futura,Jost,sans-serif;cursor:pointer}
+.nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer}
 .nav button:disabled{opacity:.25;cursor:default}
 .nav button:focus-visible,.tod:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .nav h2{margin:0;text-align:center;font-size:26px;letter-spacing:.06em;color:#c8102e;line-height:1.1}
 .nav h2 small{display:block;font:700 12px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;color:#111}
-.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Futura,Jost,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
+.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
 .mo{background:#fff;border:1.5px solid #111;border-radius:8px;overflow:hidden;max-width:520px}
 .mo h3{display:none;margin:0;padding:8px 10px;font-size:13px;letter-spacing:.08em;border-bottom:1.5px solid #111;text-align:center}
 .mo table{width:100%;border-collapse:collapse;table-layout:fixed}
-.mo th{font:700 10px/1 Futura,Jost,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
+.mo th{font:700 10px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
 .mo td{text-align:center;padding:4px 0;border:1px solid #ddd;vertical-align:top;height:58px}
 .mo td:empty,.mo td.blank{background:#fff}
 .mo td.we{background:#ececec}
 .mo td.sun .n{color:#c8102e}
-.mo td .hn{display:block;font:700 7.5px/1.1 Futura,Jost,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
+.mo td .hn{display:block;font:700 7.5px/1.1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
 .mo tr td:first-child{border-left:0}
 .mo tr:last-child td{border-bottom:0}
-.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Futura,Jost,sans-serif}
+.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
 .mo td.hol .n{color:#c8102e}
 .mo td.pc .n{border:2px solid #c8102e;border-radius:50%}
 .mo td.qc .n{border:2px solid #c8102e;border-radius:4px}
@@ -158,9 +158,9 @@ main>*{max-width:none}
 .mo td.wk{font:700 13px/1 Roboto,"Helvetica Neue",Arial,sans-serif;background:#111;color:#fff;vertical-align:middle;border-color:#111;width:13%}
 .mo th.wk{font-size:9px;width:13%}
 .mo tr.cur td:not(.wk){box-shadow:inset 0 3px 0 #111}
-.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Futura,Jost,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .hl b{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;display:inline-block;min-width:34px;color:#c8102e}
-.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Futura,Jost,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase}
 .key span{display:inline-flex;align-items:center;gap:8px}
 .key i{display:inline-block;width:16px;height:16px;border:2px solid #c8102e}
 .key i.c{border-radius:50%}.key i.s{border-radius:3px}
@@ -195,15 +195,15 @@ main>*{max-width:none}
 <style>
 .f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .f input{width:100%;font:700 18px Roboto,"Helvetica Neue",Arial,sans-serif;padding:14px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;text-align:center}
-.f input::placeholder{font-family:Futura,Jost,sans-serif;letter-spacing:.08em;color:#888}
+.f input::placeholder{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;color:#888}
 .f input:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .res{margin-top:16px;background:#111;color:#fff;border-radius:8px;padding:22px;text-align:center}
 .res[hidden]{display:none}
 .res.bad{background:#c8102e}
 .res .big{font:700 56px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
-.res .line{font:700 15px/1.3 Futura,Jost,sans-serif;letter-spacing:.08em;margin-top:10px;text-transform:uppercase}
+.res .line{font:700 15px/1.3 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;margin-top:10px;text-transform:uppercase}
 .btns{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
-.btns button{min-height:48px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 14px/1 Futura,Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.btns button{min-height:48px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
@@ -226,16 +226,16 @@ main>*{max-width:none}
   <div class="btns two"><a class="main" href="https://myschedule.safeway.com/WFM/AuthN/SwyLogin.aspx?ReturnUrl=%2fWFM" target="_blank" rel="noopener">EMPOWER</a><button type="button" id="reset">RESET</button></div>
 </main>
 <style>
-.fl{display:block}.fl span{display:block;font:700 11px/1 Futura,Jost,sans-serif;letter-spacing:.1em;margin:0 0 5px 2px}
+.fl{display:block}.fl span{display:block;font:700 11px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;margin:0 0 5px 2px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
-.tabs button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 13px/1 Futura,Jost,sans-serif;letter-spacing:.08em;cursor:pointer}
+.tabs button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 13px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
 .tabs button.on{background:#111;color:#fff}
 .btns.two{grid-template-columns:1fr 1fr}
-.btns a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 14px/1 Futura,Jost,sans-serif;letter-spacing:.08em;text-decoration:none}
+.btns a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-decoration:none}
 .btns a.main{background:#111;color:#fff}
 .more{list-style:none;margin:10px 0 0;padding:0}
 .more:empty{display:none}
-.more li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid #ccc;font:700 13px/1.3 Futura,Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.more li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid #ccc;font:700 13px/1.3 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .more li b{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:700;text-transform:none;text-align:right}
 </style>
 <script>
