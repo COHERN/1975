@@ -54,7 +54,7 @@ main>*{max-width:none}
 .mo td:empty,.mo td.blank{background:#fff}
 .mo td.we{background:#ececec}
 .mo td.sun .n{color:#c8102e}
-.mo td .hn{display:block;font:700 7.5px/1.1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
+.mo td .hn{display:block;font:700 6.8px/1.15 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:#555;padding:0 2px;text-transform:uppercase}
 .mo tr td:first-child{border-left:0}
 .mo tr:last-child td{border-bottom:0}
 .mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -142,11 +142,13 @@ const t0=new Date(),today=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
 function infoY(y,d){const st=pd(FY[y]);const days=Math.round((d-st)/864e5);if(days<0||days>=364)return null;const wk=Math.floor(days/7)+1,p=Math.ceil(wk/4);return {y,wk,p,promo:((wk+7)%52)+1,pc:d.getDay()===6&&wk%4===0,qc:d.getDay()===6&&wk%4===0&&[4,7,10,13].includes(p)};}
 const info=d=>{for(const y in FY){const i=infoY(+y,d);if(i)return i;}return null;};
 const HOLS={};Object.values(HOL).flat().forEach(([d,n])=>HOLS[d]=n);
+/* store events: show the name, but the date isn't a holiday */
+const EV={'2026-12-24':'Christmas Eve','2026-12-31':'New Years Eve','2027-02-14':'Valentines|Super Bowl','2027-02-15':'Presidents','2027-03-17':'St. Patricks','2027-03-28':'Easter','2027-05-05':'Cinco de Mayo','2027-05-09':'Mothers Day','2027-06-20':'Fathers Day','2027-10-31':'Halloween','2027-11-26':'Black Friday','2027-12-24':'Christmas Eve','2028-02-14':'Valentines'};
 const first=pd(FY[2026]),lastDay=new Date(pd(FY[2027]));lastDay.setDate(lastDay.getDate()+363);
 const minM=new Date(first.getFullYear(),first.getMonth(),1),maxM=new Date(lastDay.getFullYear(),lastDay.getMonth(),1);
 const nowM=new Date(today.getFullYear(),today.getMonth(),1);
 let view=nowM<minM?minM:nowM>maxM?maxM:nowM;
-function periods(m){const last=new Date(m.getFullYear(),m.getMonth()+1,0),ps=[];for(let d=new Date(m);d<=last;d.setDate(d.getDate()+1)){const i=info(d);if(i&&!ps.includes(i.p))ps.push(i.p);}return ps;}
+function periods(m){const last=new Date(m.getFullYear(),m.getMonth()+1,0),n={};for(let d=new Date(m);d<=last;d.setDate(d.getDate()+1)){const i=info(d);if(i)n[i.p]=(n[i.p]||0)+1;}const k=Object.keys(n);if(!k.length)return [];return [k.sort((a,b)=>n[b]-n[a])[0]];}
 function month(m){
   const last=new Date(m.getFullYear(),m.getMonth()+1,0);let rows='';
   for(let w=new Date(m.getFullYear(),m.getMonth(),1-m.getDay());w<=last;w.setDate(w.getDate()+7)){
@@ -154,7 +156,7 @@ function month(m){
     for(let k=0;k<7;k++){const d=new Date(w.getFullYear(),w.getMonth(),w.getDate()+k);const i=info(d);if(i&&!wi)wi=i;if(+d===+today)isCur=true;
       if(d.getMonth()!==m.getMonth()){cells+='<td></td>';continue;}
       const h=HOLS[key(d)];const dw=d.getDay();const c=[dw===0||dw===6?'we':'',dw===0?'sun':'',h?'hol':'',i&&i.qc?'qc':i&&i.pc?'pc':'',+d===+today?'today':''].filter(Boolean).join(' ');
-      cells+=`<td class="${c}"><span class="n">${d.getDate()}</span>${h?`<span class="hn">${h.replace(/ Day$/,'')}</span>`:''}</td>`;}
+      cells+=`<td class="${c}"><span class="n">${d.getDate()}</span>${h?`<span class="hn">${h==='Martin Luther King Jr Day'?'MLK Day':h.replace(/ Day$/,'')}</span>`:''}${EV[key(d)]?EV[key(d)].split('|').map(x=>`<span class="hn">${x}</span>`).join(''):''}</td>`;}
     rows+=`<tr${isCur?' class="cur"':''}>${cells}<td class="wk">${wi?wi.wk:''}</td></tr>`;
   }
   const ps=periods(m);
