@@ -263,7 +263,7 @@ function commas(el){const raw=el.value.replace(/[^0-9.]/g,''),[i,d]=raw.split('.
 document.querySelectorAll('input.money').forEach(el=>{commas(el);el.addEventListener('input',()=>{commas(el);all();});});
 try{const v=JSON.parse(localStorage.getItem('labor.v1')||'null');if(v)K.forEach((k,i)=>$(k).value=v[i]||'');}catch(e){}
 K.forEach(k=>$(k).addEventListener('input',all));
-$('reset').addEventListener('click',()=>{['sales','wages'].forEach(k=>$(k).value='');all();});
+$('reset').addEventListener('click',()=>{K.forEach(k=>$(k).value='');all();$('sales').focus();});
 calc();
 }
 </script>

@@ -101,7 +101,7 @@ li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
   <p class="alldone" id="alldone" hidden>ALL DONE</p>
   <div class="btns"><button type="button" id="showDone" aria-pressed="false">Done</button><button type="button" id="clear">Reset</button></div>
 </main>
-<div id="week" hidden><div class="wk-in"><div class="wk-btns"><button type="button" class="main" id="wkClose">CLOSE</button><button type="button" id="wkPrint">PRINT</button></div><div id="wkBody"></div></div></div>
+<div id="week" hidden><div class="wk-in"><div class="wk-btns"><button type="button" class="main" id="wkClose">CLOSE</button><button type="button" id="wkPrint">SHARE</button></div><div id="wkBody"></div></div></div>
 
 <script>
 {
@@ -327,7 +327,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date(
 function build(){$('wkBody').innerHTML=[0,1,2,3,4,5,6].map(d=>'<h2>'+FULL[d]+'</h2><table>'+DAYS[d].map(([t,due,file,who])=>{const [a0,a1]=(who||'').split(' + '),w=(cover(a0,d,t,due)||'')+(a1?' + '+(cover(a1,d,t,due)||a1):'');return '<tr><td class="tm">'+esc(due||'')+'</td><td>'+esc(t)+'</td><td class="wh">'+esc(w)+'</td></tr>';}).join('')+'</table>').join('');}
 $('fiscal').addEventListener('click',()=>{n++;clearTimeout(tm);tm=setTimeout(()=>n=0,3000);if(n>=10){n=0;build();$('week').hidden=false;document.body.style.overflow='hidden';}});
 $('wkClose').addEventListener('click',()=>{$('week').hidden=true;document.body.style.overflow='';});
-$('wkPrint').addEventListener('click',()=>{document.body.classList.add('wk-print');window.print();setTimeout(()=>document.body.classList.remove('wk-print'),500);});})();
+$('wkPrint').addEventListener('click',()=>{const w=SharePDF.when(),p=SharePDF('Week',[w.day,(fiscal(new Date())||{}).label||'']);
+  [0,1,2,3,4,5,6].forEach(d=>{p.h(FULL[d]);DAYS[d].forEach(([t,due,file,who])=>{const [a0,a1]=(who||'').split(' + ');const o=(cover(a0,d,t,due)||'')+(a1?' + '+(cover(a1,d,t,due)||a1):'');p.item(t,{lead:due||'',right:o});});});
+  p.share('Week-'+w.file+'.pdf','Week tasks · '+w.day);});})();
 
 }
 
@@ -520,6 +522,45 @@ addEventListener('scroll',hide,{passive:true});
 scan();
 new MutationObserver(()=>{if(!busy){hide();scan();}}).observe(root(),{childList:true,subtree:true});
 })();
+</script>
+<script id="sharepdf">
+// small text-only PDF maker for the Share buttons (Helvetica Bold, letter size)
+window.SharePDF=function(title,rightLines){
+  const W=612,H=792,M=36,CW=W-2*M,ctx=document.createElement('canvas').getContext('2d');
+  const tw=(t,sz)=>{ctx.font='bold '+sz+'px Helvetica, Arial, sans-serif';return ctx.measureText(t).width;};
+  const MAP={'\u2019':'\x92','\u2018':'\x91','\u201C':'\x93','\u201D':'\x94','\u2013':'\x96','\u2014':'\x97','\u2212':'-','\u00B7':'\xB7','\u2022':'\x95','\u00B0':'\xB0','\u00BD':'\xBD'};
+  const enc=t=>[...String(t)].map(c=>MAP[c]||(c.charCodeAt(0)<256?c:'?')).join('').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  const pages=[];let ops,y;
+  const text=(t,x,yy,sz,cs)=>ops.push(`BT /F1 ${sz} Tf ${cs?cs+' Tc ':''}${x.toFixed(2)} ${(H-yy).toFixed(2)} Td (${enc(t)}) Tj ${cs?'0 Tc ':''}ET`);
+  const rule=(yy,w)=>ops.push(`${w} w ${M} ${H-yy} m ${W-M} ${H-yy} l S`);
+  const wrap=(s,sz,w)=>{const out=[];let line='';for(const word of String(s).split(' ')){const t=line?line+' '+word:word;if(tw(t,sz)>w&&line){out.push(line);line=word;}else line=t;}if(line)out.push(line);return out.length?out:[''];};
+  function page(){ops=[];pages.push(ops);text(title,M,M+20,22,2);let ry=M+12;(rightLines||[]).forEach(r=>{text(r,W-M-tw(r,12),ry,12);ry+=15;});y=Math.max(M+30,ry-4);rule(y,1.2);y+=22;}
+  page();
+  const api={
+    h(t){if(y+40>H-M)page();y+=6;text(t,M,y,14,1);y+=6;rule(y,0.6);y+=16;},
+    item(t,o={}){const lead=o.lead||'',lw=o.lead!=null?66:0,box=!!o.box,x=M+(box?18:0)+lw,rt=o.right||'',rw=rt?tw(rt,10)+10:0,w=CW-(x-M)-rw,sz=o.size||12;
+      const ls=wrap(t,sz,w),fl=o.sub?wrap(o.sub,10,w):[];const need=ls.length*16+fl.length*13+4;if(y+need>H-M)page();
+      if(box)ops.push(`0.8 w ${M} ${(H-y).toFixed(2)} 9 9 re S`);
+      if(lead)text(lead,M+(box?18:0),y,10);if(rt)text(rt,W-M-tw(rt,10),y,10);
+      ls.forEach(l=>{text(l,x,y,sz);y+=16;});fl.forEach(l=>{text(l,x,y-2,10);y+=13;});y+=4;},
+    note(t){api.item(t,{size:11});},
+    lines(){if(y+120>H-M)page();y+=10;text('NOTES',M,y,12,1);y+=24;let n=0;while(y<=H-M&&n<30){ops.push(`0.5 w ${M} ${(H-y).toFixed(2)} m ${W-M} ${(H-y).toFixed(2)} l S`);y+=24;n++;}},
+    blob(){
+      const objs=[],add=s=>{objs.push(s);return objs.length;},bin=s=>{const u=new Uint8Array(s.length);for(let k=0;k<s.length;k++)u[k]=s.charCodeAt(k)&255;return u;};
+      const cat=add(null),pid=add(null),font=add(bin('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'));const kids=[];
+      pages.forEach(p=>{const sb=bin(p.join('\n')),head=bin(`<< /Length ${sb.length} >>\nstream\n`),tail=bin('\nendstream'),all=new Uint8Array(head.length+sb.length+tail.length);all.set(head);all.set(sb,head.length);all.set(tail,head.length+sb.length);const c=add(all);kids.push(add(bin(`<< /Type /Page /Parent ${pid} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${font} 0 R >> >> /Contents ${c} 0 R >>`)));});
+      objs[cat-1]=bin(`<< /Type /Catalog /Pages ${pid} 0 R >>`);objs[pid-1]=bin(`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`);
+      const parts=[bin('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n')];let off=parts[0].length;const xr=[];
+      objs.forEach((o,i)=>{xr.push(off);const h=bin(`${i+1} 0 obj\n`),f=bin('\nendobj\n');parts.push(h,o,f);off+=h.length+o.length+f.length;});
+      parts.push(bin(['xref',`0 ${objs.length+1}`,'0000000000 65535 f '].concat(xr.map(n=>String(n).padStart(10,'0')+' 00000 n ')).join('\n')+`\ntrailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${off}\n%%EOF`));
+      return new Blob(parts,{type:'application/pdf'});},
+    async share(name,subject){const file=new File([api.blob()],name,{type:'application/pdf'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:subject,text:subject});}catch(e){}}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}}
+  };
+  return api;
+};
+window.SharePDF.when=()=>{const d=new Date();return {day:d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate(),time:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),file:(d.getMonth()+1)+'-'+d.getDate()};};
 </script>
 </body>
 </html>

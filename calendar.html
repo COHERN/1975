@@ -74,6 +74,7 @@ main>*{max-width:none}
 .key i.c{border-radius:50%}.key i.s{border-radius:3px}
 #all{display:none}
 .tod[hidden]{display:none}
+.pnotes{display:none}
 </style>
 <style id="center">@media screen{.topnav,main{max-width:552px!important}}</style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
@@ -83,7 +84,7 @@ main>*{max-width:none}
 .cbtn button{width:100%;min-height:48px;border:1.5px solid #111;border-radius:8px;background:#111;color:#fff;font:700 14px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .cbtn button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 @media print{
-  @page{size:letter landscape;margin:.4in}
+  @page{size:letter portrait;margin:.5in}
   html,body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .topnav,h1,.now,.tod,.cbtn,#all,.nav button,.gl-x{display:none!important}
   main{max-width:none!important;padding:0!important}
@@ -93,8 +94,16 @@ main>*{max-width:none}
   #one{display:block!important}
   #one .mo{max-width:none!important;border-width:2px}
   #one .mo th{font-size:12px!important;padding:8px 0!important}
-  #one .mo td{height:88px!important}
-  #one .mo td .n{width:44px!important;height:44px!important;font-size:28px!important}
+  #one .mo td{height:calc(5.6in / var(--rows,5))!important}
+  #one .mo td.today .n{background:none!important;color:inherit!important}
+  #one .mo tr.cur td{box-shadow:none!important}
+  #one .mo td.we{background:#f2f2f2!important}
+  #one,#one .mo,#one table{break-inside:avoid;page-break-inside:avoid}
+  .hl{display:none!important}
+  .pnotes{display:block!important;margin-top:12px}
+  .pnotes b{display:block;font:700 12px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;margin-bottom:4px}
+  .pnotes i{display:block;height:.32in;border-bottom:1px solid #999}
+  #one .mo td .n{width:40px!important;height:40px!important;font-size:24px!important}
   #one .mo td .hn{display:block!important;font-size:10px!important}
   #one .mo td.wk{font-size:18px!important}
   .key{font-size:11px!important;margin-top:10px!important}
@@ -111,6 +120,7 @@ main>*{max-width:none}
   <div id="one"></div>
   <div id="all"></div>
   <div class="key"><span><i class="c"></i>Period close</span><span><i class="s"></i>Quarter close</span></div>
+  <div class="pnotes" aria-hidden="true"><b>NOTES</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="cbtn"><button type="button" id="print">Print</button></div>
 </main>
 <script>
@@ -152,6 +162,7 @@ function render(){
   const ps=periods(view);
   $('title').innerHTML=`${MON[view.getMonth()]}<small>${view.getFullYear()} · ${ps.map(p=>'P'+p).join(' · ')}</small>`;
   $('one').innerHTML=month(view);
+  {const t=document.querySelector('#one table');if(t)t.style.setProperty('--rows',t.tBodies[0]?t.tBodies[0].rows.length:t.rows.length-1);}
   $('prev').disabled=+view<=+minM;$('next').disabled=+view>=+maxM;
   $('tod').hidden=+view===+nowM;
   // print: the fiscal year of the month on screen
