@@ -48,6 +48,9 @@ h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 .fx-stripe{position:fixed;left:0;right:0;top:0;height:8px;z-index:50;pointer-events:none;background:linear-gradient(#c8102e 0 33%,#fff 33% 66%,#1f3a93 66%)}
 @media print{.fx,.fx-stripe{display:none!important}}
 .date.hol{color:#c8102e;font-size:13px;margin:0 0 6px}
+.date.wx{font-size:13px;margin:0 0 6px}
+.date.wxa{font-size:13px;margin:0 0 6px;color:#c8102e}
+.date.wxa span{display:block}
 .date.hol[hidden]{display:none}
 .date.fiscal{margin:0 0 6px;font-size:13px}
 ul{list-style:none;margin:0;padding:0;background:#fff;border:1.5px solid #222;border-radius:8px}
@@ -95,6 +98,8 @@ li .due.late{background:#c8102e;color:#fff;padding:2px 6px;border-radius:4px}
   <h1 id="date">TODAY</h1>
   <p class="date fiscal" id="fiscal"></p>
   <p class="date hol" id="hol" hidden></p>
+  <p class="date wx" id="wx" hidden></p>
+  <p class="date wxa" id="wxa" hidden></p>
   <div style="height:10px"></div>
   <div class="roles" id="roles" role="group" aria-label="Show tasks for"></div>
   <ul id="list"></ul>
@@ -487,7 +492,7 @@ const G={"d": {"Gross": "The money the store keeps after paying for the product.
 const keys=Object.keys(G.a).sort((x,y)=>y.length-x.length);
 const re=new RegExp('(?<![\\w.])('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\w])','gi');
 const low={};keys.forEach(k=>{(low[k.toLowerCase()]=low[k.toLowerCase()]||[]).push(k)});
-const SKIP='A,BUTTON,INPUT,TEXTAREA,SELECT,NAV,SCRIPT,STYLE,H1,SVG,.gl,.who,.due,.topnav,.btns,.sev,#gltip,.nav,.tools,.cats';
+const SKIP='A,BUTTON,INPUT,TEXTAREA,SELECT,NAV,SCRIPT,STYLE,H1,SVG,.gl,.who,.due,.topnav,.btns,.sev,#gltip,.nav,.tools,.cats,#wx,#wxa';
 const root=()=>document.querySelector('main')||document.body;
 function hit(m){const c=low[m.toLowerCase()];if(!c)return null;for(const k of c){const [t,cs]=G.a[k];if(!cs||k===m)return t;}return null;}
 let busy=false;
@@ -561,6 +566,29 @@ window.SharePDF=function(title,rightLines){
   return api;
 };
 window.SharePDF.when=()=>{const d=new Date();return {day:d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate(),time:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),file:(d.getMonth()+1)+'-'+d.getDate()};};
+</script>
+
+<script id="weather">
+// weather for Colorado Springs from Open-Meteo (free, no key). Saved for 1 hour so it shows with no signal.
+(function(){
+const K='wx.v1',URL='https://api.open-meteo.com/v1/forecast?latitude=38.83&longitude=-104.82&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FDenver&forecast_days=4';
+const WORD=c=>c===0?'Clear':c<=2?'Partly cloudy':c===3?'Cloudy':c<=48?'Fog':c<=57?'Drizzle':c<=67?'Rain':c<=77?'Snow':c<=82?'Showers':c<=86?'Snow':'Storms';
+const snowy=c=>(c>=71&&c<=77)||c===85||c===86,icy=c=>c===56||c===57||c===66||c===67;
+const DAY=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+function show(j){
+  if(!j||!j.current||!j.daily)return;
+  const c=j.current,d=j.daily,el=document.getElementById('wx'),al=document.getElementById('wxa');
+  el.textContent=Math.round(c.temperature_2m)+'°F · '+WORD(c.weather_code).toUpperCase()+' · HIGH '+Math.round(d.temperature_2m_max[0])+' / LOW '+Math.round(d.temperature_2m_min[0]);el.hidden=false;
+  const A=[];
+  if(snowy(d.weather_code[0])||icy(d.weather_code[0])||d.snowfall_sum[0]>0||(d.temperature_2m_min[0]<=32&&icy(c.weather_code)))A.push('SNOW OR ICE TODAY. SALT THE LOT AND ENTRANCES');
+  if(d.temperature_2m_max[0]>=90)A.push('HOT TODAY. WATER AND ICE UP FRONT');
+  for(let i=1;i<4;i++){if(d.snowfall_sum[i]>=2||d.weather_code[i]>=95){const dt=new Date(d.time[i]+'T12:00');A.push((d.snowfall_sum[i]>=2?'SNOW':'STORMS')+' COMING '+DAY[dt.getDay()]+'. CUSTOMERS WILL STOCK UP');break;}}
+  al.innerHTML=A.map(x=>'<span>'+x+'</span>').join('');al.hidden=!A.length;
+}
+let saved=null;try{saved=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
+if(saved&&saved.j)show(saved.j);
+if(!saved||Date.now()-saved.t>36e5){fetch(URL).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;try{localStorage.setItem(K,JSON.stringify({t:Date.now(),j}));}catch(e){}show(j);}).catch(()=>{});}
+})();
 </script>
 </body>
 </html>
