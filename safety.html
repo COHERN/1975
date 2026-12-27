@@ -252,7 +252,7 @@ function FIX(q,d,x){
   case 801:return 'Post the consumer advisory at the case.';
   case 9000:return /DUG/.test(x)?'Bag raw proteins on their own, and chemicals on their own.':/sign/.test(x)?'Post the Food Allergy Notice and a hand wash sign at every hand sink.':/tools/.test(x)?'Broom, deck brush, drain brush and squeegee in every department, hung off the floor.':'';
   }return '';}
-const DRAINS={D:["By the hot case","Under the 3-comp sink","Left of the 3-comp sink","Right of the 3-comp sink","By the full-service case","Under sushi prep","By the freezers and coolers 1","By the freezers and coolers 2"]};
+const DRAINS={D:["By the hot case","Under the 3-comp sink","Left of the 3-comp sink","Right of the 3-comp sink","By the full-service case","Under sushi prep","By the freezers and coolers 1","By the freezers and coolers 2"],B:["Under the supply rack","Under the 3-comp sink","By the file cabinet","By the cooler and freezer 1","By the cooler and freezer 2"],M:["Under the 3-comp sink","Behind the seafood service counter","Under the 2-comp sink"],P:["Fresh cut: under the prep sink","Fresh cut: under the 3-comp sink","Fresh cut: in front of the cooler"]};
 const dk=n=>"drain:"+cur+":"+n;
 function drainLine(){const L=DRAINS[cur]||[];if(!L.length)return"";const s=checks(),miss=L.filter(n=>!s.has(dk(n)));return miss.length?"Drains checked "+(L.length-miss.length)+"/"+L.length+". Missed: "+miss.join(", "):"All "+L.length+" drains checked";}
 
