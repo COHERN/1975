@@ -294,6 +294,9 @@ function save(){
   savePhotos();
 }
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.depts)&&s.depts.length){S=s;S.depts.forEach(d=>{if(!Array.isArray(d.photos))d.photos=[];});if(!S.depts[S.cur])S.cur=0;return true}}catch(e){}return false}
+const CODE={deli:'D',bakery:'B',produce:'P','meat & seafood':'M',meat:'M',grocery:'G',dug:'E'};
+const itemOf=main=>main.replace(/\.$/,'').replace(/ \((H|M|L|Auto-fail)\)$/,'').trim();
+function findingPhotos(d){const c=d.code||CODE[(d.name||'').trim().toLowerCase()];if(!c)return Promise.resolve({});const day=iso(new Date());return IDB().then(db=>new Promise(ok=>{const out={},st=db.transaction('p').objectStore('p'),pre='fp:'+day+':'+c+'|',r=st.openCursor();r.onsuccess=e=>{const cu=e.target.result;if(!cu){ok(out);return;}if(typeof cu.key==='string'&&cu.key.startsWith(pre)&&cu.value&&cu.value.length)out[cu.key.slice(pre.length)]=cu.value;cu.continue();};r.onerror=()=>ok(out);})).catch(()=>({}));}
 function loadPhotos(){return IDB().then(db=>new Promise(ok=>{const r=db.transaction('p').objectStore('p').get(KEY);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null);})).catch(()=>null);}
 function shrink(file){
   return new Promise(res=>{
@@ -335,7 +338,7 @@ $('photos').addEventListener('change',async e=>{
 });
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C().photos.splice(+b.dataset.i,1);thumbs();render();});
 // ---- PDF of a department note, built on the phone (same layout as the printout) ----
-function notePDF(d){
+function notePDF(d,FP){FP=FP||{};const all=[];
   const W=612,H=792,M=36,CW=W-2*M;
   const ctx=document.createElement('canvas').getContext('2d');
   const tw=(t,sz)=>{ctx.font='bold '+sz+'px Helvetica, Arial, sans-serif';return ctx.measureText(t).width;};
@@ -365,10 +368,12 @@ function notePDF(d){
       const [main,fx]=splitFix(item);const ls=wrap(main,12,CW-20),fl=fx?wrap(fx,10,CW-20):[];
       if(y+ls.length*16+fl.length*13>H-M){y=page('');}
       box(M,y-9,9);ls.forEach(l=>{text(l,M+18,y,12);y+=16;});fl.forEach(l=>{text(l,M+18,y-2,10);y+=13;});y+=3;
+      const fp=fx?FP[itemOf(main)]:null;
+      if(fp&&fp.length){const gap=8,w=(CW-18-gap*3)/4,h=Math.round(w*0.75);for(let k=0;k<fp.length;k+=4){if(y+h>H-M)y=page('');fp.slice(k,k+4).forEach((src,c)=>{all.push(src);pages[pages.length-1].imgs.push({i:all.length-1,x:M+18+c*(w+gap),y:y-6,w,h});});y+=h+8;}}
     });
   });
   // photos: 4 across, 4 down per page
-  const ph=d.photos.slice();
+  const ph=d.photos.slice();const base=all.length;ph.forEach(p=>all.push(p));
   if(ph.length){
     const gap=10,cw=(CW-gap*3)/4;
     let i=0;
@@ -376,11 +381,11 @@ function notePDF(d){
       let top=page('PHOTOS');const pg=pages[pages.length-1],ch=Math.min(cw*1.34,Math.floor((H-M-top-gap*3)/4));
       for(let k=0;k<16&&i<ph.length;k++,i++){
         const c=k%4,r=Math.floor(k/4),x=M+c*(cw+gap),yy=top+r*(ch+gap);
-        pg.imgs.push({i,x,y:yy,w:cw,h:ch});
+        pg.imgs.push({i:base+i,x,y:yy,w:cw,h:ch});
       }
     }
   }
-  return {pages,ph,W,H};
+  return {pages,ph:all,W,H};
 }
 async function jpeg(src){
   const im=new Image();im.src=src;await im.decode();
@@ -391,7 +396,8 @@ async function jpeg(src){
   return {u,w:c.width,h:c.height};
 }
 async function buildPDF(d){
-  const {pages,ph,W,H}=notePDF(d);
+  const FP=await findingPhotos(d);
+  const {pages,ph,W,H}=notePDF(d,FP);
   const J=[];for(const src of ph)J.push(await jpeg(src));
   const objs=[];const add=s=>{objs.push(s);return objs.length;};
   const te=new TextEncoder(),bin=s=>{const u=new Uint8Array(s.length);for(let k=0;k<s.length;k++)u[k]=s.charCodeAt(k)&255;return u;};
@@ -418,7 +424,8 @@ $('emailOne').addEventListener('click',async()=>{
   const d=C(),btn=$('emailOne');
   const dd=labelFor(S.date).split(' '),dayName=dd[0].charAt(0)+dd[0].slice(1).toLowerCase();
   const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  const subject=nm(d)+' · '+dayName+' '+dd[1]+' · '+t;
+  const L=(d.notes||'').split('\n').filter(l=>/\. Fix: /.test(l)),hi=L.filter(l=>/ \((H|Auto-fail)\)\. Fix: /.test(l)).length;
+  const subject=nm(d)+' walk, '+dayName+' '+dd[1]+'.'+(d.score!=null?' Food safety '+d.score+', '+rating(d.score)+'.':'')+(L.length?' '+L.length+' finding'+(L.length>1?'s':'')+(hi?', '+hi+' high':'')+'. Fixes in the PDF.':'');
   btn.disabled=true;
   try{
     const blob=await buildPDF(d);
