@@ -221,7 +221,7 @@ function listSheet(d){
   const g=parse(d.notes);
   const fs=(d.fs||[]);
   const now=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'<small class="ts">'+esc(now)+'</small>'+(d.score!=null?'<b class="sc">Food safety '+d.score+'/100</b><b class="sc">'+rating(d.score)+'</b>':'')+'</span></div><div class="list">'+
+  s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'<small class="ts">'+esc(now)+'</small>'+(d.walk?'<b class="sc">Score '+d.walk.n+'/10</b><b class="sc">'+d.walk.r+'</b>':'')+(d.metrics||[]).map(x=>'<b class="sc">'+esc(x)+'</b>').join('')+(d.score!=null?'<b class="sc">Food safety '+d.score+'/100</b><b class="sc">'+rating(d.score)+'</b>':'')+'</span></div><div class="list">'+
     (fs.length?'<div class="fs"><div class="fsh">Food safety</div>'+fs.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>':'')+
     (g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>{const [m,f]=splitFix(t);return '<div class="t"><i></i><span>'+esc(m)+(f?'<small class="fx">'+esc(f)+'</small>':'')+'</span></div>';}).join('')+'</div>').join(''):'')+'</div>';
   return s;
@@ -294,8 +294,8 @@ function save(){
   savePhotos();
 }
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.depts)&&s.depts.length){S=s;S.depts.forEach(d=>{if(!Array.isArray(d.photos))d.photos=[];});if(!S.depts[S.cur])S.cur=0;return true}}catch(e){}return false}
-const CODE={deli:'D',bakery:'B',produce:'P','meat & seafood':'M',meat:'M',grocery:'G',dug:'E'};
-const itemOf=main=>main.replace(/\.$/,'').replace(/ \((H|M|L|Auto-fail)\)$/,'').trim();
+const CODE={deli:'D',bakery:'B',produce:'P','meat & seafood':'M',meat:'M',grocery:'G',dug:'E',store:'S',outside:'O','front end':'F',starbucks:'K',floral:'R',pharmacy:'X'};
+const itemOf=main=>main.replace(/^Missed: /,'').replace(/\.$/,'').replace(/ \((H|M|L|Auto-fail)\)$/,'').trim();
 function findingPhotos(d){const c=d.code||CODE[(d.name||'').trim().toLowerCase()];if(!c)return Promise.resolve({});const day=iso(new Date());return IDB().then(db=>new Promise(ok=>{const out={},st=db.transaction('p').objectStore('p'),pre='fp:'+day+':'+c+'|',r=st.openCursor();r.onsuccess=e=>{const cu=e.target.result;if(!cu){ok(out);return;}if(typeof cu.key==='string'&&cu.key.startsWith(pre)&&cu.value&&cu.value.length)out[cu.key.slice(pre.length)]=cu.value;cu.continue();};r.onerror=()=>ok(out);})).catch(()=>({}));}
 function loadPhotos(){return IDB().then(db=>new Promise(ok=>{const r=db.transaction('p').objectStore('p').get(KEY);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null);})).catch(()=>null);}
 function shrink(file){
@@ -350,7 +350,7 @@ function notePDF(d,FP){FP=FP||{};const all=[];
   const rule=(y,w)=>ops.push(`${w} w ${M} ${H-y} m ${W-M} ${H-y} l S`);
   const box=(x,y,s)=>ops.push(`0.8 w ${x} ${H-y-s} ${s} ${s} re S`);
   const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  const R=[nm(d),t];if(d.score!=null){R.push('Food safety '+d.score+'/100');R.push(rating(d.score));}
+  const R=[nm(d),t];if(d.walk){R.push('Score '+d.walk.n+'/10');R.push(d.walk.r);}(d.metrics||[]).forEach(x=>R.push(x));if(d.score!=null){R.push('Food safety '+d.score+'/100');R.push(rating(d.score));}
   function page(title){
     ops=[];pages.push({ops,imgs:[]});
     const day=todayLabel()+(title?' \u00B7 '+title:'');
@@ -368,7 +368,7 @@ function notePDF(d,FP){FP=FP||{};const all=[];
       const [main,fx]=splitFix(item);const ls=wrap(main,12,CW-20),fl=fx?wrap(fx,10,CW-20):[];
       if(y+ls.length*16+fl.length*13>H-M){y=page('');}
       box(M,y-9,9);ls.forEach(l=>{text(l,M+18,y,12);y+=16;});fl.forEach(l=>{text(l,M+18,y-2,10);y+=13;});y+=3;
-      const fp=fx?FP[itemOf(main)]:null;
+      const fp=FP[itemOf(main)];
       if(fp&&fp.length){const gap=8,w=(CW-18-gap*3)/4,h=Math.round(w*0.75);for(let k=0;k<fp.length;k+=4){if(y+h>H-M)y=page('');fp.slice(k,k+4).forEach((src,c)=>{all.push(src);pages[pages.length-1].imgs.push({i:all.length-1,x:M+18+c*(w+gap),y:y-6,w,h});});y+=h+8;}}
     });
   });
@@ -425,7 +425,7 @@ $('emailOne').addEventListener('click',async()=>{
   const dd=labelFor(S.date).split(' '),dayName=dd[0].charAt(0)+dd[0].slice(1).toLowerCase();
   const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   const L=(d.notes||'').split('\n').filter(l=>/\. Fix: /.test(l)),hi=L.filter(l=>/ \((H|Auto-fail)\)\. Fix: /.test(l)).length;
-  const subject=nm(d)+' walk, '+dayName+' '+dd[1]+'.'+(d.score!=null?' Food safety '+d.score+', '+rating(d.score)+'.':'')+(L.length?' '+L.length+' finding'+(L.length>1?'s':'')+(hi?', '+hi+' high':'')+'. Fixes in the PDF.':'');
+  const subject=nm(d)+' walk, '+dayName+' '+dd[1]+'.'+(d.walk?' Score '+d.walk.n+'/10, '+d.walk.r+'.':'')+((d.metrics||[]).length?' '+d.metrics.join(', ')+'.':'')+(d.score!=null?' Food safety '+d.score+', '+rating(d.score)+'.':'')+(L.length?' '+L.length+' finding'+(L.length>1?'s':'')+(hi?', '+hi+' high':'')+'. Fixes in the PDF.':'');
   btn.disabled=true;
   try{
     const blob=await buildPDF(d);
