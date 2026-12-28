@@ -90,7 +90,7 @@ li.drain{padding-left:30px}li.drain label{font-weight:500}
 }
 </style>
 <style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="sw-apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Store Walk"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </head>
 <body>
@@ -330,14 +330,10 @@ $('out').addEventListener('click',async e=>{const b=e.target.closest('.ths butto
 $('q').addEventListener('input',filter);
 $('reset').addEventListener('click',()=>{saveChecks(new Set());fpClean(true);render();syncNotes();});
 fpClean(false);
-$('print').addEventListener('click',()=>{const sel=checks(),list=[];let dep=0;
-  DEPT.forEach(([,items])=>items.forEach(([x,a])=>{if(a.includes(cur)&&sel.has(cur+'|'+x)){dep+=PTS[SEV[x]]||0;list.push(x);}}));
-  const nm=AREAS.find(([,k])=>k===cur)[0],sc=Math.max(0,100-dep),w=SharePDF.when();
-  const p=SharePDF(nm.charAt(0)+nm.slice(1).toLowerCase(),[w.day,w.time,'Food safety '+sc+'/100',RATE.find(([m])=>sc>=m)[1]]);
-  if(drainLine())p.note(drainLine());
-  if(!list.length)p.note('No findings.');
-  list.forEach(x=>p.item(x+(SEV[x]==='N'?'':' ('+(SEV[x]==='A'?'Auto-fail':SEV[x])+')'),{box:true,sub:'Fix: '+FIX(Q[x][0],cur,x)}));
-  const hi=list.filter(x=>SEV[x]==='H'||SEV[x]==='A').length;p.share(nm.charAt(0)+nm.slice(1).toLowerCase()+'-Food-Safety-'+w.file+'.pdf',nm.charAt(0)+nm.slice(1).toLowerCase()+' walk, '+w.day+'. Food safety '+sc+', '+RATE.find(([m])=>sc>=m)[1]+'. '+(list.length?list.length+' finding'+(list.length>1?'s':'')+(hi?', '+hi+' high':'')+'. Fixes in the PDF.':'No findings.'));});
+$('print').addEventListener('click',async()=>{
+  syncNotes();const b=$('print'),f=$('nf').contentWindow;if(!f||!f.notesFile){$('status').textContent='One sec, try again.';return;}
+  b.disabled=true;try{await f.notesSend(await f.notesFile(DNAME[cur]));}finally{b.disabled=false;}
+});
 render();
 // save this department's walk: to the Pi when the site runs there, otherwise on this phone
 {
@@ -445,5 +441,6 @@ window.SharePDF=function(title,rightLines){
 };
 window.SharePDF.when=()=>{const d=new Date();return {day:d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate(),time:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),file:(d.getMonth()+1)+'-'+d.getDate()};};
 </script>
+<iframe id="nf" src="notes.html" title="" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;border:0;left:-9999px;visibility:hidden"></iframe>
 </body>
 </html>

@@ -60,11 +60,14 @@ li.done .h{opacity:.4}
 .status{font-size:13px;color:#666;margin-top:10px;min-height:1.2em;text-transform:uppercase;letter-spacing:.04em}
 .fixed{display:none}
 .score.bad{color:#c8102e}
-.met{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
+.met{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 14px}
 .met label{display:block}.met span{display:block;font:700 10.5px/1.1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;margin:0 0 4px 2px;color:#555}
 .met input{width:100%;font:700 16px Roboto,"Helvetica Neue",Arial,sans-serif;padding:10px 6px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;text-align:center;-moz-appearance:textfield;appearance:textfield}
 .met input::-webkit-inner-spin-button,.met input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.mres{font:700 13px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 12px;min-height:0}.mres span{display:block}.mres .bad{color:#c8102e}
+.met input[readonly]{background:#f2f2f2}
+.met input.bad{border-color:#c8102e;color:#c8102e}
+.met span{white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:10px!important;letter-spacing:.04em!important}
+.mres{display:none;font:700 13px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 12px;min-height:0}.mres span{display:block}.mres .bad{color:#c8102e}
 li .cam{display:none;grid-column:2/-1;flex-wrap:wrap;gap:6px;align-items:center}
 li.done .cam{display:flex}
 .cam .cb{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1.5px solid #111;border-radius:8px;background:#fff;font:700 12px Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
@@ -86,7 +89,7 @@ li.done .cam{display:flex}
 }
 </style>
 <style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="sw-apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Store Walk"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </head>
 <body>
@@ -106,7 +109,7 @@ li.done .cam{display:flex}
 <script>
 {
 /* 8+ standards walk. Tap what's missed. Score starts at 10, minus 1 per miss. [tab, notes name, code, items] */
-const WALK=[["FRONT END", "Front End", "F", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Floors clean", "Lot clear of carts", "Lot and entrance clean", "Parking lights on", "Banner signs lit", "Customer tables clean", "Cart area clean, baskets out", "Restrooms clean and stocked", "3's a crowd. Help within 1 minute", "Cashiers circling savings and mentioning the survey", "Checkstands clean", "Checkstand coolers faced", "Baskets picked up from checkstands", "Ice merchandiser full", "No go-backs at registers", "Gum and candy full", "Baby formula available"]], ["GROCERY", "Grocery", "G", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Milk full and faced", "Yogurt full and faced", "Juice full and faced", "Eggs full", "Water aisle full and faced", "Beer case full and faced", "Soda aisle ready. Count vendor outs: Coke, Pepsi, 7UP, own brands", "Bread aisle full and faced", "End caps faced, no go-backs", "Ad items full", "Seasonal aisle straight and detailed"]], ["PRODUCE", "Produce", "P", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "Tables full, fresh and level", "Bananas full, 1 layer, fresh", "Bagged salad case full", "Fresh cuts full", "Wet rack full and fresh", "Closing list left and being worked"]], ["DELI", "Deli", "D", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "Hot case fresh and full", "Roasted chickens ready", "Wings fresh, all flavors out", "Salad case full, no empty bowls", "Grab-and-go sandwiches out", "Cheese full and faced", "Lunchmeat full and faced", "Closing list left and being worked"]], ["BAKERY", "Bakery", "B", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "Cake case full and fresh", "Donut case faced", "Cream island full", "Tables full", "Clerk out to help customers", "French bread rack in high traffic. White, wheat, garlic", "Closing list left and being worked"]], ["MEAT", "Meat & Seafood", "M", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "Month-long buy spots full", "Butcher block buy spots full", "Clerk at the counter", "Meat and seafood case full and fresh", "Required grinds out", "5 buy spots: chucks, petites, pork, ribs, hand-trim chicken", "Case and bunkers full and level", "Closing list left and being worked"]], ["DUG", "DUG", "E", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Staging area clean", "Totes put away", "Go-backs put away", "Bathrooms clean", "Mop closet clean", "Power panels not blocked"]], ["STARBUCKS", "Starbucks", "K", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Kiosk and tables clean", "Pastry case clean", "Barista busy, sampling"]], ["FLORAL", "Floral", "R", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "4–6 arrangements in the case", "Rose display fresh, 12 dozen"]], ["PHARMACY", "Pharmacy", "X", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Gate shut and locked, bar in", "Door handle tested, locked"]]];
+const WALK=[["FRONT END", "Front End", "F", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Floors clean", "Lot clear of carts", "Lot and entrance clean", "Parking lights on", "Banner signs lit", "Customer tables clean", "Cart area clean, baskets out", "Restrooms clean and stocked", "3's a crowd. Help within 1 minute", "Cashiers circling savings and mentioning the survey", "Checkstands clean", "Checkstand coolers faced", "Baskets picked up from checkstands", "Ice merchandiser full", "No go-backs at registers", "Gum and candy full", "Baby formula available", "Staging area clean", "Totes put away", "Go-backs put away", "Mop closet clean", "Power panels not blocked"]], ["GROCERY", "Grocery", "G", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Milk full and faced", "Yogurt full and faced", "Juice full and faced", "Eggs full", "Water aisle full and faced", "Beer case full and faced", "Soda aisle ready. Count vendor outs: Coke, Pepsi, 7UP, own brands", "Bread aisle full and faced", "End caps faced, no go-backs", "Ad items full", "Seasonal aisle straight and detailed"]], ["PRODUCE", "Produce", "P", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "Tables full, fresh and level", "Bananas full, 1 layer, fresh", "Bagged salad case full", "Fresh cuts full", "Wet rack full and fresh", "Closing list left and being worked"]], ["DELI", "Deli", "D", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "Hot case fresh and full", "Roasted chickens ready", "Wings fresh, all flavors out", "Salad case full, no empty bowls", "Grab-and-go sandwiches out", "Cheese full and faced", "Lunchmeat full and faced", "Closing list left and being worked"]], ["BAKERY", "Bakery", "B", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "Cake case full and fresh", "Donut case faced", "Cream island full", "Tables full", "Clerk out to help customers", "French bread rack in high traffic. White, wheat, garlic", "Closing list left and being worked"]], ["MEAT", "Meat & Seafood", "M", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "Month-long buy spots full", "Butcher block buy spots full", "Clerk at the counter", "Meat and seafood case full and fresh", "Required grinds out", "5 buy spots: chucks, petites, pork, ribs, hand-trim chicken", "Case and bunkers full and level", "Closing list left and being worked"]], ["STARBUCKS", "Starbucks", "K", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Kiosk and tables clean", "Pastry case clean", "Barista busy, sampling"]], ["FLORAL", "Floral", "R", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Signs and tags up", "4–6 arrangements in the case", "Rose display fresh, 12 dozen"]], ["PHARMACY", "Pharmacy", "X", ["Know today's sales goal and yesterday's sales", "Dress code followed", "Gate shut and locked, bar in", "Door handle tested, locked"]]];
 const RATE=[[10,'Grand Opening'],[9,'Excellent'],[8,'Ready for business'],[7,'Opportunity'],[6,'Problems'],[-99,'Fix it now']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -130,25 +133,28 @@ function showThumbs(k){const el=[...document.querySelectorAll('.ths')].find(x=>x
 
 // metrics typed on the walk: sales for every department, VisionPro and temps for fresh
 const FRESH='DBMP';
-const MF=k=>[['tg','TODAY GOAL',1],['ys','YDAY SALES',1],['yg','YDAY GOAL',1]].concat(FRESH.includes(k)?[['vp','VISIONPRO %',0],['td','TEMPS DONE',0],['tt','TEMPS DUE',0]]:[]).concat(k==='F'||k==='E'?[['ott','DUG OTT %',0],['oth','DUG OTH %',0],['ps','DUG PRE-SUB %',0]]:[]);
+const MF=k=>[['tg','PROJ $',1],['ys','ACT $',1],['df','+/−',3]].concat(FRESH.includes(k)?[['vp','VISIONPRO %',0],['tp','TEMPS',2]]:[]).concat(k==='F'?[['ott','DUG OTT',0],['oth','DUG OTH',0],['ps','PRE-SUB',0]]:[]);
 const MKEY='walkm.'+iso(new Date());
 try{Object.keys(localStorage).filter(k=>k.startsWith('walkm.')&&k!==MKEY).forEach(k=>localStorage.removeItem(k))}catch(e){}
 const mget=()=>{try{return JSON.parse(localStorage.getItem(MKEY)||'{}')}catch(e){return {}}};
 const num=v=>{const x=parseFloat(String(v||'').replace(/[^0-9.]/g,''));return isNaN(x)?null:x;};
 const money=v=>'$'+Math.round(v).toLocaleString('en-US');
 function mlines(){const m=mget()[C()]||{},o=[];const tg=num(m.tg),ys=num(m.ys),yg=num(m.yg),vp=num(m.vp),td=num(m.td),tt=num(m.tt);
-  if(tg!=null)o.push(['Goal '+money(tg),0]);
-  if(ys!=null&&yg)o.push(['Yday '+Math.round(ys/yg*100)+'% to goal',ys<yg]);else if(ys!=null)o.push(['Yday '+money(ys),0]);
+  if(tg!=null)o.push(['Proj '+money(tg),0]);
+  if(ys!=null)o.push(['Act '+money(ys),0]);
+  if(tg!=null&&ys!=null){const df=ys-tg;o.push([(df<0?'−':'+')+money(Math.abs(df)),df<0]);}
   if(vp!=null)o.push(['VisionPro '+vp+'%',vp<85]);
-  if(td!=null&&tt)o.push(['Temps '+td+'/'+tt,td<tt]);
+  const tp=String(m.tp||'').match(/(\d+)\s*\/\s*(\d+)/);if(tp)o.push(['Temps '+tp[1]+'/'+tp[2],+tp[1]<+tp[2]]);
   const ott=num(m.ott),oth=num(m.oth),ps=num(m.ps);
   if(ott!=null)o.push(['DUG OTT '+ott+'%',ott<95]);
   if(oth!=null)o.push(['DUG OTH '+oth+'%',oth<92]);
   if(ps!=null)o.push(['DUG Pre-Sub '+ps+'%',ps>=3]);
   return o;}
-function mshow(){$('mres').innerHTML=mlines().map(([t,b])=>`<span class="${b?'bad':''}">${esc(t)}</span>`).join('');}
-function mrender(){const m=mget()[C()]||{};$('met').innerHTML=MF(C()).map(([k,l,mo])=>`<label><span>${l}</span><input data-m="${k}" type="${mo?'text':'number'}" inputmode="decimal" autocomplete="off" value="${esc(m[k]||'')}"></label>`).join('');mshow();}
-$('met').addEventListener('input',e=>{const el=e.target;if(!el.dataset.m)return;if(el.type==='text'){const raw=el.value.replace(/[^0-9.]/g,''),[i,d]=raw.split('.');const f=(i?Number(i).toLocaleString('en-US'):'')+(d!==undefined?'.'+d.slice(0,2):'');if(f!==el.value)el.value=f;}
+// short version for headers and notes: one line per group
+function mshort(){const o=mlines().map(x=>x[0]),g=[o.filter(x=>/^(Proj|Act|[+−]\$)/.test(x)),o.filter(x=>/^(VisionPro|Temps)/.test(x)),o.filter(x=>/^DUG/.test(x)).map((x,i)=>i?x.replace(/^DUG /,''):x)];const l=g.filter(x=>x.length).map(x=>x.join(' · ')).join(' · ');return l?[l]:[];}
+function mshow(){const bad={},m=mget()[C()]||{};mlines().forEach(([t,b])=>{if(!b)return;if(/^VisionPro/.test(t))bad.vp=1;if(/^Temps/.test(t))bad.tp=1;if(/OTT/.test(t))bad.ott=1;if(/OTH/.test(t))bad.oth=1;if(/Pre-Sub/.test(t))bad.ps=1;});const dfl=mlines().find(x=>/^[+−]\$/.test(x[0]));const dfe=document.querySelector('#met input[data-m="df"]');if(dfe){dfe.value=dfl?dfl[0]:'';bad.df=dfl&&dfl[1];}document.querySelectorAll('#met input').forEach(el=>el.classList.toggle('bad',!!bad[el.dataset.m]));}
+function mrender(){const m=mget()[C()]||{};$('met').innerHTML=MF(C()).map(([k,l,mo])=>`<label><span>${l}</span><input data-m="${k}" type="${mo?'text':'number'}" inputmode="${mo===2?'text':'decimal'}"${mo===3?' readonly tabindex="-1"':''} autocomplete="off" value="${esc(m[k]||'')}"></label>`).join('');mshow();}
+$('met').addEventListener('input',e=>{const el=e.target;if(!el.dataset.m)return;if(el.type==='text'&&el.dataset.m!=='tp'){const raw=el.value.replace(/[^0-9.]/g,''),[i,d]=raw.split('.');const f=(i?Number(i).toLocaleString('en-US'):'')+(d!==undefined?'.'+d.slice(0,2):'');if(f!==el.value)el.value=f;}
   const all=mget();all[C()]=all[C()]||{};all[C()][el.dataset.m]=el.value;try{localStorage.setItem(MKEY,JSON.stringify(all))}catch(_){}mshow();syncNotes();});
 function head(){const d=new Date(),[n,r]=sc();$('date').textContent=d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate()+' · '+WALK[cur][0];$('score').textContent=n+' · '+r;$('score').classList.toggle('bad',n<8);}
 function render(){
@@ -164,7 +170,7 @@ function syncNotes(){
   if(!N||!Array.isArray(N.depts)||!N.depts.length)N={cur:0,depts:[{name:'',notes:'',photos:[]}]};
   const name=WALK[cur][1];
   let i=N.depts.findIndex(d=>(d.name||'').trim().toLowerCase()===name.toLowerCase()||(name==='Meat & Seafood'&&/^meat/i.test((d.name||'').trim())));
-  const ML=mlines().map(x=>x[0]);
+  const ML=mshort();
   if(i<0){if(!list.length&&!ML.length)return;i=N.depts.findIndex(d=>!(d.name||'').trim()&&!(d.notes||'').trim()&&!(d.photos||[]).length);
     if(i<0){N.depts.push({name:'',notes:'',photos:[]});i=N.depts.length-1;}N.depts[i].name=name;}
   const d=N.depts[i],own=(d.notes||'').split('\n').filter(l=>!/^8\+ /.test(l)&&!/^Missed: /.test(l)).join('\n').replace(/^\s+|\s+$/g,'');
@@ -184,12 +190,9 @@ $('out').addEventListener('change',async e=>{
   $('status').textContent='';head();syncNotes();
 });
 $('out').addEventListener('click',async e=>{const b=e.target.closest('.ths button');if(!b)return;e.preventDefault();const k=b.dataset.id,a=await fpGet(k);a.splice(+b.dataset.i,1);await fpPut(k,a);showThumbs(k);});
-$('share').addEventListener('click',()=>{
-  const list=missed(),[n,r]=sc(),nm=WALK[cur][1],w=SharePDF.when();
-  const p=SharePDF(nm,[w.day,w.time,'Score '+n+'/10',r].concat(mlines().map(x=>x[0])));
-  if(!list.length)p.note('Nothing missed.');
-  list.forEach(x=>p.item(x,{box:true}));
-  p.share(nm.replace(/[^A-Za-z]+/g,'-')+'-8plus-'+w.file+'.pdf',nm+' walk, '+w.day+'. Score '+n+'/10, '+r+'.'+(mlines().length?' '+mlines().map(x=>x[0]).join(', ')+'.':'')+(list.length?' '+list.length+' missed.':''));
+$('share').addEventListener('click',async()=>{
+  syncNotes();const b=$('share'),f=$('nf').contentWindow;if(!f||!f.notesFile){$('status').textContent='One sec, try again.';return;}
+  b.disabled=true;try{await f.notesSend(await f.notesFile(WALK[cur][1]));}finally{b.disabled=false;}
 });
 $('reset').addEventListener('click',()=>{const s=checks();WALK[cur][3].forEach(x=>s.delete(id(x)));saveChecks(s);render();syncNotes();});
 render();
@@ -284,5 +287,6 @@ window.SharePDF=function(title,rightLines){
 };
 window.SharePDF.when=()=>{const d=new Date();return {day:d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate(),time:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),file:(d.getMonth()+1)+'-'+d.getDate()};};
 </script>
+<iframe id="nf" src="notes.html" title="" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;border:0;left:-9999px;visibility:hidden"></iframe>
 </body>
 </html>

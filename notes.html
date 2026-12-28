@@ -146,7 +146,7 @@ input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing
 </style>
 <style>.sh span{text-align:right}.sh .ts{display:block;font-size:14pt;font-weight:700;line-height:1.2;margin-top:3pt}</style>
 <style id="center">@media screen{.topnav,.wrap{max-width:852px!important}.wrap{grid-template-columns:minmax(0,1fr)!important}.stage{position:absolute!important;left:-12000px;top:0;width:8.5in}}</style>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="1975"><meta name="theme-color" content="#f2f2f2">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="sw-apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Store Walk"><meta name="theme-color" content="#f2f2f2">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </head>
 <body>
@@ -221,7 +221,7 @@ function listSheet(d){
   const g=parse(d.notes);
   const fs=(d.fs||[]);
   const now=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'<small class="ts">'+esc(now)+'</small>'+(d.walk?'<b class="sc">Score '+d.walk.n+'/10</b><b class="sc">'+d.walk.r+'</b>':'')+(d.metrics||[]).map(x=>'<b class="sc">'+esc(x)+'</b>').join('')+(d.score!=null?'<b class="sc">Food safety '+d.score+'/100</b><b class="sc">'+rating(d.score)+'</b>':'')+'</span></div><div class="list">'+
+  s.innerHTML='<div class="sh"><h2>'+esc(todayLabel())+'</h2><span>'+esc(d.name.trim())+'<small class="ts">'+esc(now)+'</small>'+(d.walk?'<b class="sc">Score '+d.walk.n+'/10</b><b class="sc">'+d.walk.r+'</b>':'')+(d.score!=null?'<b class="sc">Food safety '+d.score+'/100</b><b class="sc">'+rating(d.score)+'</b>':'')+'</span></div><div class="list">'+
     (fs.length?'<div class="fs"><div class="fsh">Food safety</div>'+fs.map(t=>'<div class="t"><i></i><span>'+esc(t)+'</span></div>').join('')+'</div>':'')+
     (g.length?g.map(grp=>'<div class="grp">'+grp.map(t=>{const [m,f]=splitFix(t);return '<div class="t"><i></i><span>'+esc(m)+(f?'<small class="fx">'+esc(f)+'</small>':'')+'</span></div>';}).join('')+'</div>').join(''):'')+'</div>';
   return s;
@@ -350,7 +350,7 @@ function notePDF(d,FP){FP=FP||{};const all=[];
   const rule=(y,w)=>ops.push(`${w} w ${M} ${H-y} m ${W-M} ${H-y} l S`);
   const box=(x,y,s)=>ops.push(`0.8 w ${x} ${H-y-s} ${s} ${s} re S`);
   const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
-  const R=[nm(d),t];if(d.walk){R.push('Score '+d.walk.n+'/10');R.push(d.walk.r);}(d.metrics||[]).forEach(x=>R.push(x));if(d.score!=null){R.push('Food safety '+d.score+'/100');R.push(rating(d.score));}
+  const R=[nm(d)+' \u00B7 '+t];if(d.walk)R.push('Score '+d.walk.n+'/10 \u00B7 '+d.walk.r);if(d.score!=null)R.push('Food safety '+d.score+' \u00B7 '+rating(d.score));
   function page(title){
     ops=[];pages.push({ops,imgs:[]});
     const day=todayLabel()+(title?' \u00B7 '+title:'');
@@ -361,6 +361,7 @@ function notePDF(d,FP){FP=FP||{};const all=[];
   // notes
   let y=page('');
   const wrap=(s,sz,w)=>{const out=[];let line='';for(const word of s.split(' ')){const tryL=line?line+' '+word:word;if(tw(tryL,sz)>w&&line){out.push(line);line=word;}else line=tryL;}if(line)out.push(line);return out;};
+  (d.metrics||[]).forEach(m=>{text(m,(W-tw(m,11))/2,y,11);y+=15;});if((d.metrics||[]).length)y+=6;
   const groups=parse(d.notes||'');
   groups.forEach((g,gi)=>{
     if(gi)y+=8;
@@ -419,20 +420,29 @@ async function buildPDF(d){
   parts.push(bin(x+`\ntrailer\n<< /Size ${objs.length+1} /Root ${catalog} 0 R >>\nstartxref\n${off}\n%%EOF`));
   return new Blob(parts,{type:'application/pdf'});
 }
-// share this department's note as a PDF (Mail, Teams, Messages, Files)
-$('emailOne').addEventListener('click',async()=>{
-  const d=C(),btn=$('emailOne');
+// one PDF for a department: notes, scores, metrics, photos. Used here and by Walk / Food Safety Share
+async function makeFile(d){
+
   const dd=labelFor(S.date).split(' '),dayName=dd[0].charAt(0)+dd[0].slice(1).toLowerCase();
   const t=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
   const L=(d.notes||'').split('\n').filter(l=>/\. Fix: /.test(l)),hi=L.filter(l=>/ \((H|Auto-fail)\)\. Fix: /.test(l)).length;
-  const subject=nm(d)+' walk, '+dayName+' '+dd[1]+'.'+(d.walk?' Score '+d.walk.n+'/10, '+d.walk.r+'.':'')+((d.metrics||[]).length?' '+d.metrics.join(', ')+'.':'')+(d.score!=null?' Food safety '+d.score+', '+rating(d.score)+'.':'')+(L.length?' '+L.length+' finding'+(L.length>1?'s':'')+(hi?', '+hi+' high':'')+'. Fixes in the PDF.':'');
-  btn.disabled=true;
-  try{
-    const blob=await buildPDF(d);
-    const file=new File([blob],nm(d).replace(/[^a-z0-9]+/gi,'-')+'-'+dd[1].replace('/','-')+'.pdf',{type:'application/pdf'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:subject,text:subject});}catch(e){}}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
-  }finally{btn.disabled=false;}
+  const subject=nm(d)+' walk, '+dayName+' '+dd[1]+'.'+(d.walk?' Score '+d.walk.n+'/10, '+d.walk.r+'.':'')+((d.metrics||[]).length?' '+d.metrics.join('. ')+'.':'')+(d.score!=null?' Food safety '+d.score+', '+rating(d.score)+'.':'')+(L.length?' '+L.length+' finding'+(L.length>1?'s':'')+(hi?', '+hi+' high':'')+'. Fixes in the PDF.':'');
+  const blob=await buildPDF(d);
+  return {file:new File([blob],nm(d).replace(/[^a-z0-9]+/gi,'-')+'-'+dd[1].replace('/','-')+'.pdf',{type:'application/pdf'}),subject};
+}
+async function sendFile({file,subject}){
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:subject,text:subject});}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+}
+// other pages call this with a department name; reloads the latest notes and photos first
+window.notesFile=async name=>{load();const P=await loadPhotos();if(Array.isArray(P))S.depts.forEach((d,i)=>{d.photos=(P[i]||[]).slice();});
+  const i=S.depts.findIndex(d=>(d.name||'').trim().toLowerCase()===name.toLowerCase()||(/^meat/i.test(name)&&/^meat/i.test((d.name||'').trim())));
+  const d=i<0?{name,notes:'',photos:[]}:S.depts[i];return makeFile(d);};
+window.notesSend=sendFile;
+// share this department's note as a PDF (Mail, Teams, Messages, Files)
+$('emailOne').addEventListener('click',async()=>{
+  const btn=$('emailOne');btn.disabled=true;
+  try{await sendFile(await makeFile(C()));}finally{btn.disabled=false;}
 });
 $('clearDept').addEventListener('click',()=>{
   if(S.depts.length>1){S.depts.splice(S.cur,1);S.cur=Math.max(0,S.cur-1);}
