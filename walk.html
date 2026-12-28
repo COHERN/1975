@@ -44,11 +44,9 @@ li:first-child{border-top:0}
 li input{width:20px;height:20px;margin:1px 0 0;accent-color:#111;cursor:pointer}
 li label{cursor:pointer;font-weight:700}
 li .sev{display:inline-block;margin:0 8px 4px 0;padding:2px 6px;border-radius:4px;font:700 10.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;vertical-align:2px}
-li .sev.maj{background:#eb0000;color:#fff}
 li .sev.min{background:#ffc000;color:#111}
 li .sev.low{background:#d9d9d9;color:#111}
-@media print{.btns a.sub{display:none}li .sev{-webkit-print-color-adjust:exact;print-color-adjust:exact}li .sev.maj{background:#000;color:#fff}li .sev.min{background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000}li .sev.low{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #000;border-radius:10px}}
-li .ex{display:block;margin-top:3px;font-weight:500;font-size:14px;color:#777}
+@media print{.btns a.sub{display:none}li .sev{-webkit-print-color-adjust:exact;print-color-adjust:exact}li .sev.min{background:#fff;color:#000;box-shadow:inset 0 0 0 1.5px #000}li .sev.low{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #000;border-radius:10px}}
 li .who{display:block;margin-top:4px;font:700 11.5px/1.2 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#777}
 li .h{font:700 12px Roboto,"Helvetica Neue",Arial,sans-serif;border:1.5px solid #111;border-radius:4px;padding:1px 5px;align-self:start}
 li.done{background:#f4f4f4;box-shadow:inset 4px 0 0 #111}
@@ -67,7 +65,6 @@ li.done .h{opacity:.4}
 .met input[readonly]{background:#f2f2f2}
 .met input.bad{border-color:#c8102e;color:#c8102e}
 .met span{white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:10px!important;letter-spacing:.04em!important}
-.mres{display:none;font:700 13px Roboto,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;margin:0 0 12px;min-height:0}.mres span{display:block}.mres .bad{color:#c8102e}
 li .cam{display:none;grid-column:2/-1;flex-wrap:wrap;gap:6px;align-items:center}
 li.done .cam{display:flex}
 .cam .cb{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1.5px solid #111;border-radius:8px;background:#fff;font:700 12px Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
@@ -80,8 +77,7 @@ li.done .cam{display:flex}
   ul{border:1px solid #111;border-radius:0;break-inside:auto}
   li{padding:5px 8px;break-inside:avoid}
   li input{appearance:none;-webkit-appearance:none;width:13px;height:13px;border:1.2px solid #111;border-radius:0}
-  li .ex{color:#444}
-  li:not(.done),.sec.none{display:none!important}
+  li:not(.done){display:none!important}
   li.done{background:none;box-shadow:none}
   .status{display:none}
   .fixed{display:block!important;margin-top:24pt;font-weight:700}
@@ -100,7 +96,6 @@ li.done .cam{display:flex}
   <p class="date" id="date"></p>
   <p class="score" id="score"></p>
   <div class="met" id="met"></div>
-  <p class="mres" id="mres"></p>
   <ul id="out"></ul>
   <div class="btns"><button type="button" class="main" id="share">Share</button><button type="button" id="tonotes">Add to notes</button><button type="button" id="reset">Reset</button></div>
   <p class="status" id="status" aria-live="polite"></p>
@@ -167,6 +162,8 @@ function render(){
 function syncNotes(){
   const list=missed(),[n,r]=sc();
   let N;try{N=JSON.parse(localStorage.getItem('walkNotes.v2')||'null')}catch(e){}
+  // notes start fresh each day
+  if(N&&N.day&&N.day!==iso(new Date())){N=null;IDB().then(db=>db.transaction('p','readwrite').objectStore('p').delete('walkNotes.v2')).catch(()=>{});}
   if(!N||!Array.isArray(N.depts)||!N.depts.length)N={cur:0,depts:[{name:'',notes:'',photos:[]}]};
   const name=WALK[cur][1];
   let i=N.depts.findIndex(d=>(d.name||'').trim().toLowerCase()===name.toLowerCase()||(name==='Meat & Seafood'&&/^meat/i.test((d.name||'').trim())));
@@ -178,7 +175,7 @@ function syncNotes(){
   d.notes=add.join('\n')+(own&&add.length?'\n':'')+own;d.code=d.code||C();
   if(list.length)d.walk={n,r};else delete d.walk;
   if(ML.length)d.metrics=ML;else delete d.metrics;
-  N.cur=i;
+  N.cur=i;N.day=iso(new Date());
   try{localStorage.setItem('walkNotes.v2',JSON.stringify(N));}catch(e){$('status').textContent='Could not save to notes.';}
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;try{localStorage.setItem('walk.area',cur)}catch(_){}$('status').textContent='';render();});
@@ -197,7 +194,9 @@ $('share').addEventListener('click',async()=>{
     else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}}finally{b.disabled=false;}
 });
 $('tonotes').addEventListener('click',()=>{syncNotes();location.href='notes.html';});
-$('reset').addEventListener('click',()=>{const s=checks();WALK[cur][3].forEach(x=>s.delete(id(x)));saveChecks(s);render();syncNotes();});
+$('reset').addEventListener('click',()=>{const s=checks();WALK[cur][3].forEach(x=>{s.delete(id(x));fpPut(id(x),[]);});saveChecks(s);
+  const all=mget();delete all[C()];try{localStorage.setItem(MKEY,JSON.stringify(all))}catch(_){}
+  render();syncNotes();});
 render();
 }
 </script>
@@ -215,7 +214,7 @@ const G={"d":{"Gross":"The money the store keeps after paying for the product. S
 const keys=Object.keys(G.a).sort((x,y)=>y.length-x.length);
 const re=new RegExp('(?<![\\w.])('+keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\w])','gi');
 const low={};keys.forEach(k=>{(low[k.toLowerCase()]=low[k.toLowerCase()]||[]).push(k)});
-const SKIP='A,BUTTON,INPUT,TEXTAREA,SELECT,NAV,SCRIPT,STYLE,H1,SVG,.gl,.who,.due,.topnav,.btns,.sev,#gltip,.nav,.tools,.cats,#met,#mres';
+const SKIP='A,BUTTON,INPUT,TEXTAREA,SELECT,NAV,SCRIPT,STYLE,H1,SVG,.gl,.who,.due,.topnav,.btns,.sev,#gltip,.nav,.tools,.cats,#met';
 const root=()=>document.querySelector('main')||document.body;
 function hit(m){const c=low[m.toLowerCase()];if(!c)return null;for(const k of c){const [t,cs]=G.a[k];if(!cs||k===m)return t;}return null;}
 let busy=false;

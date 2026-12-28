@@ -15,12 +15,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Roboto,"H
 .wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px 16px}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .ctl h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
-.hint{margin:0 0 6px;color:var(--mute);font-size:14px}
-label,.lab{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
 input,textarea{width:100%;font:500 16px/1.4 inherit;font-family:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:8px;background:#fff;color:var(--ink)}
 textarea{min-height:300px;resize:vertical}
 input:focus,textarea:focus,button:focus-visible{outline:3px solid #9bb7ff;outline-offset:1px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 button{font:700 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer}
 button.main{background:#111;color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -30,8 +28,6 @@ button.main{background:#111;color:#fff}
 .chip[aria-pressed="true"] b{background:#fff}
 .add{display:flex;gap:8px;margin-top:8px}
 .add input{flex:1}
-.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
-.chk input{width:20px;height:20px}
 .key{font-size:13px;color:var(--mute);margin:6px 0 0;padding-left:18px}
 .key li{margin:2px 0}
 .key code{font:700 13px Roboto,"Helvetica Neue",Arial,sans-serif;background:#e4e4e4;padding:1px 5px;border-radius:4px;color:#111}
@@ -42,8 +38,6 @@ button.main{background:#111;color:#fff}
 .pick{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
 .pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .status{font-size:13px;color:var(--mute);margin-top:10px;min-height:1.2em}
-.danger{border-color:#a00;color:#a00}
-.danger.armed{background:#a00;color:#fff}
 
 /* sheets */
 .stage{overflow:hidden}
@@ -61,23 +55,17 @@ button.main{background:#111;color:#fff}
 .fs .t:first-of-type{margin-top:6pt}
 .t{display:flex;gap:12pt;align-items:flex-start;font-size:var(--fs,15pt);line-height:1.25;font-weight:700;margin-top:var(--tg,9pt)}
 .t i{flex:none;width:.78em;height:.78em;border:1.3px solid #111;margin-top:.2em;position:relative}
-.t.done{color:#9a9a9a}
-.t.done i{border-color:#9a9a9a}
-.t.done i::after{content:"";position:absolute;left:.22em;top:.02em;width:.22em;height:.45em;border:solid #9a9a9a;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .t.note{color:#8a8a8a}
 .t.note i{visibility:hidden}
-.empty{color:#999;font-size:14pt;margin-top:24px}
 .ph h2{font-size:20pt;letter-spacing:.04em}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,3.55in);gap:10pt;margin-top:14pt}
 .grid div{display:flex;align-items:center;justify-content:center;overflow:hidden}
 .grid img{max-width:100%;max-height:100%;display:block}
-#printArea{position:absolute;left:-12000px;top:0}
 @media print{
   @page{size:letter;margin:0}
   body{background:#fff}
   .ctl,.stage{display:none!important}
   .wrap{display:block;padding:0;max-width:none}
-  #printArea{position:static}
   .sheet{box-shadow:none;break-after:page;page-break-after:always}
   .sheet:last-child{break-after:auto;page-break-after:auto}
 }
@@ -102,12 +90,12 @@ button.main{background:#111;color:#fff}
 @media print{.topnav{display:none!important}}
 </style>
 <style>
-button,label,.lab,.chip,.res,.status,.thumbs button{text-transform:uppercase;letter-spacing:.04em}
+button,label,.chip,.res,.status,.thumbs button{text-transform:uppercase;letter-spacing:.04em}
 input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing:.04em}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
 <style>
-#day,.f input,.res .big{font-family:Roboto,"Helvetica Neue",Arial,sans-serif!important;font-weight:700!important}
+#day,.f input{font-family:Roboto,"Helvetica Neue",Arial,sans-serif!important;font-weight:700!important}
 </style>
 <style>
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -127,22 +115,9 @@ input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing
 #notes{margin-top:12px!important}
 </style>
 <style>
-/* print: let the printer's own margins win so nothing shrinks or spills onto a blank page */
-@media print{
-  @page{size:letter;margin:0}
-  html,body{width:auto!important;margin:0!important;padding:0!important}
-  #printArea .sheet{width:auto!important;height:auto!important;min-height:0!important;padding:.5in!important;box-sizing:border-box!important;overflow:visible!important;box-shadow:none!important}
-}
-</style>
-<style>
 /* photo pages: images always fit their box, no spill onto a blank page */
 .grid div{height:100%;min-height:0}
 .grid img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
-@media print{
-  #printArea .sheet{break-after:auto!important;page-break-after:auto!important;break-inside:avoid;page-break-inside:avoid}
-  #printArea .sheet+.sheet{break-before:page;page-break-before:always}
-  #printArea .grid{grid-template-rows:repeat(2,3.3in)}
-}
 </style>
 <style>.sh span{text-align:right}.sh .ts{display:block;font-size:14pt;font-weight:700;line-height:1.2;margin-top:3pt}</style>
 <style id="center">@media screen{.topnav,.wrap{max-width:852px!important}.wrap{grid-template-columns:minmax(0,1fr)!important}.stage{position:absolute!important;left:-12000px;top:0;width:8.5in}}</style>
@@ -177,7 +152,6 @@ input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing
   <div class="pv" id="pv"></div>
 </section>
 </div>
-<div id="printArea" aria-hidden="true"></div>
 
 <script>
 {
@@ -275,26 +249,19 @@ function scale(){
   const k=Math.min(1,st.clientWidth/pv.offsetWidth);
   pv.style.transform='scale('+k+')';st.style.height=(pv.offsetHeight*k)+'px';
 }
-// on the Pi, notes also go to the history (text only, no photos)
-let PI=false,piT=0;
-fetch('api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok){PI=true;sync();}}).catch(()=>{});
-function sync(){clearTimeout(piT);piT=setTimeout(()=>{
-  const body={day:S.date||iso(new Date()),depts:S.depts.map(d=>({name:nm(d),lines:parse(d.notes||'').flat()}))};
-  try{const h=JSON.parse(localStorage.getItem('notesHistory.v1')||'{}');h[body.day]=body.depts.filter(d=>d.lines.length);if(!h[body.day].length)delete h[body.day];localStorage.setItem('notesHistory.v1',JSON.stringify(h));}catch(e){}
-  if(!PI)return;
-  fetch('api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).catch(()=>{});
-},1500);}
 // photos live in the phone's database (much more room than page storage), notes stay in page storage
 const IDB=()=>new Promise((ok,no)=>{try{const r=indexedDB.open('walkPhotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e)}});
 let photoTimer;
 function savePhotos(){clearTimeout(photoTimer);photoTimer=setTimeout(()=>{IDB().then(db=>{const t=db.transaction('p','readwrite');t.objectStore('p').put(S.depts.map(d=>d.photos||[]),KEY);}).catch(()=>{$('status').textContent='Photos could not be saved on this device.';});},300);}
 function save(){
-  sync();
+  S.day=iso(new Date());
   try{const lite=JSON.parse(JSON.stringify(S,(k,v)=>k==='photos'?[]:v));localStorage.setItem(KEY,JSON.stringify(lite));}catch(e){}
   savePhotos();
 }
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.depts)&&s.depts.length){S=s;S.depts.forEach(d=>{if(!Array.isArray(d.photos))d.photos=[];});if(!S.depts[S.cur])S.cur=0;return true}}catch(e){}return false}
-const CODE={deli:'D',bakery:'B',produce:'P','meat & seafood':'M',meat:'M',grocery:'G',dug:'E',store:'S',outside:'O','front end':'F',starbucks:'K',floral:'R',pharmacy:'X'};
+// notes start fresh each day: yesterday's notes and photos are cleared
+let STALE=false;
+function load(){STALE=false;try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.day&&s.day!==iso(new Date())){STALE=true;S={day:'',cur:0,depts:[{name:'',notes:'',photos:[]}]};return false;}if(s&&Array.isArray(s.depts)&&s.depts.length){S=s;S.depts.forEach(d=>{if(!Array.isArray(d.photos))d.photos=[];});if(!S.depts[S.cur])S.cur=0;return true}}catch(e){}return false}
+const CODE={deli:'D',bakery:'B',produce:'P','meat & seafood':'M',meat:'M',grocery:'G',dug:'E','front end':'F',starbucks:'K',floral:'R',pharmacy:'X'};
 const itemOf=main=>main.replace(/^Missed: /,'').replace(/\.$/,'').replace(/ \((H|M|L|Auto-fail)\)$/,'').trim();
 function findingPhotos(d){const c=d.code||CODE[(d.name||'').trim().toLowerCase()];if(!c)return Promise.resolve({});const day=iso(new Date());return IDB().then(db=>new Promise(ok=>{const out={},st=db.transaction('p').objectStore('p'),pre='fp:'+day+':'+c+'|',r=st.openCursor();r.onsuccess=e=>{const cu=e.target.result;if(!cu){ok(out);return;}if(typeof cu.key==='string'&&cu.key.startsWith(pre)&&cu.value&&cu.value.length)out[cu.key.slice(pre.length)]=cu.value;cu.continue();};r.onerror=()=>ok(out);})).catch(()=>({}));}
 function loadPhotos(){return IDB().then(db=>new Promise(ok=>{const r=db.transaction('p').objectStore('p').get(KEY);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null);})).catch(()=>null);}
@@ -308,16 +275,12 @@ function shrink(file){
     img.src=url;
   });
 }
-function doPrint(list){
-  const pa=$('printArea');pa.innerHTML='';
-  list.forEach(d=>pagesFor(d,pa));
-  if(!pa.children.length){$('status').textContent='Nothing to print yet.';return;}
-  try{window.print();}catch(e){$('status').textContent='Printing is blocked here. Open the page in Safari or Chrome to print.';}
-}
-
 load();
 const oldPh=S.depts.some(d=>(d.photos||[]).length);
-loadPhotos().then(P=>{if(oldPh){savePhotos();return;}if(Array.isArray(P))S.depts.forEach((d,i)=>{d.photos=(P[i]||[]).slice();});fill();render();});
+// clear finding photos from earlier days
+IDB().then(db=>{const st=db.transaction('p','readwrite').objectStore('p'),pre='fp:'+iso(new Date())+':';const r=st.openCursor();r.onsuccess=()=>{const c=r.result;if(!c)return;if(typeof c.key==='string'&&c.key.startsWith('fp:')&&!c.key.startsWith(pre))c.delete();c.continue();};}).catch(()=>{});
+if(STALE)save();
+else loadPhotos().then(P=>{if(oldPh){savePhotos();return;}if(Array.isArray(P))S.depts.forEach((d,i)=>{d.photos=(P[i]||[]).slice();});fill();render();});
 if(!S.date||S.dateSet!==iso(new Date()))S.date=iso(new Date());
 $('day').value=S.date;fill();
 $('day').addEventListener('change',e=>{S.date=e.target.value||iso(new Date());S.dateSet=iso(new Date());$('day').value=S.date;render();});
@@ -435,7 +398,7 @@ async function sendFile({file,subject}){
   else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
 }
 // other pages call this with a department name; reloads the latest notes and photos first
-window.notesFile=async name=>{load();const P=await loadPhotos();if(Array.isArray(P))S.depts.forEach((d,i)=>{d.photos=(P[i]||[]).slice();});
+window.notesFile=async name=>{load();const P=STALE?null:await loadPhotos();if(Array.isArray(P))S.depts.forEach((d,i)=>{d.photos=(P[i]||[]).slice();});
   const i=S.depts.findIndex(d=>(d.name||'').trim().toLowerCase()===name.toLowerCase()||(/^meat/i.test(name)&&/^meat/i.test((d.name||'').trim())));
   const d=i<0?{name,notes:'',photos:[]}:S.depts[i];return makeFile(d);};
 window.notesSend=sendFile;

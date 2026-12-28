@@ -102,7 +102,7 @@ li.drain{padding-left:30px}li.drain label{font-weight:500}
   <p class="score" id="score"></p>
   <input type="search" id="q" placeholder="SEARCH" autocomplete="off" aria-label="Search">
   <div id="out"></div>
-  <div class="btns"><button type="button" class="main" id="print">Share</button><button type="button" id="send">Add to notes</button><button type="button" id="reset">Reset</button><button type="button" id="save" hidden>Save</button></div>
+  <div class="btns"><button type="button" class="main" id="print">Share</button><button type="button" id="send">Add to notes</button><button type="button" id="reset">Reset</button></div>
   <p class="status" id="status" aria-live="polite"></p>
   <p class="fixed">Fixed by ______________________ &nbsp; Time ________</p>
 </main>
@@ -311,6 +311,8 @@ const DNAME={D:'Deli',B:'Bakery',P:'Produce',M:'Meat & Seafood',G:'Grocery',E:'D
 function syncNotes(){
   const list=found();
   let N;try{N=JSON.parse(localStorage.getItem('walkNotes.v2')||'null')}catch(e){}
+  // notes start fresh each day
+  if(N&&N.day&&N.day!==iso(new Date())){N=null;IDB().then(db=>db.transaction('p','readwrite').objectStore('p').delete('walkNotes.v2')).catch(()=>{});}
   if(!N||!Array.isArray(N.depts)||!N.depts.length)N={cur:0,depts:[{name:'',notes:'',photos:[]}]};
   const name=DNAME[cur];
   let i=N.depts.findIndex(d=>(d.name||'').trim().toLowerCase()===name.toLowerCase()||(cur==='M'&&/^meat/i.test((d.name||'').trim())));
@@ -322,7 +324,7 @@ function syncNotes(){
   const dl=drainLine(),add=list.slice();if(dl&&/Missed/.test(dl))add.unshift(dl);
   d.notes=own+(own&&add.length?'\n':'')+add.join('\n');
   const sel=checks();let pts=0;DEPT.forEach(([,items])=>items.forEach(([x,ar])=>{if(ar.includes(cur)&&sel.has(cur+'|'+x))pts+=PTS[SEV[x]]||0;}));
-  N.cur=i;
+  N.cur=i;N.day=iso(new Date());
   d.score=Math.max(0,100-pts);d.code=cur;
   try{localStorage.setItem('walkNotes.v2',JSON.stringify(N));return true;}catch(e){$('status').textContent='Could not save to notes.';return false;}
 }
@@ -339,19 +341,6 @@ $('print').addEventListener('click',async()=>{
     else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}}finally{b.disabled=false;}
 });
 render();
-// save this department's walk: to the Pi when the site runs there, otherwise on this phone
-{
-const b=document.getElementById('save');b.hidden=false;
-let PI=false;fetch('api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok)PI=true;}).catch(()=>{});
-b.addEventListener('click',async()=>{
-  const s=checks(),found=[];let pts=0;
-  DEPT.forEach(([,items])=>items.forEach(([x,a])=>{if(a.includes(cur)&&s.has(cur+'|'+x)){found.push({item:x,sev:SEV[x]});pts+=PTS[SEV[x]]||0;}}));
-  const rec={day:iso(new Date()),dept:DNAME[cur],score:Math.max(0,100-pts),found},st=$('status');
-  try{const h=JSON.parse(localStorage.getItem('fsHistory.v1')||'{}');h[rec.day+'|'+rec.dept]={score:rec.score,found};localStorage.setItem('fsHistory.v1',JSON.stringify(h));}catch(e){}
-  if(PI){try{const r=await fetch('api/safety',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});await r.json();}catch(e){}}
-  st.textContent='Saved '+rec.dept+' · '+rec.score+'.';
-});
-}
 }
 </script>
 <script id="misc-close">document.addEventListener("click",e=>{document.querySelectorAll(".topnav details[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});</script>

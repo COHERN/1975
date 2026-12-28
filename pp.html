@@ -31,72 +31,24 @@ main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
 main>*{max-width:820px}
 h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 dl{margin:0;background:#fff;border:1.5px solid #222;border-radius:8px}
-.term{padding:14px 16px;border-top:1px solid #e2e2e2}
-.term:first-child{border-top:0}
 dt{font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
 dd{margin:4px 0 0}
-dd .ex{display:block;margin-top:4px;font-size:14px;color:#777}
-@media print{.topnav{display:none}body{background:#fff}dl{border:0}.term{break-inside:avoid;padding:8px 0}}
+@media print{.topnav{display:none}body{background:#fff}dl{border:0}}
 main>*{max-width:none}
-.now{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;margin:4px 0 14px;text-transform:uppercase}
 .nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;max-width:520px;margin-bottom:12px}
 .nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer}
 .nav button:disabled{opacity:.25;cursor:default}
-.nav button:focus-visible,.tod:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.nav button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .nav h2{margin:0;text-align:center;font-size:26px;letter-spacing:.06em;color:#c8102e;line-height:1.1}
 .nav h2 small{display:block;font:700 12px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;color:#111}
-.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
-.mo{background:#fff;border:1.5px solid #111;border-radius:8px;overflow:hidden;max-width:520px}
-.mo h3{display:none;margin:0;padding:8px 10px;font-size:13px;letter-spacing:.08em;border-bottom:1.5px solid #111;text-align:center}
-.mo table{width:100%;border-collapse:collapse;table-layout:fixed}
-.mo th{font:700 10px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
-.mo td{text-align:center;padding:4px 0;border:1px solid #ddd;vertical-align:top;height:58px}
-.mo td:empty,.mo td.blank{background:#fff}
-.mo td.we{background:#ececec}
-.mo td.sun .n{color:#c8102e}
-.mo td .hn{display:block;font:700 7.5px/1.1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
-.mo tr td:first-child{border-left:0}
-.mo tr:last-child td{border-bottom:0}
-.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
-.mo td.hol .n{color:#c8102e}
-.mo td.pc .n{border:2px solid #c8102e;border-radius:50%}
-.mo td.qc .n{border:2px solid #c8102e;border-radius:4px}
-.mo td.today .n{background:#111;color:#fff;border-radius:50%}
-.mo td.today.qc .n{border-radius:4px}
-.mo td.wk{font:700 13px/1 Roboto,"Helvetica Neue",Arial,sans-serif;background:#111;color:#fff;vertical-align:middle;border-color:#111;width:13%}
-.mo th.wk{font-size:9px;width:13%}
-.mo tr.cur td:not(.wk){box-shadow:inset 0 3px 0 #111}
-.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.hl b{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;display:inline-block;min-width:34px;color:#c8102e}
-.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase}
-.key span{display:inline-flex;align-items:center;gap:8px}
-.key i{display:inline-block;width:16px;height:16px;border:2px solid #c8102e}
-.key i.c{border-radius:50%}.key i.s{border-radius:3px}
 #all{display:none}
-.tod[hidden]{display:none}
 @media print{
   @page{size:letter;margin:.4in}
-  .topnav,.nav,.tod,#one,#hl,.now{display:none!important}
+  .topnav,.nav,#one,#hl{display:none!important}
   body{background:#fff}
   main{padding:0}
   h1{font-size:18px;margin:0 0 8px}
   #all{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  #all .mo{max-width:none;break-inside:avoid;border-width:1px}
-  #all .mo h3{display:block}
-  #all .mo td{height:24px;padding:1px 0}
-  #all .mo td .hn{display:none}
-  .mo td.sun .n{color:#111}
-  .mo td.wk{background:#e6e6e6!important;color:#111;border-color:#ddd}
-  .mo td.we{background:#f0f0f0}
-  .mo tr.cur td{box-shadow:none!important}
-  #all .mo td .n{width:18px;height:18px;font-size:10px}
-  #all .mo th{padding:3px 0;font-size:7px}
-  #all .mo td.wk{font-size:9px}
-  .mo td.hol .n,.hl b{color:#111;text-decoration:underline}
-  .mo td.pc .n,.mo td.qc .n,.key i{border-color:#111}
-  .mo td.today .n{background:none;color:#111}
-  .mo tr.cur td{background:none!important}
-  .key{margin-top:8px;font-size:9px}
 }
 </style>
 <style>
@@ -123,72 +75,24 @@ main{max-width:1240px;margin:0 auto;padding:24px 16px 48px}
 main>*{max-width:820px}
 h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
 dl{margin:0;background:#fff;border:1.5px solid #222;border-radius:8px}
-.term{padding:14px 16px;border-top:1px solid #e2e2e2}
-.term:first-child{border-top:0}
 dt{font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase}
 dd{margin:4px 0 0}
-dd .ex{display:block;margin-top:4px;font-size:14px;color:#777}
-@media print{.topnav{display:none}body{background:#fff}dl{border:0}.term{break-inside:avoid;padding:8px 0}}
+@media print{.topnav{display:none}body{background:#fff}dl{border:0}}
 main>*{max-width:none}
-.now{font:700 15px Roboto,"Helvetica Neue",Arial,sans-serif;margin:4px 0 14px;text-transform:uppercase}
 .nav{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;max-width:520px;margin-bottom:12px}
 .nav button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 20px/1 Roboto,"Helvetica Neue",Arial,sans-serif;cursor:pointer}
 .nav button:disabled{opacity:.25;cursor:default}
-.nav button:focus-visible,.tod:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
+.nav button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
 .nav h2{margin:0;text-align:center;font-size:26px;letter-spacing:.06em;color:#c8102e;line-height:1.1}
 .nav h2 small{display:block;font:700 12px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;color:#111}
-.tod{display:block;margin:0 0 12px;background:none;border:0;padding:0;font:700 12px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;color:#111;cursor:pointer}
-.mo{background:#fff;border:1.5px solid #111;border-radius:8px;overflow:hidden;max-width:520px}
-.mo h3{display:none;margin:0;padding:8px 10px;font-size:13px;letter-spacing:.08em;border-bottom:1.5px solid #111;text-align:center}
-.mo table{width:100%;border-collapse:collapse;table-layout:fixed}
-.mo th{font:700 10px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;padding:8px 0;color:#555;border-bottom:1px solid #ddd}
-.mo td{text-align:center;padding:4px 0;border:1px solid #ddd;vertical-align:top;height:58px}
-.mo td:empty,.mo td.blank{background:#fff}
-.mo td.we{background:#ececec}
-.mo td.sun .n{color:#c8102e}
-.mo td .hn{display:block;font:700 7.5px/1.1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;color:#555;padding:0 2px;text-transform:uppercase}
-.mo tr td:first-child{border-left:0}
-.mo tr:last-child td{border-bottom:0}
-.mo td .n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;font:700 22px/1 Roboto,"Helvetica Neue",Arial,sans-serif}
-.mo td.hol .n{color:#c8102e}
-.mo td.pc .n{border:2px solid #c8102e;border-radius:50%}
-.mo td.qc .n{border:2px solid #c8102e;border-radius:4px}
-.mo td.today .n{background:#111;color:#fff;border-radius:50%}
-.mo td.today.qc .n{border-radius:4px}
-.mo td.wk{font:700 13px/1 Roboto,"Helvetica Neue",Arial,sans-serif;background:#111;color:#fff;vertical-align:middle;border-color:#111;width:13%}
-.mo th.wk{font-size:9px;width:13%}
-.mo tr.cur td:not(.wk){box-shadow:inset 0 3px 0 #111}
-.hl{max-width:520px;margin:10px 0 0;font:700 13px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.hl b{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;display:inline-block;min-width:34px;color:#c8102e}
-.key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;font:700 12px/1.4 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase}
-.key span{display:inline-flex;align-items:center;gap:8px}
-.key i{display:inline-block;width:16px;height:16px;border:2px solid #c8102e}
-.key i.c{border-radius:50%}.key i.s{border-radius:3px}
 #all{display:none}
-.tod[hidden]{display:none}
 @media print{
   @page{size:letter;margin:.4in}
-  .topnav,.nav,.tod,#one,#hl,.now{display:none!important}
+  .topnav,.nav,#one,#hl{display:none!important}
   body{background:#fff}
   main{padding:0}
   h1{font-size:18px;margin:0 0 8px}
   #all{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  #all .mo{max-width:none;break-inside:avoid;border-width:1px}
-  #all .mo h3{display:block}
-  #all .mo td{height:24px;padding:1px 0}
-  #all .mo td .hn{display:none}
-  .mo td.sun .n{color:#111}
-  .mo td.wk{background:#e6e6e6!important;color:#111;border-color:#ddd}
-  .mo td.we{background:#f0f0f0}
-  .mo tr.cur td{box-shadow:none!important}
-  #all .mo td .n{width:18px;height:18px;font-size:10px}
-  #all .mo th{padding:3px 0;font-size:7px}
-  #all .mo td.wk{font-size:9px}
-  .mo td.hol .n,.hl b{color:#111;text-decoration:underline}
-  .mo td.pc .n,.mo td.qc .n,.key i{border-color:#111}
-  .mo td.today .n{background:none;color:#111}
-  .mo tr.cur td{background:none!important}
-  .key{margin-top:8px;font-size:9px}
 }
 </style>
 <style id="center">@media screen{.topnav,main{max-width:852px!important}}</style>

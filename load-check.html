@@ -21,13 +21,11 @@ main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:0 24px
 .ins{min-width:0}
 .res{margin-top:0!important;min-height:280px!important}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.res{margin-top:22px!important;min-height:100px!important}}
-@media(min-width:861px){.res{padding:28px 32px!important}.res .big{font-size:44px!important}.res .line{font-size:19px!important}.res .each{font-size:24px!important}.res .math{font-size:17px!important;max-width:520px}.fix{font-size:18px!important}}
+@media(min-width:861px){.res{padding:28px 32px!important}.res .big{font-size:44px!important}.res .line{font-size:19px!important}.res .each{font-size:24px!important}.fix{font-size:18px!important}}
 h1{font-size:26px;letter-spacing:.12em;margin:0 0 10px;font-weight:700}
-.hint{margin:0 0 10px;color:var(--mute);font-size:14px}
 .f{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #d4d4d4}
 .f label{font-weight:700;font-size:16px}
 .f small{display:block;font-weight:500;color:var(--mute);font-size:13px}
-.f small.ex{margin-top:2px}
 input{width:100%;height:48px;font:700 20px Roboto,"Helvetica Neue",Arial,sans-serif;text-align:right;padding:0 12px;border:1.5px solid #222;border-radius:8px;background:#fff;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input:focus{outline:3px solid #9bb7ff;outline-offset:1px}
@@ -37,16 +35,8 @@ input:focus{outline:3px solid #9bb7ff;outline-offset:1px}
 .res .line:empty{display:none}
 .res .each{font-size:20px;font-weight:700;margin-top:10px}
 .res .each:empty{display:none}
-.res .math{font-size:15px;margin-top:14px;padding-top:12px;border-top:1px solid #d4d4d4}
-.res .math:empty{display:none}
-.res .math div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
-.res .math b{font-family:Roboto,"Helvetica Neue",Arial,sans-serif;white-space:nowrap}
-.res .math .tot{border-top:1.5px solid #111;margin-top:4px;padding-top:7px}
 .res.short{background:#c8102e!important;color:#fff}
-.res.short .math{border-color:#fff}
-.res.short .math .tot{border-color:#fff}
 .res.short .fix{border-color:#555}
-.res.short .math{color:#fff}
 .fix{margin:14px 0 0;padding:12px 0 0 22px;border-top:1px solid #d4d4d4;font-size:16px}
 .fix:empty{display:none}
 .fix li{margin-bottom:6px}
@@ -64,14 +54,6 @@ main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:0 24px
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .two button{min-height:44px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 15px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
 .two button.main{background:#111;color:#fff}
-details.ais{margin-top:10px;border:1.5px solid #111;border-radius:8px;background:#fff}
-details.ais summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;font:700 15px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.04em}
-details.ais summary::-webkit-details-marker{display:none}
-details.ais summary::after{content:"";margin-left:8px;border:5px solid transparent;border-top:6px solid #111;border-bottom:0}
-details.ais[open] summary::after{transform:rotate(180deg)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 10px 12px}
-.grid label{display:flex;flex-direction:column;gap:4px;font:700 12px/1 Roboto,"Helvetica Neue",Arial,sans-serif;text-align:center}
-.grid input{text-align:center;font-size:17px;padding:0 4px;height:44px}
 .res table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
 .res th{text-align:left;font:700 11px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;color:#777;padding:0 0 8px;border-bottom:1.5px solid currentColor}
 .res td{padding:8px 0;border-bottom:1px solid #e2e2e2;font-weight:700;vertical-align:top}
@@ -106,7 +88,7 @@ details.ais[open] summary::after{transform:rotate(180deg)}
 @media print{.topnav{display:none!important}}
 </style>
 <style>
-button,label,.lab,.chip,.res,.status,.thumbs button{text-transform:uppercase;letter-spacing:.04em}
+button,label,.res{text-transform:uppercase;letter-spacing:.04em}
 input::placeholder,textarea::placeholder{text-transform:uppercase;letter-spacing:.04em}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
