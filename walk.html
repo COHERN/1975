@@ -185,8 +185,6 @@ $('out').addEventListener('change',async e=>{
   if(e.target.type==='file'){const k=e.target.dataset.id,files=[...e.target.files];e.target.value='';if(!files.length)return;$('status').textContent='Adding photo…';const a=await fpGet(k);for(const f of files){const d=await shrink(f);if(d)a.push(d);}await fpPut(k,a);showThumbs(k);$('status').textContent='';return;}
   const s=checks();e.target.checked?s.add(e.target.id):s.delete(e.target.id);saveChecks(s);
   const li=e.target.closest('li');li.classList.toggle('done',e.target.checked);
-  // a miss asks for a photo right away
-  if(e.target.checked){const f=li.querySelector('input[type=file]');if(f)f.click();}
   $('status').textContent='';head();syncNotes();
 });
 $('out').addEventListener('click',async e=>{const b=e.target.closest('.ths button');if(!b)return;e.preventDefault();const k=b.dataset.id,a=await fpGet(k);a.splice(+b.dataset.i,1);await fpPut(k,a);showThumbs(k);});
