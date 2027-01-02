@@ -65,7 +65,7 @@ li.done .tx{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlgAAAA
 #list li.bh .late{background:#c8102e;color:#fff;padding:2px 8px;border-radius:4px}
 #list.alldone-list{display:none}
 .alldone[hidden]{display:none}
-.roles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 12px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 12px}
 .roles button{min-height:40px;padding:0;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111;font:700 12px/1 Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;cursor:pointer}
 .roles button[aria-pressed="true"]{background:#111;color:#fff}
 .roles button:focus-visible{outline:3px solid #9bb7ff;outline-offset:2px}
@@ -230,11 +230,11 @@ const EVERY=[
   ["Food safety walk submitted on the official form","1 PM","Food Safety Form","SD / ASD"],
   ["Sales and labor tracker without Rx if in orange","Noon",["Empower","Labor Calculator"],"SD / ASD"],
   ["VisionPro calculator if under 85% proper production","12:30 PM","Proper Production Calculator","SD / ASD"],
-  ["Daily Payroll/T&A/Sweeps pulled","9 AM","","Bookkeeper"],
+  ["Daily Payroll/T&A/Sweeps pulled","9 AM","","PIC / Bookkeeper"],
   ["DUG refunds approved or denied","5 PM","DUG Refunds","SD / ASD"],
-  ["Market Guard Temp Checks","9 AM","","Bookkeeper"],
-  ["Market Guard Temp Checks","1 PM","","FEM"],
-  ["Market Guard Temp Checks","5 PM","","FEM"],
+  ["Market Guard Temp Checks","9 AM","","PIC / Bookkeeper"],
+  ["Market Guard Temp Checks","1 PM","","PIC / FEM"],
+  ["Market Guard Temp Checks","5 PM","","PIC / FEM"],
   ["NC Communication Board updated","4:30 PM","Night Crew Form","ASD"],
   ["Front Page Ad Check AM","9 AM","","AGM"],
   ["DUG check: Pre-Sub OOS%, OTT and OTH at goal","7 AM","AccuView","SD / ASD"],
@@ -269,7 +269,7 @@ const DAYS=[
     ["Next week's xRx in Empower matches projections","2 PM",["Empower","Labor Calculator"],"SD / ASD"],
     ["All schedules done for next week. Use the Empower Checklist from email","5 PM",["Empower","Labor Calculator"],"SD / ASD"],
     ["RGS 97–103% in every department","3 PM","","SD / ASD"],
-    ["Front end service efficiency 97%+","3 PM","","FEM"],
+    ["Front end service efficiency 97%+","3 PM","","PIC / FEM"],
     ["Ad set done: items full, signs up, displays built","3 PM","","ASD"]
   ]),
   EVERY.concat([ROT[3],
@@ -285,7 +285,7 @@ const DAYS=[
     ["Weekly Compliance Self Audit QR due","3 PM","","SD / ASD"]
   ]),
   EVERY.concat([
-    ["Schedules posted for next week","9 AM","","Bookkeeper"],
+    ["Schedules posted for next week","9 AM","","PIC / Bookkeeper"],
     ["Division Vacancy Report submitted","5 PM","","SD / ASD"],
     ["COS Inventory Build Review with ICC/AGM","10 AM","","ASD"],
     ["Labor Discrepancy due in Teams (>$1000). Sales without Rx","3 PM",["Empower","Labor Calculator"],"SD / ASD"],
@@ -346,8 +346,8 @@ try{const keep=new Set(ORDER.map(i=>KEY(i)));Object.keys(localStorage).filter(k=
 
 
 // show one role's tasks (remembered on this phone)
-const ROLES=['ALL','SD','ASD','AGM','PIC'];
-let ROLE='ALL';try{ROLE=localStorage.getItem('role')||'ALL';}catch(e){}if(!ROLES.includes(ROLE))ROLE='ALL';
+const ROLES=['SD','ASD','AGM','PIC'];
+let ROLE='ASD';try{ROLE=localStorage.getItem('role')||'ASD';}catch(e){}if(!ROLES.includes(ROLE))ROLE='ASD';
 let RL=[];
 const HKEY='pic.hand.v1';
 function handoffs(){try{const v=JSON.parse(localStorage.getItem(HKEY)||'null');if(v&&v.day===iso(new Date())&&Array.isArray(v.items))return v;}catch(e){}return {day:iso(new Date()),items:[]};}
@@ -364,13 +364,13 @@ function render(){
     const id='t'+cur+'_'+n, links=[].concat(file||[]).filter(f=>LINKS[f]).map(f=>`<a href="${esc(LINKS[f])}"${/^https?:/.test(LINKS[f])?' target="_blank" rel="noopener"':''}>${esc(f)}</a>`).join(' · '), isDone=n in done; const [w0,w1]=(who||'').split(' + '),own=w0||'',also0=w1?cover(w1,cur,t,due)||w1:'';who=cover(w0,cur,t,due);const also=also0&&also0===who?'SD':also0; t=walkTxt(t,cur); if(/^rotation/i.test(t)){const f=fiscal(dateFor(cur));if(f)t=t+' · WK '+f.wk;}
     const B=blk(due), late=!isDone&&B.end!==null&&cur===todayIdx&&nowM>=B.end;
     const right=isDone&&done[n]?`<span class="due">${esc(done[n])}</span>`:'';
-    const mine=ROLE==='ALL'||also.split(' / ').some(r=>r===ROLE||(ROLE==='PIC'&&/PIC/.test(r)))||(who||'').split(' / ').some(r=>r===ROLE||(ROLE==='PIC'&&/PIC/.test(r)))||(ROLE==='ASD'&&!(OFF[cur]||[]).includes('ASD')&&((OFF[cur]||[]).includes('SD')||!own.split(' / ').includes('SD'))&&own.split(' / ').some(r=>r==='ASD'||r==='AGM'))||(ROLE==='SD'&&(OFF[cur]||[]).includes('ASD')&&own.split(' / ').some(r=>r==='ASD'||r==='AGM'));
+    const mine=also.split(' / ').some(r=>r===ROLE||(ROLE==='PIC'&&/PIC/.test(r)))||(who||'').split(' / ').some(r=>r===ROLE||(ROLE==='PIC'&&/PIC/.test(r)))||(ROLE==='ASD'&&!(OFF[cur]||[]).includes('ASD')&&((OFF[cur]||[]).includes('SD')||!own.split(' / ').includes('SD'))&&own.split(' / ').some(r=>r==='ASD'||r==='AGM'))||(ROLE==='SD'&&(OFF[cur]||[]).includes('ASD')&&own.split(' / ').some(r=>r==='ASD'||r==='AGM'));
     return {blk:B.l||'Anytime',late,isDone,html:`<li class="${isDone?'done':''}${mine?'':' role-off'}" data-n="${n}"><input type="checkbox" id="${id}" ${isDone?'checked':''}><label class="t" for="${id}"><span class="tx">${esc(t)}</span>${who?`<span class="who">${esc(who+(also?' + '+also:''))}</span>`:''}${links?`<br>${links}`:''}</label>${right||'<span></span>'}</li>`,star:/^★/.test(t),mine,t,due,who:(who||'')+(also?' + '+also:'')};
   });
   // handoffs from Notes: tonight's PIC list only
-  const H=handoffs(),HR=cur===todayIdx?H.items.map((h,i)=>({blk:'Handoffs',late:false,isDone:!!h.done,html:`<li class="hand${h.done?' done':''}${ROLE==='ALL'||ROLE==='PIC'?'':' role-off'}" data-h="${i}"><input type="checkbox" id="h${i}" ${h.done?'checked':''}><label class="t" for="h${i}"><span class="tx">${esc(h.t)}</span><span class="who">Closing PIC</span></label><button type="button" class="hx" aria-label="Remove">×</button></li>`,t:h.t,due:'',who:'Closing PIC',hand:1,mine:ROLE==='ALL'||ROLE==='PIC'})):[];
+  const H=handoffs(),HR=cur===todayIdx?H.items.map((h,i)=>({blk:'Handoffs',late:false,isDone:!!h.done,html:`<li class="hand${h.done?' done':''}${ROLE==='PIC'?'':' role-off'}" data-h="${i}"><input type="checkbox" id="h${i}" ${h.done?'checked':''}><label class="t" for="h${i}"><span class="tx">${esc(h.t)}</span><span class="who">Closing PIC</span></label><button type="button" class="hx" aria-label="Remove">×</button></li>`,t:h.t,due:'',who:'Closing PIC',hand:1,mine:ROLE==='ALL'||ROLE==='PIC'})):[];
   // PIC list: handoffs first, then the rest by time
-  RL=ROLE==='PIC'?[...HR,...ROWS]:[...ROWS,...HR];
+  RL=ROLE==='PIC'?[...HR,...ROWS]:ROWS;
   // one header per time block; LATE shows on the header while anything in it is open
   const G=[];RL.forEach(r=>{const g=G[G.length-1];if(g&&g.l===r.blk)g.r.push(r);else G.push({l:r.blk,r:[r]});});
   $('list').innerHTML=G.map(g=>{const m=g.r.filter(r=>r.mine),late=m.some(r=>r.late);
@@ -404,9 +404,9 @@ function celebrate(){
 }
 $('list').addEventListener('click',e=>{if(e.target.tagName==='A')e.stopPropagation();const x=e.target.closest('.hx');if(x){const li=x.closest('li'),v=handoffs();v.items.splice(+li.dataset.h,1);saveHand(v);render();}});
 // print the list on screen for the role picked (PIC: priorities, handoffs, then by time)
-$('print').addEventListener('click',()=>{const d=dateFor(cur),w=SharePDF.when(),p=SharePDF(ROLE==='ALL'?'Today':ROLE,[d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate(),(fiscal(d)||{}).label||'','Time frames are estimates']);
-  const pic=ROLE==='PIC';let last=null;RL.filter(r=>r.mine&&(!pic||r.hand||r.who==='Closing PIC')).forEach(r=>{const b=r.hand?'':blk(r.due).l;if(b!==last){if(b)p.sh(b);last=b;}p.item(r.t,pic?{box:true,size:9.5,lh:10.5}:{box:true,sub:ROLE==='ALL'?r.who:''});});
-  p.share((ROLE==='ALL'?'Today':ROLE)+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.pdf',(ROLE==='ALL'?'Today':ROLE)+' list, '+w.day);});
+$('print').addEventListener('click',()=>{const d=dateFor(cur),w=SharePDF.when(),p=SharePDF(ROLE,[d.toLocaleDateString('en-US',{weekday:'long'})+' '+(d.getMonth()+1)+'/'+d.getDate(),(fiscal(d)||{}).label||'','Time frames are estimates']);
+  const pic=ROLE==='PIC';let last=null;RL.filter(r=>r.mine&&(!pic||r.hand||r.who==='Closing PIC')).forEach(r=>{const b=r.hand?'':blk(r.due).l;if(b!==last){if(b)p.sh(b);last=b;}p.item(r.t,pic?{box:true,size:9.5,lh:10.5}:{box:true,sub:''});});
+  p.share(ROLE+'-'+(d.getMonth()+1)+'-'+d.getDate()+'.pdf',ROLE+' list, '+w.day);});
 $('notesb').addEventListener('click',()=>{location.href='notes.html';});
 $('clear').addEventListener('click',()=>{save(cur,{});render();});
 render();
